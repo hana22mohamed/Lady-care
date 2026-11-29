@@ -1,0 +1,96 @@
+﻿@model ladycare.ViewModels.Admin.SpecializationEditViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Specialization";
+}
+
+<div class="doctor-create-page">
+
+    <div class="doctor-create-header">
+
+        <div>
+            <span class="eyebrow">CLINIC MANAGEMENT</span>
+
+            <h1>Edit Specialization</h1>
+
+            <p>
+                Update the name of this medical specialization.
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-dark">
+            ← Back
+        </a>
+
+    </div>
+
+
+    <div class="doctor-form-card">
+
+        <div class="doctor-form-intro">
+            <h2>Specialization Details</h2>
+
+            <p>
+                Modify the specialization information below.
+            </p>
+        </div>
+
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+
+            <div class="form-section">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label asp-for="Name"></label>
+
+                        <input asp-for="Name"
+                               class="clinic-input"
+                               placeholder="e.g. Dermatology" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="doctor-form-actions">
+
+                <a asp-action="Index"
+                   class="btn btn-outline-dark">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn btn-dark">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

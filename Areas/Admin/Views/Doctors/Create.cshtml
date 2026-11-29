@@ -1,0 +1,231 @@
+﻿@model ladycare.ViewModels.Admin.DoctorCreateViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add Doctor";
+}
+
+<div class="doctor-create-page">
+
+    <!-- Page Header -->
+    <div class="doctor-create-header">
+
+        <div>
+            <span class="eyebrow">MEDICAL FACULTY</span>
+
+            <h1>Add New Doctor</h1>
+
+            <p>
+                Create a doctor account and add their professional information.
+            </p>
+        </div>
+
+        <a asp-action="Index" class="back-link">
+            ← Back to Doctors
+        </a>
+
+    </div>
+
+
+    <!-- Main Form Card -->
+    <div class="doctor-form-card">
+
+        <!-- Card Header -->
+        <div class="doctor-form-intro">
+
+            <div class="doctor-icon">
+                ✦
+            </div>
+
+            <div>
+                <h2>Doctor Information</h2>
+
+                <p>
+                    Enter the doctor's account and professional details below.
+                </p>
+            </div>
+
+        </div>
+
+
+        <form asp-action="Create" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+
+            <!-- Account Information -->
+            <div class="form-section">
+
+                <div class="section-heading">
+                    <span>01</span>
+
+                    <div>
+                        <h3>Account Details</h3>
+                        <p>Information used for the doctor's account.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+
+                        <label asp-for="FullName"></label>
+
+                        <input asp-for="FullName"
+                               class="clinic-input"
+                               placeholder="Dr. Full Name" />
+
+                        <span asp-validation-for="FullName"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label asp-for="Email"></label>
+
+                        <input asp-for="Email"
+                               class="clinic-input"
+                               placeholder="doctor@example.com" />
+
+                        <span asp-validation-for="Email"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label asp-for="Password"></label>
+
+                        <input asp-for="Password"
+                               class="clinic-input"
+                               placeholder="Temporary password" />
+
+                        <span asp-validation-for="Password"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Professional Information -->
+            <div class="form-section">
+
+                <div class="section-heading">
+                    <span>02</span>
+
+                    <div>
+                        <h3>Professional Details</h3>
+                        <p>Define the doctor's specialization and consultation fee.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+
+                        <label asp-for="SpecializationId"></label>
+
+                        <select asp-for="SpecializationId"
+                                class="clinic-input">
+
+                            <option value="">
+                                Select specialization
+                            </option>
+
+                            @foreach (var specialization in ViewBag.Specializations)
+                            {
+                                <option value="@specialization.Id">
+                                    @specialization.Name
+                                </option>
+                            }
+
+                        </select>
+
+                        <span asp-validation-for="SpecializationId"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label asp-for="ConsultationFee"></label>
+
+                        <div class="price-input">
+
+                            <input asp-for="ConsultationFee"
+                                   type="number"
+                                   step="0.01"
+                                   class="clinic-input"
+                                   placeholder="500.00" />
+
+                            <span>EGP</span>
+
+                        </div>
+
+                        <span asp-validation-for="ConsultationFee"
+                              class="field-validation">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Form Actions -->
+            <div class="doctor-form-actions">
+
+                <a asp-action="Index"
+                   class="cancel-button">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="create-doctor-button">
+                    Create Doctor
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Bottom Note -->
+    <div class="doctor-create-note">
+
+        <span>●</span>
+
+        <p>
+            The doctor will be created with an active account and will remain
+            pending until approved by an administrator.
+        </p>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

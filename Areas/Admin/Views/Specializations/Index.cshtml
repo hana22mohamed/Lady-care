@@ -1,0 +1,132 @@
+﻿@model IEnumerable<ladycare.Models.Specialization>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Specializations";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+
+        <div>
+            <span class="eyebrow">CLINIC MANAGEMENT</span>
+
+            <h1>Specializations</h1>
+
+            <p>
+                Manage the medical specializations available in the clinic.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-dark">
+            + Add Specialization
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+
+            <h3>No specializations found</h3>
+
+            <p>
+                Add a specialization so it can be assigned to doctors.
+            </p>
+
+            <a asp-action="Create" class="btn btn-dark">
+                Add First Specialization
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="table-card">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Specialization</th>
+                        <th>Status</th>
+                        <th>Doctors</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var specialization in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    @specialization.Name
+                                </strong>
+                            </td>
+
+                            <td>
+                                @if (specialization.IsActive)
+                                {
+                                    <span class="status active">
+                                        Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status inactive">
+                                        Inactive
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @specialization.Doctors.Count
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@specialization.Id"
+                                   class="btn btn-sm btn-outline-dark">
+                                    Edit
+                                </a>
+
+                                <form asp-action="ToggleStatus"
+                                      asp-route-id="@specialization.Id"
+                                      method="post"
+                                      style="display:inline;">
+
+                                    @Html.AntiForgeryToken()
+
+                                    @if (specialization.IsActive)
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-dark">
+                                            Deactivate
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-dark">
+                                            Activate
+                                        </button>
+                                    }
+
+                                </form>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

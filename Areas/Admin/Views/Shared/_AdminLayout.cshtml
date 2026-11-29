@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin | Skin & Body Care Clinic</title>
+
+    <link rel="stylesheet" href="~/css/admin.css" />
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <div class="brand">
+            <div class="brand-name">Skin & Body</div>
+            <div class="brand-subtitle">BEAUTY CLINIC</div>
+        </div>
+
+        <nav class="admin-nav">
+
+            <a asp-area="Admin"
+               asp-controller="Dashboard"
+               asp-action="Index">
+                Dashboard
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Doctors"
+               asp-action="Index">
+                Doctors
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Specializations"
+               asp-action="Index">
+                Specializations
+            </a>
+            <a asp-area="Admin" asp-controller="Admins" asp-action="Create">
+                Admins
+            </a>
+            <a asp-area="Admin"
+               asp-controller="Patients"
+               asp-action="Index">
+                Patients
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Appointments"
+               asp-action="Index">
+                Appointments
+            </a>
+
+            <a asp-area="Admin"
+               asp-controller="Services"
+               asp-action="Index">
+                Services
+            </a>
+
+        </nav>
+
+        <div class="admin-user">
+            <span>Admin</span>
+            <a href="#">Logout</a>
+        </div>
+
+    </header>
+
+
+    <main class="admin-main">
+
+        @RenderBody()
+
+    </main>
+
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

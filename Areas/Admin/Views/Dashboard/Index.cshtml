@@ -1,0 +1,172 @@
+﻿@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+
+        <div>
+            <span class="eyebrow">ADMINISTRATION</span>
+
+            <h1>Dashboard</h1>
+
+            <p>
+                Overview of your clinic management system.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-stats">
+
+        <div class="dashboard-card">
+            <div class="dashboard-card-label">
+                Total Doctors
+            </div>
+
+            <div class="dashboard-card-value">
+                @ViewBag.TotalDoctors
+            </div>
+        </div>
+
+
+        <div class="dashboard-card">
+            <div class="dashboard-card-label">
+                Active Doctors
+            </div>
+
+            <div class="dashboard-card-value">
+                @ViewBag.ActiveDoctors
+            </div>
+        </div>
+
+
+        <div class="dashboard-card">
+            <div class="dashboard-card-label">
+                Pending Doctors
+            </div>
+
+            <div class="dashboard-card-value">
+                @ViewBag.PendingDoctors
+            </div>
+        </div>
+
+
+        <div class="dashboard-card">
+            <div class="dashboard-card-label">
+                Specializations
+            </div>
+
+            <div class="dashboard-card-value">
+                @ViewBag.TotalSpecializations
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-content">
+
+        <div class="dashboard-panel">
+
+            <div class="dashboard-panel-header">
+                <div>
+                    <span class="eyebrow">DOCTOR MANAGEMENT</span>
+
+                    <h2>Doctor Approval</h2>
+                </div>
+
+                <a asp-area="Admin"
+                   asp-controller="Doctors"
+                   asp-action="Index"
+                   class="btn btn-outline-dark">
+                    View Doctors
+                </a>
+            </div>
+
+
+            @if (ViewBag.PendingDoctors > 0)
+            {
+                <div class="dashboard-message pending-message">
+
+                    <div>
+                        <strong>
+                            @ViewBag.PendingDoctors doctor(s)
+                            awaiting approval.
+                        </strong>
+
+                        <p>
+                            Review pending doctors before they can be approved.
+                        </p>
+                    </div>
+
+                    <a asp-area="Admin"
+                       asp-controller="Doctors"
+                       asp-action="Index"
+                       class="btn btn-dark">
+                        Review Doctors
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="dashboard-message success-message">
+
+                    <div>
+                        <strong>All doctors are approved.</strong>
+
+                        <p>
+                            There are currently no pending doctor approvals.
+                        </p>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+
+        <div class="dashboard-panel">
+
+            <div class="dashboard-panel-header">
+
+                <div>
+                    <span class="eyebrow">SPECIALIZATIONS</span>
+
+                    <h2>Clinic Specializations</h2>
+                </div>
+
+                <a asp-area="Admin"
+                   asp-controller="Specializations"
+                   asp-action="Index"
+                   class="btn btn-outline-dark">
+                    Manage
+                </a>
+
+            </div>
+
+
+            <div class="dashboard-message">
+
+                <div>
+                    <strong>
+                        @ViewBag.TotalSpecializations
+                        specialization(s) available.
+                    </strong>
+
+                    <p>
+                        These specializations can be assigned when adding doctors.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

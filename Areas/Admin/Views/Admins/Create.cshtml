@@ -1,0 +1,133 @@
+﻿@model ladycare.ViewModels.Admin.AdminCreateViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add Admin";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">ADMIN MANAGEMENT</span>
+
+            <h1>Add Admin</h1>
+
+            <p>
+                Create a new administrator account for the clinic.
+            </p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-outline-dark">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="doctor-create-page">
+
+        <div class="doctor-form-card">
+
+            <div class="doctor-form-intro">
+                <h2>Administrator Information</h2>
+
+                <p>
+                    Enter the details of the new administrator account.
+                </p>
+            </div>
+
+            <form asp-action="Create" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger">
+                </div>
+
+                <div class="form-section">
+
+                    <h3>Account Details</h3>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label asp-for="FullName"></label>
+
+                            <input asp-for="FullName"
+                                   class="clinic-input"
+                                   placeholder="Enter full name" />
+
+                            <span asp-validation-for="FullName"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Email"></label>
+
+                            <input asp-for="Email"
+                                   class="clinic-input"
+                                   placeholder="Enter email address" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Password"></label>
+
+                            <input asp-for="Password"
+                                   class="clinic-input"
+                                   placeholder="Enter password" />
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ConfirmPassword"></label>
+
+                            <input asp-for="ConfirmPassword"
+                                   class="clinic-input"
+                                   placeholder="Confirm password" />
+
+                            <span asp-validation-for="ConfirmPassword"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="doctor-form-actions">
+
+                    <a asp-area="Admin"
+                       asp-controller="Dashboard"
+                       asp-action="Index"
+                       class="btn btn-outline-dark">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-dark">
+                        Create Admin
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

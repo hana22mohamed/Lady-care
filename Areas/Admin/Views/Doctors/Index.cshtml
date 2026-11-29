@@ -1,0 +1,165 @@
+﻿@model IEnumerable<ladycare.Models.Doctor>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Doctors";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+        <div>
+            <h1>Doctors</h1>
+            <p>Manage doctors and their approval status.</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-dark">
+            + Add Doctor
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h3>No doctors found</h3>
+            <p>There are currently no doctors registered in the system.</p>
+
+            <a asp-action="Create" class="btn btn-dark">
+                Add First Doctor
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="table-card">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Email</th>
+                        <th>Specialization</th>
+                        <th>Consultation Fee</th>
+                        <th>Approval</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var doctor in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    @doctor.ApplicationUser.FullName
+                                </strong>
+                            </td>
+
+                            <td>
+                                @doctor.ApplicationUser.Email
+                            </td>
+
+                            <td>
+                                @doctor.Specialization.Name
+                            </td>
+
+                            <td>
+                                @doctor.ConsultationFee.ToString("N2") EGP
+                            </td>
+
+                            <td>
+                                @if (doctor.IsApproved)
+                                {
+                                    <span class="status approved">
+                                        Approved
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status pending">
+                                        Pending
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (doctor.IsActive)
+                                {
+                                    <span class="status active">
+                                        Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status inactive">
+                                        Inactive
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@doctor.Id"
+                                   class="btn btn-sm btn-outline-dark">
+                                    Edit
+                                </a>
+
+                                @if (!doctor.IsApproved)
+                                {
+                                    <form asp-action="Approve"
+                                          asp-route-id="@doctor.Id"
+                                          method="post"
+                                          style="display:inline;">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-dark">
+                                            Approve
+                                        </button>
+
+                                    </form>
+                                }
+
+                                <form asp-action="ToggleStatus"
+                                      asp-route-id="@doctor.Id"
+                                      method="post"
+                                      style="display:inline;">
+
+                                    @Html.AntiForgeryToken()
+
+                                    @if (doctor.IsActive)
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-dark">
+                                            Deactivate
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-dark">
+                                            Activate
+                                        </button>
+                                    }
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

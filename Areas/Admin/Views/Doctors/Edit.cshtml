@@ -1,0 +1,125 @@
+﻿@model ladycare.ViewModels.Admin.DoctorEditViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Doctor";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+        <div>
+            <h1>Edit Doctor</h1>
+            <p>Update doctor information, approval, and account status.</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+
+        <form asp-action="Edit" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="Id" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FullName"></label>
+
+                <input asp-for="FullName"
+                       class="form-control"
+                       placeholder="Enter doctor's full name" />
+
+                <span asp-validation-for="FullName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email"></label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Enter doctor's email" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SpecializationId"></label>
+
+                <select asp-for="SpecializationId"
+                        class="form-control">
+
+                    <option value="">-- Select Specialization --</option>
+
+                    @foreach (var specialization in ViewBag.Specializations)
+                    {
+                        <option value="@specialization.Id">
+                            @specialization.Name
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="SpecializationId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConsultationFee"></label>
+
+                <input asp-for="ConsultationFee"
+                       type="number"
+                       step="0.01"
+                       class="form-control"
+                       placeholder="Enter consultation fee" />
+
+                <span asp-validation-for="ConsultationFee"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    <input asp-for="IsApproved" />
+                    Approved
+                </label>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    <input asp-for="IsActive" />
+                    Active
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn btn-dark">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
