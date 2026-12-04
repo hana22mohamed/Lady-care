@@ -90,13 +90,14 @@ namespace ladycare.Areas.Patient.Controllers
                 return Challenge();
             }
 
+            var requestedDate = model.AppointmentDate;
+
             var isDoctorBusy = await _context.Appointments
                 .AnyAsync(a =>
                     a.DoctorId == model.DoctorId &&
-                    a.AppointmentDate == model.AppointmentDate &&
+                    a.AppointmentDate == requestedDate &&
                     (a.Status == AppointmentStatus.Pending ||
                      a.Status == AppointmentStatus.Confirmed));
-
             if (isDoctorBusy)
             {
                 ModelState.AddModelError(
@@ -156,7 +157,9 @@ namespace ladycare.Areas.Patient.Controllers
 
             var appointment = await _context.Appointments
                 .Include(a => a.Doctor)
-                    .ThenInclude(d => d.ApplicationUser)
+                  .ThenInclude(d => d.ApplicationUser)
+                .Include(a => a.Doctor)
+                  .ThenInclude(d => d.Specialization)
                 .Include(a => a.Service)
                 .FirstOrDefaultAsync(a =>
                     a.Id == id &&

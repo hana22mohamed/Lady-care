@@ -3,81 +3,125 @@
 
 @{
     ViewData["Title"] = "Appointment Details";
+
+    var statusClass = Model.Status switch
+    {
+        ladycare.Models.AppointmentStatus.Pending => "bg-warning text-dark",
+        ladycare.Models.AppointmentStatus.Confirmed => "bg-success",
+        ladycare.Models.AppointmentStatus.Cancelled => "bg-danger",
+        ladycare.Models.AppointmentStatus.Completed => "bg-primary",
+        ladycare.Models.AppointmentStatus.Rejected => "bg-secondary",
+        _ => "bg-secondary"
+    };
+
+    var canCancel = Model.AppointmentDate > DateTime.Now &&
+        (Model.Status == ladycare.Models.AppointmentStatus.Pending ||
+         Model.Status == ladycare.Models.AppointmentStatus.Confirmed);
 }
 
 <div class="container mt-5 mb-5">
     <div class="row justify-content-center">
-        <div class="col-md-7">
+        <div class="col-md-8 col-lg-7">
 
             <div class="card shadow-sm border-0">
-                <div class="card-body p-4">
+                <div class="card-body p-4 p-md-5">
 
-                    <h2 class="mb-4">Appointment Details</h2>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                        <div>
+                            <h2 class="fw-bold mb-1">Appointment Details</h2>
+                            <p class="text-muted mb-0">
+                                Review your booking information.
+                            </p>
+                        </div>
 
-                    <p>
-                        <strong>Doctor:</strong>
-                        @Model.Doctor.ApplicationUser.FullName
-                    </p>
+                        <span class="badge @statusClass fs-6">
+                            @Model.Status
+                        </span>
+                    </div>
 
-                    <p>
-                        <strong>Service:</strong>
-                        @Model.Service.Name
-                    </p>
+                    <hr />
 
-                    <p>
-                        <strong>Date:</strong>
-                        @Model.AppointmentDate.ToString("dd MMM yyyy")
-                    </p>
+                    <h5 class="fw-bold mb-3">Appointment Information</h5>
 
-                    <p>
-                        <strong>Time:</strong>
-                        @Model.AppointmentDate.ToString("hh:mm tt")
-                    </p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <p class="text-muted mb-1">Doctor</p>
+                            <p class="fw-semibold">
+                                @Model.Doctor.ApplicationUser.FullName
+                            </p>
+                        </div>
 
-                    <p>
-                        <strong>Price:</strong>
-                        @Model.Price.ToString("0.00") EGP
-                    </p>
+                        <div class="col-sm-6">
+                            <p class="text-muted mb-1">Specialization</p>
+                            <p class="fw-semibold">
+                                @Model.Doctor.Specialization.Name
+                            </p>
+                        </div>
 
-                    <p>
-                        <strong>Status:</strong>
-                        @Model.Status
-                    </p>
+                        <div class="col-sm-6">
+                            <p class="text-muted mb-1">Service</p>
+                            <p class="fw-semibold">
+                                @Model.Service.Name
+                            </p>
+                        </div>
 
-                    <p>
-                        <strong>Notes:</strong>
+                        <div class="col-sm-6">
+                            <p class="text-muted mb-1">Price</p>
+                            <p class="fw-semibold">
+                                @Model.Price.ToString("N2") EGP
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <p class="text-muted mb-1">Appointment Date</p>
+                            <p class="fw-semibold">
+                                @Model.AppointmentDate.ToString("dd MMMM yyyy")
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <p class="text-muted mb-1">Appointment Time</p>
+                            <p class="fw-semibold">
+                                @Model.AppointmentDate.ToString("hh:mm tt")
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <h5 class="fw-bold mb-3">Additional Notes</h5>
+
+                    <p class="text-muted">
                         @(string.IsNullOrWhiteSpace(Model.Notes)
-                            ? "No notes"
+                            ? "No additional notes provided."
                             : Model.Notes)
                     </p>
 
                     <hr />
 
-                    <a asp-area="Patient"
-                       asp-controller="Appointments"
-                       asp-action="MyAppointments"
-                       class="btn btn-outline-secondary">
-                        Back to My Appointments
-                    </a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-area="Patient"
+                           asp-controller="Appointments"
+                           asp-action="MyAppointments"
+                           class="btn btn-outline-secondary">
+                            Back to My Appointments
+                        </a>
 
-                    @if (Model.AppointmentDate > DateTime.Now &&
-                         (Model.Status == ladycare.Models.AppointmentStatus.Pending ||
-                          Model.Status == ladycare.Models.AppointmentStatus.Confirmed))
-                    {
-                        <form asp-area="Patient"
-                              asp-controller="Appointments"
-                              asp-action="Cancel"
-                              asp-route-id="@Model.Id"
-                              method="post"
-                              class="d-inline"
-                              onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                        @if (canCancel)
+                        {
+                            <form asp-area="Patient"
+                                  asp-controller="Appointments"
+                                  asp-action="Cancel"
+                                  asp-route-id="@Model.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
 
-                            <button type="submit"
-                                    class="btn btn-danger">
-                                Cancel Appointment
-                            </button>
-                        </form>
-                    }
+                                <button type="submit" class="btn btn-danger">
+                                    Cancel Appointment
+                                </button>
+                            </form>
+                        }
+                    </div>
 
                 </div>
             </div>
