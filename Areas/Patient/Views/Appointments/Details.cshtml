@@ -1,0 +1,87 @@
+@model ladycare.Models.Appointment
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Appointment Details";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="mb-4">Appointment Details</h2>
+
+                    <p>
+                        <strong>Doctor:</strong>
+                        @Model.Doctor.ApplicationUser.FullName
+                    </p>
+
+                    <p>
+                        <strong>Service:</strong>
+                        @Model.Service.Name
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        @Model.AppointmentDate.ToString("dd MMM yyyy")
+                    </p>
+
+                    <p>
+                        <strong>Time:</strong>
+                        @Model.AppointmentDate.ToString("hh:mm tt")
+                    </p>
+
+                    <p>
+                        <strong>Price:</strong>
+                        @Model.Price.ToString("0.00") EGP
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        @Model.Status
+                    </p>
+
+                    <p>
+                        <strong>Notes:</strong>
+                        @(string.IsNullOrWhiteSpace(Model.Notes)
+                            ? "No notes"
+                            : Model.Notes)
+                    </p>
+
+                    <hr />
+
+                    <a asp-area="Patient"
+                       asp-controller="Appointments"
+                       asp-action="MyAppointments"
+                       class="btn btn-outline-secondary">
+                        Back to My Appointments
+                    </a>
+
+                    @if (Model.AppointmentDate > DateTime.Now &&
+                         (Model.Status == ladycare.Models.AppointmentStatus.Pending ||
+                          Model.Status == ladycare.Models.AppointmentStatus.Confirmed))
+                    {
+                        <form asp-area="Patient"
+                              asp-controller="Appointments"
+                              asp-action="Cancel"
+                              asp-route-id="@Model.Id"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+                                Cancel Appointment
+                            </button>
+                        </form>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

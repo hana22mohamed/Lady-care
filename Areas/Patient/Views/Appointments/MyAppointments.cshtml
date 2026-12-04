@@ -1,0 +1,104 @@
+@model IEnumerable<ladycare.Models.Appointment>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "My Appointments";
+}
+
+<div class="container mt-5 mb-5">
+    <h2 class="mb-4">My Appointments</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You haven't booked any appointments yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var appointment in Model)
+                    {
+                        <tr>
+                            <td>
+                                @appointment.Doctor.ApplicationUser.FullName
+                            </td>
+
+                            <td>
+                                @appointment.Service.Name
+                            </td>
+
+                            <td>
+                                @appointment.AppointmentDate.ToString("dd MMM yyyy, hh:mm tt")
+                            </td>
+
+                            <td>
+                                @appointment.Price.ToString("0.00") EGP
+                            </td>
+
+                            <td>
+                                @appointment.Status
+                            </td>
+
+                            <td>
+                                <a asp-area="Patient"
+                                   asp-controller="Appointments"
+                                   asp-action="Details"
+                                   asp-route-id="@appointment.Id"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Details
+                                </a>
+
+                                @if (appointment.AppointmentDate > DateTime.Now &&
+                                     (appointment.Status == ladycare.Models.AppointmentStatus.Pending ||
+                                      appointment.Status == ladycare.Models.AppointmentStatus.Confirmed))
+                                {
+                                    <form asp-area="Patient"
+                                          asp-controller="Appointments"
+                                          asp-action="Cancel"
+                                          asp-route-id="@appointment.Id"
+                                          method="post"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

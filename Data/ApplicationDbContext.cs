@@ -13,9 +13,10 @@ namespace ladycare.Data
         public DbSet<Doctor> Doctors { get; set; }
 
         public DbSet<Specialization> Specializations { get; set; }
-        
+
         public DbSet<Service> Services { get; set; }
         public DbSet<DoctorService> DoctorServices { get; set; }
+        public DbSet<Appointment> Appointments { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -52,6 +53,32 @@ namespace ladycare.Data
 
             builder.Entity<DoctorService>()
                 .Property(ds => ds.Price)
+                .HasPrecision(18, 2);
+
+            // Appointment - Patient
+            builder.Entity<Appointment>()
+                .HasOne(a => a.Patient)
+                .WithMany()
+                .HasForeignKey(a => a.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Appointment - Doctor
+            builder.Entity<Appointment>()
+                .HasOne(a => a.Doctor)
+                .WithMany()
+                .HasForeignKey(a => a.DoctorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Appointment - Service
+            builder.Entity<Appointment>()
+                .HasOne(a => a.Service)
+                .WithMany()
+                .HasForeignKey(a => a.ServiceId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Appointment Price
+            builder.Entity<Appointment>()
+                .Property(a => a.Price)
                 .HasPrecision(18, 2);
         }
     }

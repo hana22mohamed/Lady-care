@@ -1,0 +1,74 @@
+@model IEnumerable<ladycare.ViewModels.Patient.ServiceListViewModel>
+
+@{
+    ViewData["Title"] = "Our Services";
+}
+
+<div class="container py-4">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Our Beauty Services</h2>
+
+        <p class="text-muted">
+            Explore our available beauty and skincare services.
+        </p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var service in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 shadow-sm border-0">
+
+                        <div class="card-body p-4">
+
+                            <h5 class="card-title fw-bold">
+                                @service.Name
+                            </h5>
+
+                            <p class="text-muted">
+                                @(string.IsNullOrWhiteSpace(service.Description)
+                                    ? "No description available."
+                                    : service.Description)
+                            </p>
+
+                            <div class="border-top pt-3">
+
+                                <p class="mb-2">
+                                    <strong>Price:</strong>
+                                    @service.Price.ToString("N2")
+                                </p>
+
+                                <span class="badge bg-success">
+                                    Available
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+
+            <h5>No Services Available</h5>
+
+            <p class="text-muted">
+                There are currently no active services available.
+            </p>
+
+        </div>
+    }
+
+</div>
