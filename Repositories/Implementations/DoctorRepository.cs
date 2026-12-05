@@ -22,6 +22,15 @@ namespace ladycare.Repositories.Implementations
                 .OrderBy(d => d.ApplicationUser.FullName)
                 .ToListAsync();
         }
+        public async Task<IEnumerable<Doctor>> GetApprovedDoctorsAsync()
+        {
+            return await _context.Doctors
+                .Include(d => d.ApplicationUser)
+                .Include(d => d.Specialization)
+                .Where(d => d.IsApproved && d.IsActive)
+                .OrderBy(d => d.ApplicationUser.FullName)
+                .ToListAsync();
+        }
 
         public async Task<Doctor?> GetByIdAsync(int id)
         {

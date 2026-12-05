@@ -5,6 +5,7 @@ namespace ladycare.Repositories.Interfaces
     public interface IDoctorRepository
     {
         Task<IEnumerable<Doctor>> GetAllAsync();
+        Task<IEnumerable<Doctor>> GetApprovedDoctorsAsync();
 
         Task<Doctor?> GetByIdAsync(int id);
 

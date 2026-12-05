@@ -1,97 +1,335 @@
-﻿@model ladycare.ViewModels.Account.LoginViewModel
+﻿@model IEnumerable<ladycare.Models.Doctor>
 
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "Home";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
+<!-- HERO SECTION -->
+<section class="hero-section" id="home">
 
-            <div class="card shadow">
-                <div class="card-body p-4">
+    <nav class="main-navbar">
+        <div class="navbar-container">
 
-                    <h2 class="text-center mb-4">
-                        Skin & Body Care Clinic
-                    </h2>
+            <a href="#home" class="brand">
+                <span>LadyCare</span>
+                <small>SKIN & BODY CARE CLINIC</small>
+            </a>
 
-                    <h4 class="text-center mb-4">
-                        Login
-                    </h4>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#doctors">Our Doctors</a>
+            </div>
 
-                    @if (TempData["LoginError"] != null)
-                    {
-                        <div class="alert alert-danger">
-                            @TempData["LoginError"]
-                        </div>
-                    }
+            <div class="nav-actions">
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="nav-login">Login</a>
 
-                    <form asp-controller="Account"
-                          asp-action="Login"
-                          method="post">
-
-                        @Html.AntiForgeryToken()
-
-                        <div class="mb-3">
-                            <label class="form-label">Login As</label>
-
-                            <select asp-for="Role" class="form-select">
-                                <option value="">-- Select Role --</option>
-                                <option value="Admin">Admin</option>
-                                <option value="Doctor">Doctor</option>
-                                <option value="Patient">Patient</option>
-                            </select>
-
-                            <span asp-validation-for="Role"
-                                  class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Email"
-                                   class="form-label"></label>
-
-                            <input asp-for="Email"
-                                   class="form-control"
-                                   placeholder="Enter your email" />
-
-                            <span asp-validation-for="Email"
-                                  class="text-danger"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Password"
-                                   class="form-label"></label>
-
-                            <input asp-for="Password"
-                                   class="form-control"
-                                   placeholder="Enter your password" />
-
-                            <span asp-validation-for="Password"
-                                  class="text-danger"></span>
-                        </div>
-
-                        <div class="form-check mb-3">
-                            <input asp-for="RememberMe"
-                                   class="form-check-input" />
-
-                            <label asp-for="RememberMe"
-                                   class="form-check-label"></label>
-                        </div>
-
-                        <button type="submit"
-                                class="btn btn-dark w-100">
-                            Login
-                        </button>
-
-                    </form>
-
-                </div>
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="nav-register">Get Started</a>
             </div>
 
         </div>
-    </div>
-</div>
+    </nav>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+    <div class="hero-content">
+
+        <div class="hero-text">
+            <span class="hero-subtitle">WELCOME TO LADYCARE</span>
+
+            <h1>Your Beauty,<br />Our Passion.</h1>
+
+            <p>
+                Discover a place where science meets beauty.
+                Our specialists are dedicated to helping you
+                feel confident, beautiful, and cared for.
+            </p>
+
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="hero-button">
+                Discover Your Beauty
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=85"
+                 alt="Skincare treatment" />
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-content">
+
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85"
+                 alt="Professional skincare care" />
+        </div>
+
+        <div class="about-text">
+
+            <span class="section-subtitle">ABOUT LADYCARE</span>
+
+            <h2>Beauty Begins With Care</h2>
+
+            <p>
+                At LadyCare, we believe that beauty is more than
+                appearance. It is about feeling comfortable,
+                confident, and happy in your own skin.
+            </p>
+
+            <p>
+                Our clinic combines professional expertise,
+                modern treatments, and personalized care to
+                create an experience designed around you.
+            </p>
+
+            <div class="about-values">
+
+                <div class="about-value">
+                    <h3>Expert Care</h3>
+                    <p>Professional specialists dedicated to your needs.</p>
+                </div>
+
+                <div class="about-value">
+                    <h3>Personalized</h3>
+                    <p>Treatments tailored to your individual goals.</p>
+                </div>
+
+                <div class="about-value">
+                    <h3>Confidence</h3>
+                    <p>Helping you feel comfortable in your own skin.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="services-section" id="services">
+
+    <div class="services-heading">
+        <span class="section-subtitle">WHAT WE OFFER</span>
+
+        <h2>Our Services</h2>
+
+        <p>
+            Explore our range of professional skin and body
+            treatments designed to help you look and feel your best.
+        </p>
+    </div>
+
+    <div class="services-grid">
+
+        <!-- Service 1 -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=700&q=85"
+                     alt="Skin treatments" />
+            </div>
+
+            <div class="service-info">
+                <h3>Skin Treatments</h3>
+
+                <p>
+                    Professional treatments designed to refresh
+                    your skin and improve its appearance.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Service 2 -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=700&q=85"
+                     alt="Advanced beauty care" />
+            </div>
+
+            <div class="service-info">
+                <h3>Advanced Beauty Care</h3>
+
+                <p>
+                    Modern beauty solutions designed to enhance
+                    your natural features.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Service 3 -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=85"
+                     alt="Body treatments" />
+            </div>
+
+            <div class="service-info">
+                <h3>Body Treatments</h3>
+
+                <p>
+                    Relaxing and effective body treatments
+                    focused on your comfort and well-being.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Service 4 -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=85"
+                     alt="Dermatology care" />
+            </div>
+
+            <div class="service-info">
+                <h3>Dermatology Care</h3>
+
+                <p>
+                    Specialized skin care and professional
+                    dermatological consultations.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DOCTORS SECTION -->
+<section class="doctors-section" id="doctors">
+
+    <div class="doctors-heading">
+
+        <span class="section-subtitle">OUR SPECIALISTS</span>
+
+        <h2>Meet Our Doctors</h2>
+
+        <p>
+            Meet our dedicated professionals, committed to
+            providing you with personalized care and expertise.
+        </p>
+
+    </div>
+
+    <div class="doctors-grid">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var doctor in Model)
+            {
+                <div class="doctor-card">
+
+                    <div class="doctor-image">
+                        <div class="doctor-placeholder">
+                            <span>LC</span>
+                        </div>
+                    </div>
+
+                    <div class="doctor-info">
+
+                        <h3>Dr. @doctor.ApplicationUser.FullName</h3>
+
+                        <p class="doctor-specialty">
+                            @doctor.Specialization.Name
+                        </p>
+
+                        <p class="doctor-fee">
+                            Consultation Fee:
+                            <strong>
+                                @doctor.ConsultationFee.ToString("N0") EGP
+                            </strong>
+                        </p>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="no-doctors">
+                <p>
+                    Our specialists will be available here soon.
+                    Stay tuned!
+                </p>
+            </div>
+        }
+
+    </div>
+
+    <div class="doctors-button">
+        <a asp-controller="Account"
+           asp-action="Register"
+           class="hero-button">
+            Get Started With LadyCare
+        </a>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="main-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>LadyCare</h2>
+
+            <p>
+                Skin & Body Care Clinic
+            </p>
+
+            <p>
+                Your beauty, our passion.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#doctors">Our Doctors</a>
+        </div>
+
+        <div class="footer-account">
+            <h3>Account</h3>
+
+            <a asp-controller="Account"
+               asp-action="Login">Login</a>
+
+            <a asp-controller="Account"
+               asp-action="Register">Register</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; @DateTime.Now.Year LadyCare Clinic. All rights reserved.</p>
+    </div>
+
+</footer>

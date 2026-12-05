@@ -19,7 +19,7 @@ namespace ladycare.Models
 
         [Range(0, 100000)]
         public decimal ConsultationFee { get; set; }
-
+        
         public bool IsApproved { get; set; } = false;
 
         public bool IsActive { get; set; } = true;

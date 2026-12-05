@@ -1,0 +1,94 @@
+﻿@model ladycare.ViewModels.Account.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-brand">
+            <h1>LadyCare</h1>
+            <span>SKIN & BODY CARE CLINIC</span>
+        </div>
+
+        <div class="login-heading">
+            <h2>Welcome Back</h2>
+            <p>Sign in to continue your journey with us.</p>
+        </div>
+
+        <div asp-validation-summary="ModelOnly"
+             class="login-validation-summary"></div>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="login-form-group">
+                <label asp-for="Role">Login As</label>
+
+                <select asp-for="Role" class="login-input">
+                    <option value="">-- Select Role --</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Doctor">Doctor</option>
+                    <option value="Patient">Patient</option>
+                </select>
+
+                <span asp-validation-for="Role"
+                      class="login-error"></span>
+            </div>
+
+            <div class="login-form-group">
+                <label asp-for="Email">Email Address</label>
+
+                <input asp-for="Email"
+                       class="login-input"
+                       placeholder="Enter your email"
+                       autocomplete="username" />
+
+                <span asp-validation-for="Email"
+                      class="login-error"></span>
+            </div>
+
+            <div class="login-form-group">
+                <label asp-for="Password">Password</label>
+
+                <input asp-for="Password"
+                       type="password"
+                       class="login-input"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" />
+
+                <span asp-validation-for="Password"
+                      class="login-error"></span>
+            </div>
+
+            <div class="login-remember">
+                <input asp-for="RememberMe" />
+                <label asp-for="RememberMe">Remember me</label>
+            </div>
+
+            <button type="submit" class="login-submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="login-back">
+            <a asp-controller="Home" asp-action="Index">
+                <span>←</span> Back to Home
+            </a>
+        </div>
+
+        <div class="login-bottom-decoration"></div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

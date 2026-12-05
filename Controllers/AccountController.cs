@@ -1,4 +1,5 @@
-﻿using ladycare.Models;
+﻿
+using ladycare.Models;
 using ladycare.ViewModels.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -18,33 +19,39 @@ namespace ladycare.Controllers
             _signInManager = signInManager;
         }
 
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View(new LoginViewModel());
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                TempData["LoginError"] =
-                    "Please enter all required information.";
-
-                return RedirectToAction("Index", "Home");
+                return View(model);
             }
 
             var user = await _userManager.FindByEmailAsync(model.Email);
 
             if (user == null)
             {
-                TempData["LoginError"] = "Invalid email or password.";
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Invalid email or password.");
 
-                return RedirectToAction("Index", "Home");
+                return View(model);
             }
 
             if (!await _userManager.IsInRoleAsync(user, model.Role))
             {
-                TempData["LoginError"] =
-                    $"This account is not registered as a {model.Role}.";
+                ModelState.AddModelError(
+                    string.Empty,
+                    $"This account is not registered as a {model.Role}.");
 
-                return RedirectToAction("Index", "Home");
+                return View(model);
             }
 
             var result = await _signInManager.PasswordSignInAsync(
@@ -58,31 +65,30 @@ namespace ladycare.Controllers
                 if (model.Role == "Admin")
                 {
                     return RedirectToAction(
-                        "Index",
-                        "Dashboard",
+                        "Index", "Dashboard",
                         new { area = "Admin" });
                 }
 
                 if (model.Role == "Doctor")
                 {
                     return RedirectToAction(
-                        "Index",
-                        "Dashboard",
+                        "Index", "Dashboard",
                         new { area = "Doctor" });
                 }
 
                 if (model.Role == "Patient")
                 {
                     return RedirectToAction(
-                        "Index",
-                        "Dashboard",
+                        "Index", "Dashboard",
                         new { area = "Patient" });
                 }
             }
 
-            TempData["LoginError"] = "Invalid email or password.";
+            ModelState.AddModelError(
+                string.Empty,
+                "Invalid email or password.");
 
-            return RedirectToAction("Index", "Home");
+            return View(model);
         }
 
         [HttpPost]
