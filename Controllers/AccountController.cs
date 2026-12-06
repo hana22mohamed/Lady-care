@@ -1,4 +1,5 @@
-﻿using ladycare.Models;
+﻿
+using ladycare.Models;
 using ladycare.ViewModels.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -9,13 +10,16 @@ namespace ladycare.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
 
         public AccountController(
             UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager)
+            SignInManager<ApplicationUser> signInManager,
+            RoleManager<IdentityRole> roleManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _roleManager = roleManager;
         }
 
         [HttpPost]
@@ -110,11 +114,42 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
+            // Check if Patient role exists
+            if (!await _roleManager.RoleExistsAsync("Patient"))
+            {
+                var roleResult = await _roleManager.CreateAsync(
+                    new IdentityRole("Patient"));
+
+                if (!roleResult.Succeeded)
+                {
+                    foreach (var error in roleResult.Errors)
+                    {
+                        ModelState.AddModelError(
+                            string.Empty,
+                            error.Description);
+                    }
+
+                    return View(model);
+                }
+            }
+            var existingUser = await _userManager.FindByEmailAsync(model.Email);
+
+            if (existingUser != null)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Email),
+                    "This email is already registered.");
+
+                return View(model);
+            }
+
             var user = new ApplicationUser
             {
                 UserName = model.Email,
                 Email = model.Email,
-                FullName = model.FullName
+                FullName = model.FullName,
+                PhoneNumber = model.PhoneNumber
+
             };
 
             var result = await _userManager.CreateAsync(
@@ -123,7 +158,30 @@ namespace ladycare.Controllers
 
             if (result.Succeeded)
             {
-                return RedirectToAction("Index", "Home");
+                // Assign Patient role to the new user
+                var roleAssignment = await _userManager.AddToRoleAsync(
+                    user,
+                    "Patient");
+
+                if (roleAssignment.Succeeded)
+                {
+                    TempData["RegisterSuccess"] =
+                       "Account created successfully. Please log in.";
+
+                    return RedirectToAction("Index", "Home");
+                }
+
+                // Delete account if role assignment fails
+                await _userManager.DeleteAsync(user);
+
+                foreach (var error in roleAssignment.Errors)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        error.Description);
+                }
+
+                return View(model);
             }
 
             foreach (var error in result.Errors)

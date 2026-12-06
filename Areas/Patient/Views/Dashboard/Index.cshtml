@@ -1,0 +1,47 @@
+﻿@model ladycare.ViewModels.Patient.PatientDashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">PATIENT</span>
+
+            <h1>Welcome, @Model.FullName</h1>
+
+            <p>
+                Manage your appointments and your account from here.
+            </p>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+
+        <div class="dashboard-panel">
+
+            <div class="dashboard-panel-header">
+                <div>
+                    <span class="eyebrow">APPOINTMENTS</span>
+
+                    <h2>My Appointments</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-message">
+                <div>
+                    <strong>No appointments to show yet.</strong>
+
+                    <p>
+                        Your upcoming and recent appointments will appear here.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

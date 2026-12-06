@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Folder Include="Areas\Admin\NewFolder\" />
     <Folder Include="Areas\Admin\Views\Appointements\" />
     <Folder Include="Areas\Admin\Views\Reports\" />
     <Folder Include="Areas\Admin\Views\Services\" />
