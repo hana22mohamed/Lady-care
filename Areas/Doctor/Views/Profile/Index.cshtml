@@ -1,0 +1,40 @@
+﻿@model ladycare.ViewModels.Doctor.DoctorProfileViewModel
+
+@{
+    Layout = "~/Areas/Doctor/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="admin-page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCTOR PANEL</span>
+            <h1>My Profile</h1>
+            <p>Your personal and professional information.</p>
+        </div>
+
+        <div>
+            <a asp-action="Edit" class="btn btn-dark">Edit Profile</a>
+            <a asp-controller="Password" asp-action="Index" class="btn btn-secondary">Change Password</a>
+        </div>
+    </div>
+  
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="table-card" style="padding:24px;">
+        <table class="admin-table">
+            <tbody>
+                <tr><th>Full Name</th><td>@Model.FullName</td></tr>
+                <tr><th>Email</th><td>@Model.Email</td></tr>
+                <tr><th>Phone Number</th><td>@(string.IsNullOrWhiteSpace(Model.PhoneNumber) ? "Not provided" : Model.PhoneNumber)</td></tr>
+                <tr><th>Specialization</th><td>@Model.Specialization</td></tr>
+                <tr><th>Consultation Fee</th><td>@Model.ConsultationFee.ToString("0.##")</td></tr>
+                <tr><th>Approval</th><td>@(Model.IsApproved ? "Approved" : "Pending")</td></tr>
+                <tr><th>Status</th><td>@(Model.IsActive ? "Active" : "Inactive")</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
