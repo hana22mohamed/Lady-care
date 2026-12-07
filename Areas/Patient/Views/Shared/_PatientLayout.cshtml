@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -6,7 +7,8 @@
 
     <title>Patient | Skin & Body Care Clinic</title>
 
-    <link rel="stylesheet" href="~/css/admin.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -19,7 +21,6 @@
         </div>
 
         <nav class="admin-nav">
-
             <a asp-area="Patient"
                asp-controller="Dashboard"
                asp-action="Index">
@@ -31,7 +32,6 @@
                asp-action="Index">
                 Profile
             </a>
-
         </nav>
 
         <div class="admin-user">
@@ -52,9 +52,7 @@
     </header>
 
     <main class="admin-main">
-
         @RenderBody()
-
     </main>
 
     @RenderSection("Scripts", required: false)
