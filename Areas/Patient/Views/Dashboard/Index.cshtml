@@ -1,46 +1,327 @@
 ﻿@model ladycare.ViewModels.Patient.PatientDashboardViewModel
 
 @{
-    ViewData["Title"] = "Dashboard";
+    ViewData["Title"] = "Patient Dashboard";
 }
 
-<div class="admin-page">
+<div class="admin-page patient-dashboard-page">
 
+    <!-- Welcome Header -->
     <div class="page-header">
         <div>
-            <span class="eyebrow">PATIENT</span>
+            <span class="eyebrow">PATIENT PORTAL</span>
 
-            <h1>Welcome, @Model.FullName</h1>
+            <h1>Welcome back, @Model.FullName!</h1>
 
             <p>
-                Manage your appointments and your account from here.
+                Manage your appointments and keep track of your healthcare.
             </p>
         </div>
     </div>
 
-    <div class="dashboard-content">
+    <div class="patient-dashboard">
 
-        <div class="dashboard-panel">
+        <!-- Dashboard Statistics -->
+        <div class="patient-stats">
 
-            <div class="dashboard-panel-header">
+            <div class="stat-card">
+                <div class="stat-icon appointment-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+
                 <div>
-                    <span class="eyebrow">APPOINTMENTS</span>
-
-                    <h2>My Appointments</h2>
+                    <span>Total Appointments</span>
+                    <h2>@Model.Appointments.Count</h2>
                 </div>
             </div>
 
-            <div class="dashboard-message">
-                <div>
-                    <strong>No appointments to show yet.</strong>
+            <div class="stat-card">
+                <div class="stat-icon doctor-icon">
+                    <i class="fas fa-user-doctor"></i>
+                </div>
 
-                    <p>
-                        Your upcoming and recent appointments will appear here.
-                    </p>
+                <div>
+                    <span>My Doctors</span>
+                    <h2>@Model.Doctors.Count</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon service-icon">
+                    <i class="fas fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <span>Available Services</span>
+                    <h2>@Model.Services.Count</h2>
                 </div>
             </div>
 
         </div>
+
+        <!-- MY APPOINTMENTS -->
+        <section class="patient-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR SCHEDULE</span>
+                    <h2>My Appointments</h2>
+                    <p>Keep track of your clinic visits.</p>
+                </div>
+
+                <span class="section-count">
+                    @Model.Appointments.Count
+                </span>
+            </div>
+
+            @if (Model.Appointments.Any())
+            {
+                <div class="appointment-grid">
+
+                    @foreach (var appointment in Model.Appointments)
+                    {
+                        <article class="appointment-card">
+
+                            <div class="appointment-top">
+
+                                <div class="appointment-date">
+                                    <i class="fas fa-calendar"></i>
+                                    @appointment.AppointmentDate.ToString("dd MMM yyyy")
+                                </div>
+
+                                <span class="status-badge status-@appointment.Status.ToString().ToLower()">
+                                    @appointment.Status
+                                </span>
+
+                            </div>
+
+                            <div class="appointment-doctor">
+                                <div class="doctor-avatar">
+                                    @{
+                                        var doctorName =
+                                        appointment.Doctor?.ApplicationUser?.FullName
+                                        ?? "Doctor";
+                                    }
+
+                                @doctorName.Substring(0, 1).ToUpper()
+                            </div>
+
+                            <div>
+                                <h3>Dr. @doctorName</h3>
+
+                                <p>
+                                    @(appointment.Doctor?.Specialization?.Name
+                                                                    ?? "Specialization unavailable")
+                            </p>
+                        </div>
+                    </div>
+
+                            <div class="appointment-details">
+
+                                <div class="appointment-detail">
+                                    <span>
+                                        <i class="fas fa-stethoscope"></i>
+                                        Service
+                                    </span>
+
+                                    <strong>
+                                        @(appointment.Service?.Name ?? "N/A")
+                                    </strong>
+                                </div>
+
+                                <div class="appointment-detail">
+                                    <span>
+                                        <i class="fas fa-clock"></i>
+                                        Time
+                                    </span>
+
+                                    <strong>
+                                        @appointment.AppointmentDate.ToString("hh:mm tt")
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <div class="appointment-footer">
+                                <span>Appointment Fee</span>
+
+                                <strong>
+                                    @appointment.Price.ToString("N2") EGP
+                                </strong>
+                            </div>
+
+                        </article>
+                                }
+
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        <i class="fas fa-calendar-xmark"></i>
+                    </div>
+
+                    <h3>No appointments yet</h3>
+
+                    <p>
+                        You haven't booked an appointment yet.
+                        Your upcoming appointments will appear here.
+                    </p>
+
+                </div>
+            }
+
+        </section>
+
+
+        <!-- MY DOCTORS -->
+        <section class="patient-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR CARE TEAM</span>
+                    <h2>Doctors I've Booked</h2>
+                    <p>Get to know the doctors you've scheduled visits with.</p>
+                </div>
+
+                <span class="section-count">
+                    @Model.Doctors.Count
+                </span>
+            </div>
+
+            @if (Model.Doctors.Any())
+            {
+                <div class="doctor-grid">
+
+                    @foreach (var doctor in Model.Doctors)
+                    {
+                        <article class="doctor-card">
+
+                            <div class="doctor-card-main">
+
+                                <div class="doctor-avatar doctor-avatar-large">
+                                    @{
+                                        var fullName =
+                                        doctor.ApplicationUser?.FullName
+                                        ?? "Doctor";
+                                    }
+
+                                @fullName.Substring(0, 1).ToUpper()
+                            </div>
+
+                            <div class="doctor-info">
+
+                                <h3>Dr. @fullName</h3>
+
+                                <p>
+                                    @(doctor.Specialization?.Name
+                                                                    ?? "Specialization unavailable")
+                            </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="doctor-fee">
+                                <span>Consultation Fee</span>
+
+                                <strong>
+                                    @doctor.ConsultationFee.ToString("N2") EGP
+                                </strong>
+                            </div>
+
+                        </article>
+                                }
+
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        <i class="fas fa-user-doctor"></i>
+                    </div>
+
+                    <h3>No booked doctors yet</h3>
+
+                    <p>
+                        Doctors will appear here after you book an appointment.
+                    </p>
+
+                </div>
+            }
+
+        </section>
+
+
+        <!-- MY SERVICES -->
+        <section class="patient-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PERSONALIZED SERVICES</span>
+                    <h2>Services From My Doctors</h2>
+                    <p>Explore services offered by the doctors you've booked.</p>
+                </div>
+
+                <span class="section-count">
+                    @Model.Services.Count
+                </span>
+            </div>
+
+            @if (Model.Services.Any())
+            {
+                <div class="service-grid">
+
+                    @foreach (var service in Model.Services)
+                    {
+                        <article class="service-card">
+
+                            <div class="service-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+
+                            <h3>@service.Name</h3>
+
+                            <p>
+                                @(string.IsNullOrWhiteSpace(service.Description)
+                                                        ? "Discover this clinic service."
+                                                        : service.Description)
+                    </p>
+
+                            <div class="service-price">
+                                <span>Starting price</span>
+                                <strong>
+                                    @service.Price.ToString("N2") EGP
+                                </strong>
+                            </div>
+
+                        </article>
+                                }
+
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+
+                    <h3>No services to display</h3>
+
+                    <p>
+                        Services offered by your booked doctors will appear here.
+                    </p>
+
+                </div>
+            }
+
+        </section>
 
     </div>
 
