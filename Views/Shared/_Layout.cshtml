@@ -1,50 +1,277 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ladycare</title>
+
+    <title>@ViewData["Title"] - LadyCare Clinic</title>
+
     <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/ladycare.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ladycare</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+<body class="public-site">
+
+    <!-- NAVBAR -->
+    <header class="public-header">
+
+        <nav class="navbar navbar-expand-lg ladycare-navbar">
+
+            <div class="container">
+
+                <!-- Logo -->
+                <a class="navbar-brand ladycare-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="brand-name">LadyCare</span>
+                    <span class="brand-subtitle">SKIN & BODY CLINIC</span>
+
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler ladycare-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#ladyCareNavbar"
+                        aria-controls="ladyCareNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse"
+                     id="ladyCareNavbar">
+
+                    <ul class="navbar-nav mx-auto ladycare-nav">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="about">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="services">
+                                Services
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="doctors">
+                                Our Doctors
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <!-- Account Actions -->
+                    <div class="navbar-actions">
+
+                        <a asp-area=""
+                           asp-controller="Account"
+                           asp-action="Login"
+                           class="login-link">
+                            Login
+                        </a>
+
+                        <a asp-area=""
+                           asp-controller="Account"
+                           asp-action="Register"
+                           class="nav-book-btn">
+                            Book Appointment
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+    <main role="main" class="public-main">
+        @RenderBody()
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="ladycare-footer">
+
         <div class="container">
-            &copy; 2026 - ladycare - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+            <div class="row gy-5">
+
+                <!-- Clinic Information -->
+                <div class="col-lg-4 col-md-6">
+
+                    <a class="footer-brand"
+                       asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">
+
+                        LadyCare
+                    </a>
+
+                    <p class="footer-description">
+                        Your beauty and wellness journey starts here.
+                        We are dedicated to providing personalized
+                        skincare and body care experiences.
+                    </p>
+
+                </div>
+
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+
+                    <h5 class="footer-heading">Quick Links</h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="about">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="services">
+                                Our Services
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="doctors">
+                                Our Doctors
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Account -->
+                <div class="col-lg-2 col-md-6">
+
+                    <h5 class="footer-heading">Your Account</h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a asp-controller="Account"
+                               asp-action="Login">
+                                Login
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Account"
+                               asp-action="Register">
+                                Create Account
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Booking -->
+                <div class="col-lg-4 col-md-6">
+
+                    <h5 class="footer-heading">Your Next Visit</h5>
+
+                    <p class="footer-description">
+                        Take the first step toward your beauty
+                        and wellness goals.
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="doctors"
+                       class="footer-book-btn">
+                        Explore Our Doctors
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; @DateTime.Now.Year LadyCare Clinic.
+                    All rights reserved.
+                </p>
+
+                <a asp-controller="Home"
+                   asp-action="Privacy">
+                    Privacy Policy
+                </a>
+
+            </div>
+
         </div>
+
     </footer>
+
+
+    <!-- SCRIPTS -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

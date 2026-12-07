@@ -487,3 +487,455 @@ body {
             grid-template-columns: 1fr;
         }
 }
+
+/* =========================================
+   LADYCARE PUBLIC WEBSITE
+========================================= */
+
+.public-site {
+    min-height: 100vh;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #faf8f4;
+}
+
+.public-main {
+    flex: 1;
+    width: 100%;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.public-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #faf8f4;
+    border-bottom: 1px solid #eee7dd;
+}
+
+.ladycare-navbar {
+    min-height: 88px;
+    padding: 12px 0;
+    background-color: #faf8f4;
+}
+
+.ladycare-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    margin-right: 30px;
+}
+
+.brand-name {
+    color: #49372c;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.brand-subtitle {
+    color: #aa895c;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 6px;
+}
+
+.ladycare-nav {
+    align-items: center;
+    gap: 12px;
+}
+
+    .ladycare-nav .nav-link {
+        color: #55483e;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 12px 13px !important;
+        transition: color .2s ease;
+    }
+
+        .ladycare-nav .nav-link:hover {
+            color: #aa895c;
+        }
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.login-link {
+    color: #49372c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+    .login-link:hover {
+        color: #aa895c;
+    }
+
+.nav-book-btn {
+    display: inline-block;
+    padding: 13px 23px;
+    background-color: #49372c;
+    color: #fffaf2;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    transition: all .25s ease;
+}
+
+    .nav-book-btn:hover {
+        background-color: #aa895c;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+.ladycare-toggler {
+    border: 1px solid #d8c9b5;
+    padding: 8px 10px;
+}
+
+    .ladycare-toggler:focus {
+        box-shadow: none;
+    }
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.ladycare-footer {
+    background-color: #302b27;
+    color: #faf8f4;
+    padding: 65px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-brand {
+    display: inline-block;
+    color: #f5eadb;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+    .footer-brand:hover {
+        color: #d1b58d;
+    }
+
+.footer-description {
+    color: #c6b9a9;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 330px;
+    margin-bottom: 20px;
+}
+
+.footer-heading {
+    color: #e4cba7;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 13px;
+    }
+
+    .footer-links a {
+        color: #c6b9a9;
+        font-size: 13px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+        .footer-links a:hover {
+            color: #e4cba7;
+            padding-left: 4px;
+        }
+
+.footer-book-btn {
+    display: inline-block;
+    background-color: #b39870;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color .2s ease;
+}
+
+    .footer-book-btn:hover {
+        background-color: #96784e;
+        color: #fff;
+    }
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    margin-top: 45px;
+    padding-top: 22px;
+}
+
+    .footer-bottom p,
+    .footer-bottom a {
+        color: #b9aa98;
+        font-size: 12px;
+        margin: 0;
+        text-decoration: none;
+    }
+
+        .footer-bottom a:hover {
+            color: #e4cba7;
+        }
+
+/* =========================================
+   RESPONSIVE NAVBAR & FOOTER
+========================================= */
+
+@media (max-width: 991px) {
+
+    .ladycare-navbar {
+        padding: 14px 0;
+    }
+
+    .ladycare-nav {
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 15px;
+    }
+
+        .ladycare-nav .nav-link {
+            padding: 10px 0 !important;
+        }
+
+    .navbar-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px 0 10px;
+    }
+
+    .ladycare-footer {
+        padding-top: 45px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .brand-name {
+        font-size: 25px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ladycare-footer {
+        margin-top: 35px;
+    }
+}
+
+/* =========================================
+   LADYCARE HERO SECTION
+========================================= */
+
+.ladycare-hero {
+    background-color: #faf8f4;
+    padding: 75px 0 90px;
+    overflow: hidden;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #aa895c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    color: #302b27;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 4.5vw, 59px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+    .hero-title span {
+        color: #aa895c;
+        display: inline;
+    }
+
+.hero-description {
+    color: #82786e;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 490px;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-primary-btn {
+    display: inline-block;
+    background-color: #49372c;
+    color: #fffaf2;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+    .hero-primary-btn:hover {
+        background-color: #aa895c;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+.hero-secondary-btn {
+    display: inline-block;
+    border: 1px solid #bba88f;
+    color: #49372c;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+    .hero-secondary-btn:hover {
+        background-color: #eee5d8;
+        color: #49372c;
+    }
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    color: #93877a;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.hero-note-line {
+    width: 35px;
+    height: 1px;
+    background-color: #aa895c;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    padding: 0 0 35px 25px;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: 510px;
+    object-fit: cover;
+    border-radius: 180px 180px 8px 8px;
+    box-shadow: 0 15px 40px rgba(48, 43, 39, .12);
+}
+
+.hero-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 75%;
+    background-color: #fffdf9;
+    padding: 20px 24px;
+    border-left: 3px solid #aa895c;
+    box-shadow: 0 8px 25px rgba(48, 43, 39, .08);
+}
+
+    .hero-image-caption span {
+        color: #aa895c;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .hero-image-caption p {
+        color: #49372c;
+        font-family: Georgia, serif;
+        font-size: 16px;
+        margin: 7px 0 0;
+    }
+
+/* Responsive */
+
+@media (max-width: 991px) {
+    .ladycare-hero {
+        padding: 55px 0 70px;
+    }
+
+    .hero-image {
+        height: 450px;
+    }
+
+    .hero-image-wrapper {
+        padding-left: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .ladycare-hero {
+        padding: 40px 0 55px;
+    }
+
+    .hero-title {
+        font-size: 39px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-image {
+        height: 370px;
+        border-radius: 130px 130px 8px 8px;
+    }
+
+    .hero-image-caption {
+        width: 85%;
+        padding: 15px;
+    }
+
+    .hero-note {
+        margin-top: 25px;
+    }
+}
