@@ -1,0 +1,101 @@
+﻿@model ladycare.ViewModels.Patient.PatientProfileViewModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">PATIENT</span>
+
+            <h1>My Profile</h1>
+
+            <p>
+                View and update your personal information.
+            </p>
+        </div>
+    </div>
+
+    @if (TempData["ProfileSuccess"] != null)
+    {
+        <div class="dashboard-message success-message"
+             style="margin-bottom: 24px;">
+            <div>
+                <strong>@TempData["ProfileSuccess"]</strong>
+            </div>
+        </div>
+    }
+
+    <div class="doctor-form-card">
+
+        <div class="doctor-form-intro">
+            <h2>Personal Information</h2>
+
+            <p>
+                Your email is used to log in, so it cannot be changed here.
+            </p>
+        </div>
+
+        <form asp-area="Patient"
+              asp-controller="Profile"
+              asp-action="Index"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label asp-for="FullName"></label>
+
+                    <input asp-for="FullName"
+                           class="clinic-input" />
+
+                    <span asp-validation-for="FullName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+
+                    <input asp-for="Email"
+                           class="clinic-input"
+                           readonly />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="PhoneNumber"></label>
+
+                    <input asp-for="PhoneNumber"
+                           type="tel"
+                           class="clinic-input" />
+
+                    <span asp-validation-for="PhoneNumber"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div style="margin-top: 28px; display: flex; justify-content: space-between; align-items: center;">
+
+                <a asp-area="Patient"
+                   asp-controller="Profile"
+                   asp-action="ChangePassword"
+                   class="btn btn-outline-dark">
+                    Change Password
+                </a>
+
+                <button type="submit" class="btn btn-dark">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
