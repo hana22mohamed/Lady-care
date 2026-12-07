@@ -2,6 +2,7 @@
 using ladycare.ViewModels.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using ladycare.UnitOfWork.Interfaces;
 
 namespace ladycare.Controllers
 {
@@ -9,14 +10,18 @@ namespace ladycare.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IUnitOfWork _unitOfWork;
 
         public AccountController(
-            UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager)
+             UserManager<ApplicationUser> userManager,
+             SignInManager<ApplicationUser> signInManager,
+             IUnitOfWork unitOfWork)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _unitOfWork = unitOfWork;
         }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -45,6 +50,23 @@ namespace ladycare.Controllers
                     $"This account is not registered as a {model.Role}.";
 
                 return RedirectToAction("Index", "Home");
+            }
+
+            if (model.Role == "Doctor")
+            {
+                var doctor = await _unitOfWork.Doctors.GetByUserIdAsync(user.Id);
+
+                if (doctor == null || !doctor.IsActive)
+                {
+                    TempData["LoginError"] = "Your account is deactivated. Please contact the admin.";
+                    return RedirectToAction("Index", "Home");
+                }
+
+                if (!doctor.IsApproved)
+                {
+                    TempData["LoginError"] = "Your account is pending admin approval.";
+                    return RedirectToAction("Index", "Home");
+                }
             }
 
             var result = await _signInManager.PasswordSignInAsync(

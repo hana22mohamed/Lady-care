@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Doctor | Skin & Body Care Clinic</title>
+    <link rel="stylesheet" href="~/css/admin.css" />
+</head>
+<body>
+
+    <header class="admin-header">
+
+        <div class="brand">
+            <div class="brand-name">Skin & Body</div>
+            <div class="brand-subtitle">BEAUTY CLINIC</div>
+        </div>
+
+        <nav class="admin-nav">
+            <a asp-area="Doctor" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+        </nav>
+
+        <div class="admin-user">
+            <span>@User.Identity?.Name</span>
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" style="margin:0">
+                <button type="submit"
+                        style="background:none;border:none;padding:0;color:#c9a66b;cursor:pointer;font-size:14px;">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </header>
+
+    <main class="admin-main">
+        @RenderBody()
+    </main>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

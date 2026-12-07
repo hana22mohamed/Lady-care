@@ -12,6 +12,8 @@ namespace ladycare.Repositories.Interfaces
 
         void Update(Doctor doctor);
 
-      
+        Task<Doctor?> GetByUserIdAsync(string userId);
+
+
     }
 }
