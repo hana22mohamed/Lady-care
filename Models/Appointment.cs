@@ -1,3 +1,5 @@
+
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace ladycare.Models
@@ -30,10 +32,10 @@ namespace ladycare.Models
         [StringLength(500)]
         public string? Notes { get; set; }
 
-        public AppointmentStatus Status { get; set; }
-            = AppointmentStatus.Pending;
+        [Required]
+        [StringLength(30)]
+        public string Status { get; set; } = "Pending";
 
-        public DateTime CreatedAt { get; set; }
-            = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }
