@@ -1,6 +1,6 @@
 ﻿
+
 using ladycare.Models;
-using ladycare.ViewModels.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,16 +22,15 @@ namespace ladycare.Controllers
             _roleManager = roleManager;
         }
 
-        // Login - GET
+        // GET: Login
         [HttpGet]
         public IActionResult Login(string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
-
-            return View(new LoginViewModel());
+            return View();
         }
 
-        // Login - POST
+        // POST: Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(
@@ -45,8 +44,7 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
-            var user = await _userManager.FindByEmailAsync(
-                model.Email);
+            var user = await _userManager.FindByEmailAsync(model.Email);
 
             if (user == null)
             {
@@ -57,65 +55,85 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
-            if (string.IsNullOrEmpty(model.Role) ||
-                !await _userManager.IsInRoleAsync(user, model.Role))
+            // Check that the selected role matches the user's actual role.
+            var hasSelectedRole = await _userManager.IsInRoleAsync(
+                user,
+                model.Role);
+
+            if (!hasSelectedRole)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "This account is not registered with the selected role.");
+                    "You do not have permission to log in using this portal.");
 
                 return View(model);
             }
 
             var result = await _signInManager.PasswordSignInAsync(
-                user,
+                user.UserName!,
                 model.Password,
                 model.RememberMe,
                 lockoutOnFailure: false);
 
             if (result.Succeeded)
             {
-                // Allow patients to return to their requested page.
+                // Redirect to the requested local URL for patients.
                 if (model.Role == "Patient" &&
                     !string.IsNullOrEmpty(returnUrl) &&
                     Url.IsLocalUrl(returnUrl))
                 {
-                    return LocalRedirect(returnUrl);
+                    return Redirect(returnUrl);
                 }
 
-                if (model.Role == "Admin")
+                // Redirect according to the selected role.
+                switch (model.Role)
                 {
-                    return RedirectToAction(
-                        "Index",
-                        "Dashboard",
-                        new { area = "Admin" });
-                }
+                    case "Admin":
+                        return RedirectToAction(
+                            "Dashboard",
+                            "Dashboard",
+                            new { area = "Admin" });
 
-                if (model.Role == "Doctor")
-                {
-                    return RedirectToAction(
-                        "Index",
-                        "Dashboard",
-                        new { area = "Doctor" });
-                }
+                    case "Doctor":
+                        return RedirectToAction(
+                            "Dashboard",
+                            "Dashboard",
+                            new { area = "Doctor" });
 
-                if (model.Role == "Patient")
-                {
-                    return RedirectToAction(
-                        "Index",
-                        "Dashboard",
-                        new { area = "Patient" });
+                    case "Patient":
+                        return RedirectToAction(
+                            "Dashboard",
+                            "Dashboard",
+                            new { area = "Patient" });
+
+                    default:
+                        await _signInManager.SignOutAsync();
+
+                        ModelState.AddModelError(
+                            string.Empty,
+                            "Invalid role.");
+
+                        return View(model);
                 }
             }
 
-            ModelState.AddModelError(
-                string.Empty,
-                "Invalid email or password.");
+            if (result.IsLockedOut)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Your account is temporarily locked. Please try again later.");
+            }
+            else
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Invalid email or password.");
+            }
 
             return View(model);
         }
 
-        // Logout
+        // POST: Logout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
@@ -125,25 +143,24 @@ namespace ladycare.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        // Register - GET
+        // GET: Register
         [HttpGet]
         public IActionResult Register()
         {
             return View();
         }
 
-        // Register - POST
+        // POST: Register
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Register(
-            RegisterViewModel model)
+        public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
 
-            // Ensure Patient role exists.
+            // Ensure that the Patient role exists.
             if (!await _roleManager.RoleExistsAsync("Patient"))
             {
                 var roleResult = await _roleManager.CreateAsync(
@@ -162,6 +179,7 @@ namespace ladycare.Controllers
                 }
             }
 
+            // Check whether the email is already registered.
             var existingUser = await _userManager.FindByEmailAsync(
                 model.Email);
 
@@ -174,6 +192,7 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
+            // Create the new patient account.
             var user = new ApplicationUser
             {
                 UserName = model.Email,
@@ -188,7 +207,7 @@ namespace ladycare.Controllers
 
             if (result.Succeeded)
             {
-                // Assign Patient role.
+                // Assign the Patient role to the new account.
                 var roleAssignment = await _userManager.AddToRoleAsync(
                     user,
                     "Patient");
@@ -198,12 +217,10 @@ namespace ladycare.Controllers
                     TempData["RegisterSuccess"] =
                         "Account created successfully. Please log in.";
 
-                    return RedirectToAction(
-                        "Login",
-                        "Account");
+                    return RedirectToAction("Login", "Account");
                 }
 
-                // Delete account if role assignment fails.
+                // Delete the account if role assignment fails.
                 await _userManager.DeleteAsync(user);
 
                 foreach (var error in roleAssignment.Errors)
@@ -216,6 +233,7 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
+            // Display account creation errors.
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError(

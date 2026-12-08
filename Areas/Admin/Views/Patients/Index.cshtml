@@ -1,0 +1,102 @@
+﻿@model IEnumerable<ladycare.ViewModels.Admin.PatientViewModel>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Patients";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">CLINIC MANAGEMENT</span>
+            <h1>Patients</h1>
+            <p>Manage patient accounts and their access status.</p>
+        </div>
+    </div>
+
+    <div class="table-card">
+
+        <form method="get" asp-action="Index" class="mb-4">
+            <input type="text"
+                   name="search"
+                   value="@ViewBag.Search"
+                   placeholder="Search by name or email..."
+                   class="clinic-input" />
+
+            <button type="submit" class="btn btn-dark mt-2">
+                Search
+            </button>
+
+            <a asp-action="Index" class="btn btn-outline-dark mt-2">
+                Clear
+            </a>
+        </form>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <h3>No patients found</h3>
+                <p>There are no patient accounts matching your search.</p>
+            </div>
+        }
+        else
+        {
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var patient in Model)
+                    {
+                        <tr>
+                            <td><strong>@patient.FullName</strong></td>
+                            <td>@patient.Email</td>
+                            <td>@(patient.PhoneNumber ?? "N/A")</td>
+
+                            <td>
+                                @if (patient.IsLockedOut)
+                                {
+                                    <span class="status inactive">Inactive</span>
+                                }
+                                else
+                                {
+                                    <span class="status active">Active</span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@patient.Id"
+                                   class="btn btn-sm btn-outline-dark">
+                                    View
+                                </a>
+
+                                <form asp-action="ToggleStatus"
+                                      asp-route-id="@patient.Id"
+                                      method="post"
+                                      style="display:inline">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-dark">
+                                        @(patient.IsLockedOut ? "Activate" : "Deactivate")
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+    </div>
+</div>

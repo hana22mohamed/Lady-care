@@ -1,0 +1,23 @@
+﻿@model ladycare.ViewModels.Admin.AppointmentViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Appointment Details";
+}
+
+<div class="container-fluid">
+    <h2 class="mb-4">Appointment Details</h2>
+
+    <div class="card shadow-sm p-4">
+        <p><strong>Appointment ID:</strong> @Model.Id</p>
+        <p><strong>Patient:</strong> @Model.PatientName</p>
+        <p><strong>Email:</strong> @Model.PatientEmail</p>
+        <p><strong>Doctor:</strong> @Model.DoctorName</p>
+        <p><strong>Service:</strong> @Model.ServiceName</p>
+        <p><strong>Date:</strong> @Model.AppointmentDate.ToString("dd MMM yyyy hh:mm tt")</p>
+        <p><strong>Status:</strong> @Model.Status</p>
+        <p><strong>Notes:</strong> @(string.IsNullOrWhiteSpace(Model.Notes) ? "No notes" : Model.Notes)</p>
+
+        <a asp-action="Index" class="btn btn-secondary mt-3">Back to Appointments</a>
+    </div>
+</div>
