@@ -6,17 +6,17 @@
 
     var statusClass = Model.Status switch
     {
-        ladycare.Models.AppointmentStatus.Pending => "bg-warning text-dark",
-        ladycare.Models.AppointmentStatus.Confirmed => "bg-success",
-        ladycare.Models.AppointmentStatus.Cancelled => "bg-danger",
-        ladycare.Models.AppointmentStatus.Completed => "bg-primary",
-        ladycare.Models.AppointmentStatus.Rejected => "bg-secondary",
+        "Pending" => "bg-warning text-dark",
+        "Confirmed" => "bg-success",
+        "Cancelled" => "bg-danger",
+        "Completed" => "bg-primary",
+        "Rejected" => "bg-secondary",
         _ => "bg-secondary"
     };
 
     var canCancel = Model.AppointmentDate > DateTime.Now &&
-        (Model.Status == ladycare.Models.AppointmentStatus.Pending ||
-         Model.Status == ladycare.Models.AppointmentStatus.Confirmed);
+        (Model.Status == "Pending" ||
+         Model.Status == "Confirmed");
 }
 
 <div class="container mt-5 mb-5">
@@ -93,8 +93,8 @@
 
                     <p class="text-muted">
                         @(string.IsNullOrWhiteSpace(Model.Notes)
-                            ? "No additional notes provided."
-                            : Model.Notes)
+                                                ? "No additional notes provided."
+                                                : Model.Notes)
                     </p>
 
                     <hr />

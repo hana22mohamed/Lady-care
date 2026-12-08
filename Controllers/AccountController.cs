@@ -1,8 +1,8 @@
 ﻿
-
 using ladycare.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using ladycare.ViewModels.Account;
 
 namespace ladycare.Controllers
 {
@@ -90,19 +90,19 @@ namespace ladycare.Controllers
                 {
                     case "Admin":
                         return RedirectToAction(
-                            "Dashboard",
+                            "Index",
                             "Dashboard",
                             new { area = "Admin" });
 
                     case "Doctor":
                         return RedirectToAction(
-                            "Dashboard",
+                            "Index",
                             "Dashboard",
                             new { area = "Doctor" });
 
                     case "Patient":
                         return RedirectToAction(
-                            "Dashboard",
+                            "Index",
                             "Dashboard",
                             new { area = "Patient" });
 

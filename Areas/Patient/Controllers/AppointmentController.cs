@@ -1,3 +1,4 @@
+
 using ladycare.Data;
 using ladycare.Models;
 using ladycare.ViewModels.Patient;
@@ -42,8 +43,7 @@ namespace ladycare.Areas.Patient.Controllers
         // Booking - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Book(
-            AppointmentBookingViewModel model)
+        public async Task<IActionResult> Book(AppointmentBookingViewModel model)
         {
             var doctorExists = await PopulateBookingData(model);
 
@@ -96,8 +96,9 @@ namespace ladycare.Areas.Patient.Controllers
                 .AnyAsync(a =>
                     a.DoctorId == model.DoctorId &&
                     a.AppointmentDate == requestedDate &&
-                    (a.Status == AppointmentStatus.Pending ||
-                     a.Status == AppointmentStatus.Confirmed));
+                    (a.Status == "Pending" ||
+                     a.Status == "Confirmed"));
+
             if (isDoctorBusy)
             {
                 ModelState.AddModelError(
@@ -115,7 +116,7 @@ namespace ladycare.Areas.Patient.Controllers
                 AppointmentDate = model.AppointmentDate,
                 Price = doctorService!.Price,
                 Notes = model.Notes,
-                Status = AppointmentStatus.Pending,
+                Status = "Pending",
                 CreatedAt = DateTime.Now
             };
 
@@ -130,6 +131,7 @@ namespace ladycare.Areas.Patient.Controllers
                 nameof(Book),
                 new { doctorId = model.DoctorId });
         }
+
         // My Appointments
         [HttpGet]
         public async Task<IActionResult> MyAppointments()
@@ -157,9 +159,9 @@ namespace ladycare.Areas.Patient.Controllers
 
             var appointment = await _context.Appointments
                 .Include(a => a.Doctor)
-                  .ThenInclude(d => d.ApplicationUser)
+                    .ThenInclude(d => d.ApplicationUser)
                 .Include(a => a.Doctor)
-                  .ThenInclude(d => d.Specialization)
+                    .ThenInclude(d => d.Specialization)
                 .Include(a => a.Service)
                 .FirstOrDefaultAsync(a =>
                     a.Id == id &&
@@ -192,8 +194,8 @@ namespace ladycare.Areas.Patient.Controllers
             }
 
             if (appointment.AppointmentDate <= DateTime.Now ||
-                (appointment.Status != AppointmentStatus.Pending &&
-                 appointment.Status != AppointmentStatus.Confirmed))
+                (appointment.Status != "Pending" &&
+                 appointment.Status != "Confirmed"))
             {
                 TempData["ErrorMessage"] =
                     "This appointment cannot be cancelled.";
@@ -201,7 +203,7 @@ namespace ladycare.Areas.Patient.Controllers
                 return RedirectToAction(nameof(MyAppointments));
             }
 
-            appointment.Status = AppointmentStatus.Cancelled;
+            appointment.Status = "Cancelled";
 
             await _context.SaveChangesAsync();
 
@@ -210,6 +212,7 @@ namespace ladycare.Areas.Patient.Controllers
 
             return RedirectToAction(nameof(MyAppointments));
         }
+
         // Load doctor and available services
         private async Task<bool> PopulateBookingData(
             AppointmentBookingViewModel model)

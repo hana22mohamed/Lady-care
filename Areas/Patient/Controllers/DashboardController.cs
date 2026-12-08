@@ -51,8 +51,8 @@ namespace ladycare.Areas.Patient.Controllers
             // Get distinct doctors from non-cancelled appointments
             var bookedDoctorIds = appointments
                 .Where(a =>
-                    a.Status != AppointmentStatus.Cancelled &&
-                    a.Status != AppointmentStatus.Rejected)
+                    a.Status != "Cancelled" &&
+                    a.Status != "Rejected")
                 .Select(a => a.DoctorId)
                 .Distinct()
                 .ToList();

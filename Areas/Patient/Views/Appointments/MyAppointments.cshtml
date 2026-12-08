@@ -8,16 +8,16 @@
 
     var upcomingAppointments = appointments
         .Where(a => a.AppointmentDate >= DateTime.Now &&
-                    a.Status != ladycare.Models.AppointmentStatus.Cancelled &&
-                    a.Status != ladycare.Models.AppointmentStatus.Rejected)
+                    a.Status != "Cancelled" &&
+                    a.Status != "Rejected")
         .OrderBy(a => a.AppointmentDate)
         .ToList();
 
     var previousAppointments = appointments
         .Where(a => a.AppointmentDate < DateTime.Now ||
-                    a.Status == ladycare.Models.AppointmentStatus.Cancelled ||
-                    a.Status == ladycare.Models.AppointmentStatus.Rejected ||
-                    a.Status == ladycare.Models.AppointmentStatus.Completed)
+                    a.Status == "Cancelled" ||
+                    a.Status == "Rejected" ||
+                    a.Status == "Completed")
         .OrderByDescending(a => a.AppointmentDate)
         .ToList();
 }
@@ -90,10 +90,10 @@
                                 <td>
                                     @switch (appointment.Status)
                                     {
-                                        case ladycare.Models.AppointmentStatus.Pending:
+                                        case "Pending":
                                             <span class="badge bg-warning text-dark">Pending</span>
                                             break;
-                                        case ladycare.Models.AppointmentStatus.Confirmed:
+                                        case "Confirmed":
                                             <span class="badge bg-success">Confirmed</span>
                                             break;
                                         default:
@@ -110,8 +110,8 @@
                                         Details
                                     </a>
 
-                                    @if (appointment.Status == ladycare.Models.AppointmentStatus.Pending ||
-                                         appointment.Status == ladycare.Models.AppointmentStatus.Confirmed)
+                                    @if (appointment.Status == "Pending" ||
+                                                            appointment.Status == "Confirmed")
                                     {
                                         <form asp-area="Patient"
                                               asp-controller="Appointments"
@@ -168,13 +168,13 @@
                                 <td>
                                     @switch (appointment.Status)
                                     {
-                                        case ladycare.Models.AppointmentStatus.Completed:
+                                        case "Completed":
                                             <span class="badge bg-success">Completed</span>
                                             break;
-                                        case ladycare.Models.AppointmentStatus.Cancelled:
+                                        case "Cancelled":
                                             <span class="badge bg-danger">Cancelled</span>
                                             break;
-                                        case ladycare.Models.AppointmentStatus.Rejected:
+                                        case "Rejected":
                                             <span class="badge bg-secondary">Rejected</span>
                                             break;
                                         default:
