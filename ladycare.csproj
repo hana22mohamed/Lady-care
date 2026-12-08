@@ -2,15 +2,13 @@
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
+	 <UseAppHost>false</UseAppHost>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Areas\Admin\Views\Appointements\" />
     <Folder Include="Areas\Admin\Views\Reports\" />
-    <Folder Include="Areas\Admin\Views\Services\" />
-    <Folder Include="Areas\Admin\Views\Patients\" />
   </ItemGroup>
 
   <ItemGroup>

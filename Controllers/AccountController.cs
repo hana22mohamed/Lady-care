@@ -9,13 +9,16 @@ namespace ladycare.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
 
         public AccountController(
             UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager)
+            SignInManager<ApplicationUser> signInManager,
+            RoleManager<IdentityRole> roleManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _roleManager = roleManager;
         }
 
         [HttpPost]
@@ -35,7 +38,6 @@ namespace ladycare.Controllers
             if (user == null)
             {
                 TempData["LoginError"] = "Invalid email or password.";
-
                 return RedirectToAction("Index", "Home");
             }
 
@@ -58,24 +60,21 @@ namespace ladycare.Controllers
                 if (model.Role == "Admin")
                 {
                     return RedirectToAction(
-                        "Index",
-                        "Dashboard",
+                        "Index", "Dashboard",
                         new { area = "Admin" });
                 }
 
                 if (model.Role == "Doctor")
                 {
                     return RedirectToAction(
-                        "Index",
-                        "Dashboard",
+                        "Index", "Dashboard",
                         new { area = "Doctor" });
                 }
 
                 if (model.Role == "Patient")
                 {
                     return RedirectToAction(
-                        "Index",
-                        "Dashboard",
+                        "Index", "Dashboard",
                         new { area = "Patient" });
                 }
             }
@@ -102,8 +101,7 @@ namespace ladycare.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Register(
-            RegisterViewModel model)
+        public async Task<IActionResult> Register(RegisterViewModel model)
         {
             if (!ModelState.IsValid)
             {
@@ -123,14 +121,48 @@ namespace ladycare.Controllers
 
             if (result.Succeeded)
             {
+                // Ensure Patient role exists
+                if (!await _roleManager.RoleExistsAsync("Patient"))
+                {
+                    var roleResult = await _roleManager.CreateAsync(
+                        new IdentityRole("Patient"));
+
+                    if (!roleResult.Succeeded)
+                    {
+                        foreach (var error in roleResult.Errors)
+                        {
+                            ModelState.AddModelError(
+                                string.Empty, error.Description);
+                        }
+
+                        await _userManager.DeleteAsync(user);
+                        return View(model);
+                    }
+                }
+
+                // Assign Patient role to the new user
+                var addRoleResult = await _userManager.AddToRoleAsync(
+                    user, "Patient");
+
+                if (!addRoleResult.Succeeded)
+                {
+                    foreach (var error in addRoleResult.Errors)
+                    {
+                        ModelState.AddModelError(
+                            string.Empty, error.Description);
+                    }
+
+                    await _userManager.DeleteAsync(user);
+                    return View(model);
+                }
+
                 return RedirectToAction("Index", "Home");
             }
 
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError(
-                    string.Empty,
-                    error.Description);
+                    string.Empty, error.Description);
             }
 
             return View(model);

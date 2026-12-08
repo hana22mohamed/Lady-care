@@ -16,9 +16,29 @@ namespace ladycare.Data
         
         public DbSet<Service> Services { get; set; }
         public DbSet<DoctorService> DoctorServices { get; set; }
+
+        public DbSet<Appointment> Appointments { get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+
+            builder.Entity<Appointment>()
+    .HasOne(a => a.Patient)
+    .WithMany()
+    .HasForeignKey(a => a.PatientId)
+    .OnDelete(DeleteBehavior.NoAction);
+
+            builder.Entity<Appointment>()
+                .HasOne(a => a.Doctor)
+                .WithMany()
+                .HasForeignKey(a => a.DoctorId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            builder.Entity<Appointment>()
+                .HasOne(a => a.Service)
+                .WithMany()
+                .HasForeignKey(a => a.ServiceId)
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.Entity<Doctor>()
                 .HasOne(d => d.ApplicationUser)
