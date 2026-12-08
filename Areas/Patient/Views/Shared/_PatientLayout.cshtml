@@ -1,0 +1,61 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Patient | Skin & Body Care Clinic</title>
+
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <div class="brand">
+            <div class="brand-name">Skin & Body</div>
+            <div class="brand-subtitle">BEAUTY CLINIC</div>
+        </div>
+
+        <nav class="admin-nav">
+            <a asp-area="Patient"
+               asp-controller="Dashboard"
+               asp-action="Index">
+                Dashboard
+            </a>
+
+            <a asp-area="Patient"
+               asp-controller="Profile"
+               asp-action="Index">
+                Profile
+            </a>
+        </nav>
+
+        <div class="admin-user">
+            <span>Patient</span>
+
+            <form asp-area=""
+                  asp-controller="Account"
+                  asp-action="Logout"
+                  method="post"
+                  style="display:inline;">
+                <button type="submit"
+                        style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </header>
+
+    <main class="admin-main">
+        @RenderBody()
+    </main>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

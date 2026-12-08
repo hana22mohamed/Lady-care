@@ -1,3 +1,4 @@
+
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -17,53 +18,72 @@ namespace ladycare
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // Database
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            builder.Services.AddScoped<ISpecializationRepository, SpecializationRepository>();
+            // Repositories
+            builder.Services.AddScoped<
+                ISpecializationRepository,
+                SpecializationRepository>();
 
             builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
 
-            builder.Services.AddScoped<IUnitOfWork, ladycare.UnitOfWork.UnitOfWork>();
+            // Unit of Work
+            builder.Services.AddScoped<
+                IUnitOfWork,
+                ladycare.UnitOfWork.UnitOfWork>();
 
+            // Identity
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
+
+            // Authentication cookie
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/Account/Login";
+                options.AccessDeniedPath = "/Account/Login";
+            });
 
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
 
-            // Create local Admin account
+            // Seed roles and create the local Admin account
             using (var scope = app.Services.CreateScope())
             {
-                var roleManager = scope.ServiceProvider
+                var services = scope.ServiceProvider;
+
+                // Create roles using the existing RoleSeeder
+                await RoleSeeder.SeedRolesAsync(services);
+
+                var roleManager = services
                     .GetRequiredService<RoleManager<IdentityRole>>();
 
-                var userManager = scope.ServiceProvider
+                var userManager = services
                     .GetRequiredService<UserManager<ApplicationUser>>();
 
-                if (!await roleManager.RoleExistsAsync("Admin"))
-                {
-                    var roleResult = await roleManager.CreateAsync(
-                        new IdentityRole("Admin"));
+                // Ensure required roles exist
+                string[] requiredRoles = { "Admin", "DOCTOR", "Patient" };
 
-                    if (!roleResult.Succeeded)
-                        throw new Exception(string.Join(", ",
-                            roleResult.Errors.Select(e => e.Description)));
+                foreach (var role in requiredRoles)
+                {
+                    if (!await roleManager.RoleExistsAsync(role))
+                    {
+                        var result = await roleManager.CreateAsync(
+                            new IdentityRole(role));
+
+                        if (!result.Succeeded)
+                        {
+                            throw new Exception(string.Join(", ",
+                                result.Errors.Select(e => e.Description)));
+                        }
+                    }
                 }
 
-                if (!await roleManager.RoleExistsAsync("DOCTOR"))
-                {
-                    await roleManager.CreateAsync(new IdentityRole("DOCTOR"));
-                }
-
-                if (!await roleManager.RoleExistsAsync("Patient"))
-                {
-                    await roleManager.CreateAsync(new IdentityRole("Patient"));
-                }
-
+                // Create local Admin account
                 var email = "admin@ladycare.com";
 
                 var admin = await userManager.FindByEmailAsync(email);
@@ -88,14 +108,17 @@ namespace ladycare
                     }
                 }
 
+                // Assign Admin role
                 if (!await userManager.IsInRoleAsync(admin, "Admin"))
                 {
-                    var roleResult = await userManager.AddToRoleAsync(
+                    var result = await userManager.AddToRoleAsync(
                         admin, "Admin");
 
-                    if (!roleResult.Succeeded)
+                    if (!result.Succeeded)
+                    {
                         throw new Exception(string.Join(", ",
-                            roleResult.Errors.Select(e => e.Description)));
+                            result.Errors.Select(e => e.Description)));
+                    }
                 }
             }
 

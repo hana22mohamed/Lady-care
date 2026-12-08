@@ -1,13 +1,16 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
-	 <UseAppHost>false</UseAppHost>
+    <UseAppHost>false</UseAppHost>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
+    <Folder Include="Areas\Admin\NewFolder\" />
+    <Folder Include="Areas\Admin\Views\Appointements\" />
     <Folder Include="Areas\Admin\Views\Reports\" />
   </ItemGroup>
 

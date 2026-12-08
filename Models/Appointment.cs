@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+
+using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace ladycare.Models
 {
@@ -23,6 +25,9 @@ namespace ladycare.Models
 
         [Required]
         public DateTime AppointmentDate { get; set; }
+
+        [Range(0, 100000)]
+        public decimal Price { get; set; }
 
         [StringLength(500)]
         public string? Notes { get; set; }
