@@ -4,129 +4,182 @@
     ViewData["Title"] = "Login";
 }
 
-<div class="container mt-5 mb-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
+<div class="login-page">
+    <div class="login-container">
 
-            <div class="card shadow border-0">
-                <div class="card-body p-4">
+        <!-- Header -->
+        <div class="login-heading">
+            <span class="login-eyebrow">SECURE SANCTUARY ACCESS</span>
+            <h1>Welcome Back</h1>
+            <p>Sign in to your LadyCare patient or practitioner portal.</p>
+        </div>
 
-                    <h2 class="text-center mb-3">
-                        Skin & Body Care Clinic
-                    </h2>
+        <!-- Success / Error Messages -->
+        @if (TempData["RegisterSuccess"] != null)
+        {
+            <div class="alert alert-success login-alert">
+                @TempData["RegisterSuccess"]
+            </div>
+        }
 
-                    <h4 class="text-center mb-4">
-                        Login
-                    </h4>
+        @if (TempData["LoginError"] != null)
+        {
+            <div class="alert alert-danger login-alert">
+                @TempData["LoginError"]
+            </div>
+        }
 
-                    @if (TempData["RegisterSuccess"] != null)
-                    {
-                        <div class="alert alert-success">
-                            @TempData["RegisterSuccess"]
-                        </div>
-                    }
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger login-validation-summary">
+        </div>
 
-                    @if (TempData["LoginError"] != null)
-                    {
-                        <div class="alert alert-danger">
-                            @TempData["LoginError"]
-                        </div>
-                    }
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
 
-                    <div asp-validation-summary="ModelOnly"
-                         class="text-danger mb-3">
-                    </div>
+            @Html.AntiForgeryToken()
 
-                    <form asp-controller="Account"
-                          asp-action="Login"
-                          method="post">
+            <input type="hidden"
+                   name="returnUrl"
+                   value="@ViewData["ReturnUrl"]" />
 
-                        @Html.AntiForgeryToken()
+            <!-- Role Selection -->
+            <div class="login-role-section">
 
-                        <input type="hidden"
-                               name="returnUrl"
-                               value="@ViewData["ReturnUrl"]" />
+                <label class="login-section-label">SELECT PORTAL ROLE</label>
 
-                        <div class="mb-3">
-                            <label asp-for="Role"
-                                   class="form-label">
-                                Login As
-                            </label>
+                <div class="role-selector">
 
-                            <select asp-for="Role"
-                                    class="form-select">
-                                <option value="">-- Select Role --</option>
-                                <option value="Admin">Admin</option>
-                                <option value="Doctor">Doctor</option>
-                                <option value="Patient">Patient</option>
-                            </select>
+                    <label class="role-option">
+                        <input asp-for="Role"
+                               type="radio"
+                               value="Patient" />
 
-                            <span asp-validation-for="Role"
-                                  class="text-danger"></span>
-                        </div>
+                        <span class="role-option-content">
+                            <span class="role-icon">♟</span>
+                            PATIENT
+                        </span>
+                    </label>
 
-                        <div class="mb-3">
-                            <label asp-for="Email"
-                                   class="form-label"></label>
+                    <label class="role-option">
+                        <input asp-for="Role"
+                               type="radio"
+                               value="Doctor" />
 
-                            <input asp-for="Email"
-                                   class="form-control"
-                                   placeholder="Enter your email" />
+                        <span class="role-option-content">
+                            <span class="role-icon">♙</span>
+                            DOCTOR
+                        </span>
+                    </label>
 
-                            <span asp-validation-for="Email"
-                                  class="text-danger"></span>
-                        </div>
+                    <label class="role-option">
+                        <input asp-for="Role"
+                               type="radio"
+                               value="Admin" />
 
-                        <div class="mb-3">
-                            <label asp-for="Password"
-                                   class="form-label"></label>
-
-                            <input asp-for="Password"
-                                   class="form-control"
-                                   placeholder="Enter your password" />
-
-                            <span asp-validation-for="Password"
-                                  class="text-danger"></span>
-                        </div>
-
-                        <div class="form-check mb-3">
-                            <input asp-for="RememberMe"
-                                   class="form-check-input" />
-
-                            <label asp-for="RememberMe"
-                                   class="form-check-label"></label>
-                        </div>
-
-                        <button type="submit"
-                                class="btn btn-dark w-100">
-                            Login
-                        </button>
-
-                    </form>
-
-                    <div class="text-center mt-3">
-                        <span>Don't have an account?</span>
-
-                        <a asp-controller="Account"
-                           asp-action="Register">
-                            Create Account
-                        </a>
-                    </div>
-
-                    <div class="text-center mt-3">
-                        <a asp-controller="Home"
-                           asp-action="Index">
-                            Back to Home
-                        </a>
-                    </div>
+                        <span class="role-option-content">
+                            <span class="role-icon">◆</span>
+                            ADMIN
+                        </span>
+                    </label>
 
                 </div>
+
+                <span asp-validation-for="Role"
+                      class="text-danger login-field-error">
+                </span>
+
             </div>
 
+            <!-- Email -->
+            <div class="login-field">
+                <label asp-for="Email" class="login-section-label">
+                    ACCOUNT IDENTIFIER
+                </label>
+
+                <input asp-for="Email"
+                       class="login-input"
+                       placeholder="Enter your email"
+                       autocomplete="username" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger login-field-error">
+                </span>
+            </div>
+
+            <!-- Password -->
+            <div class="login-field">
+                <label asp-for="Password" class="login-section-label">
+                    BIOMETRIC TOKEN / PASSWORD
+                </label>
+
+                <div class="password-wrapper">
+                    <input asp-for="Password"
+                           type="password"
+                           id="loginPassword"
+                           class="login-input"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" />
+
+                    <button type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Show password">
+                        ◉
+                    </button>
+                </div>
+
+                <span asp-validation-for="Password"
+                      class="text-danger login-field-error">
+                </span>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="login-remember">
+                <input asp-for="RememberMe" />
+                <label asp-for="RememberMe">Remember me</label>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="login-submit-btn">
+                SIGN IN TO SANCTUARY <span>→</span>
+            </button>
+
+        </form>
+
+        <!-- Footer Links -->
+        <div class="login-bottom-links">
+            <p>
+                Don't have an account?
+                <a asp-controller="Account" asp-action="Register">
+                    Create Account
+                </a>
+            </p>
+
+            <a asp-controller="Home" asp-action="Index"
+               class="login-home-link">
+                Back to LadyCare
+            </a>
         </div>
+
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const passwordInput = document.getElementById("loginPassword");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function () {
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+    </script>
 }
