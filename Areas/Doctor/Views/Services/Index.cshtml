@@ -1,0 +1,57 @@
+﻿@model List<ladycare.ViewModels.DoctorPanel.DoctorServiceItemViewModel>
+
+@{
+    Layout = "~/Areas/Doctor/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "My Services";
+}
+
+<div class="admin-page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCTOR PANEL</span>
+            <h1>My Services</h1>
+            <p>Services you provide. Changes to services are managed by the admin.</p>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="table-card" style="padding:24px;">
+            <p>No services are assigned to you yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-card">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Description</th>
+                        <th>Your Price</th>
+                        <th>Clinic Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        var active = s.IsActiveForDoctor && s.IsActiveInClinic;
+
+                        <tr>
+                            <td>@s.Name</td>
+                            <td>@(string.IsNullOrWhiteSpace(s.Description) ? "-" : s.Description)</td>
+                            <td>@s.DoctorPrice.ToString("0.##") EGP</td>
+                            <td>@s.ClinicPrice.ToString("0.##") EGP</td>
+                            <td>
+                                <span class="status-badge @(active ? "status-confirmed" : "status-rejected")">
+                                    @(active ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

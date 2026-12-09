@@ -1,9 +1,9 @@
 
 using ladycare.Models;
-using ladycare.UnitOfWork.Interfaces;
-using ladycare.ViewModels.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using ladycare.ViewModels.Account;
+using ladycare.UnitOfWork.Interfaces;
 
 namespace ladycare.Controllers
 {

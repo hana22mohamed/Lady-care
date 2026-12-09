@@ -1,0 +1,58 @@
+﻿@model ladycare.ViewModels.DoctorPanel.DoctorPatientDetailsViewModel
+
+@{
+    Layout = "~/Areas/Doctor/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "Patient Details";
+}
+
+<div class="admin-page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCTOR PANEL</span>
+            <h1>@Model.FullName</h1>
+            <p>Patient information and appointment history with you.</p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary">Back to Patients</a>
+    </div>
+
+    <div class="table-card" style="padding:24px; margin-bottom:20px;">
+        <table class="admin-table">
+            <tbody>
+                <tr><th>Full Name</th><td>@Model.FullName</td></tr>
+                <tr><th>Email</th><td>@Model.Email</td></tr>
+                <tr><th>Phone</th><td>@(string.IsNullOrWhiteSpace(Model.Phone) ? "Not provided" : Model.Phone)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Appointment History</h3>
+
+    <div class="table-card">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Date &amp; Time</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model.Appointments)
+                {
+                    <tr>
+                        <td>@a.ServiceName</td>
+                        <td>@a.AppointmentDate.ToString("ddd, dd MMM yyyy - hh:mm tt")</td>
+                        <td>@a.Price.ToString("0.##") EGP</td>
+                        <td><span class="status-badge status-@a.Status.ToLower()">@a.Status</span></td>
+                        <td>
+                            <a asp-controller="Appointments" asp-action="Details" asp-route-id="@a.Id" class="btn btn-secondary">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
