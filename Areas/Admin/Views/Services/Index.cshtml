@@ -1,0 +1,143 @@
+﻿@model IEnumerable<ladycare.Models.Service>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Services";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+
+        <div>
+            <span class="eyebrow">CLINIC MANAGEMENT</span>
+
+            <h1>Services</h1>
+
+            <p>
+                Manage the medical and aesthetic services available in the clinic.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-dark">
+            + Add Service
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+
+            <h3>No services found</h3>
+
+            <p>
+                Add a service so it can be offered by doctors.
+            </p>
+
+            <a asp-action="Create" class="btn btn-dark">
+                Add First Service
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="table-card">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Doctors</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var service in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>@service.Name</strong>
+
+                                @if (!string.IsNullOrWhiteSpace(service.Description))
+                                {
+                                    <br />
+                                    <small>@service.Description</small>
+                                }
+                            </td>
+
+                            <td>
+                                @service.Price.ToString("N2")
+                            </td>
+
+                            <td>
+                                @(service.DoctorServices?.Count ?? 0)
+                            </td>
+
+                            <td>
+                                @if (service.IsActive)
+                                {
+                                    <span class="status active">
+                                        Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="status inactive">
+                                        Inactive
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@service.Id"
+                                   class="btn btn-sm btn-outline-dark">
+                                    Edit
+                                </a>
+
+                                <form asp-action="ToggleStatus"
+                                      asp-route-id="@service.Id"
+                                      method="post"
+                                      style="display:inline;">
+
+                                    @Html.AntiForgeryToken()
+
+                                    @if (service.IsActive)
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-dark">
+                                            Deactivate
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-dark">
+                                            Activate
+                                        </button>
+                                    }
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

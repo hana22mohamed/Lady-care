@@ -12,6 +12,8 @@ namespace ladycare.UnitOfWork
         private ISpecializationRepository? _specializations;
         private IDoctorRepository? _doctors;
 
+        private IServiceRepository? _services;
+
         public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
@@ -40,6 +42,19 @@ namespace ladycare.UnitOfWork
                 }
 
                 return _doctors;
+            }
+        }
+
+        public IServiceRepository Services
+        {
+            get
+            {
+                if (_services == null)
+                {
+                    _services = new ServiceRepository(_context);
+                }
+
+                return _services;
             }
         }
 

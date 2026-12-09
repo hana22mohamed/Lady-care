@@ -8,6 +8,8 @@ namespace ladycare.UnitOfWork.Interfaces
 
         IDoctorRepository Doctors { get; }
 
+        IServiceRepository Services { get; }
+
         Task SaveAsync();
     }
 }

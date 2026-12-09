@@ -1,31 +1,1627 @@
+
+/* =========================================
+   GENERAL SITE STYLES
+========================================= */
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background-color: #faf8f4;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+
+/* =========================================
+   PATIENT DASHBOARD
+========================================= */
+
+.patient-dashboard-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 25px 30px 50px;
+    color: #302b27;
+}
+
+    /* Header */
+
+    .patient-dashboard-page .page-header {
+        margin-bottom: 30px;
+    }
+
+        .patient-dashboard-page .page-header h1 {
+            font-size: clamp(27px, 3vw, 38px);
+            font-weight: 700;
+            margin: 8px 0;
+            color: #302b27;
+        }
+
+        .patient-dashboard-page .page-header p {
+            color: #82786e;
+            font-size: 15px;
+            margin: 0;
+        }
+
+    .patient-dashboard-page .eyebrow {
+        color: #aa895c;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 4px;
+    }
+
+    /* Statistics */
+
+    .patient-dashboard-page .patient-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        margin: 30px 0 38px;
+    }
+
+    .patient-dashboard-page .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-height: 135px;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #eee7dd;
+        border-radius: 18px;
+        box-shadow: 0 5px 18px rgba(55, 42, 25, .045);
+        transition: .2s ease;
+    }
+
+        .patient-dashboard-page .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(55, 42, 25, .09);
+        }
+
+    .patient-dashboard-page .stat-icon {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        font-size: 23px;
+    }
+
+    .patient-dashboard-page .appointment-icon {
+        background: #f0eafa;
+        color: #7959a5;
+    }
+
+    .patient-dashboard-page .doctor-icon {
+        background: #eaf3ef;
+        color: #43836b;
+    }
+
+    .patient-dashboard-page .service-icon {
+        background: #f8f0e5;
+        color: #a47c45;
+    }
+
+    .patient-dashboard-page .stat-card span {
+        display: block;
+        color: #82786e;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .patient-dashboard-page .stat-card h2 {
+        font-size: 31px;
+        font-weight: 700;
+        color: #302b27;
+        margin: 0;
+    }
+
+    /* Main dashboard sections */
+
+    .patient-dashboard-page .patient-dashboard {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .patient-dashboard-page .patient-section {
+        background: #fff;
+        border: 1px solid #eee7dd;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 5px 20px rgba(55, 42, 25, .04);
+    }
+
+    .patient-dashboard-page .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .patient-dashboard-page .section-heading h2 {
+            color: #302b27;
+            font-size: 23px;
+            font-weight: 700;
+            margin: 7px 0;
+        }
+
+        .patient-dashboard-page .section-heading p {
+            color: #93877a;
+            font-size: 14px;
+            margin: 0;
+        }
+
+    .patient-dashboard-page .section-count {
+        min-width: 38px;
+        text-align: center;
+        background: #f5eee4;
+        color: #a47c45;
+        padding: 9px 13px;
+        border-radius: 12px;
+        font-weight: 700;
+    }
+
+    /* Appointment cards */
+
+    .patient-dashboard-page .appointment-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .patient-dashboard-page .appointment-card {
+        background: #fffdfa;
+        border: 1px solid #eee7dd;
+        border-radius: 16px;
+        padding: 22px;
+        transition: .2s ease;
+    }
+
+        .patient-dashboard-page .appointment-card:hover {
+            border-color: #d8c5a9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(55, 42, 25, .06);
+        }
+
+    .patient-dashboard-page .appointment-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .patient-dashboard-page .appointment-date {
+        color: #a47c45;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .patient-dashboard-page .status-badge {
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .patient-dashboard-page .status-confirmed {
+        background: #e6f5ed;
+        color: #248451;
+    }
+
+    .patient-dashboard-page .status-pending {
+        background: #fff3dc;
+        color: #a87519;
+    }
+
+    .patient-dashboard-page .status-cancelled,
+    .patient-dashboard-page .status-rejected {
+        background: #fdeaea;
+        color: #bb4141;
+    }
+
+    .patient-dashboard-page .status-completed {
+        background: #e9efff;
+        color: #4966a8;
+    }
+
+    .patient-dashboard-page .appointment-doctor,
+    .patient-dashboard-page .doctor-card-main {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .patient-dashboard-page .doctor-avatar {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 50%;
+        background: #f5eee4;
+        color: #a47c45;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .patient-dashboard-page .appointment-doctor h3,
+    .patient-dashboard-page .doctor-info h3 {
+        margin: 0 0 5px;
+        font-size: 17px;
+        color: #302b27;
+    }
+
+    .patient-dashboard-page .appointment-doctor p,
+    .patient-dashboard-page .doctor-info p {
+        margin: 0;
+        font-size: 13px;
+        color: #93877a;
+    }
+
+    .patient-dashboard-page .appointment-details {
+        margin-top: 20px;
+    }
+
+    .patient-dashboard-page .appointment-detail,
+    .patient-dashboard-page .appointment-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid #f1eee9;
+        font-size: 13px;
+    }
+
+        .patient-dashboard-page .appointment-detail span,
+        .patient-dashboard-page .appointment-footer span {
+            color: #89827b;
+        }
+
+        .patient-dashboard-page .appointment-detail strong,
+        .patient-dashboard-page .appointment-footer strong {
+            color: #40382f;
+            text-align: right;
+        }
+
+    .patient-dashboard-page .appointment-footer {
+        margin-top: 8px;
+        padding-top: 15px;
+    }
+
+    /* Doctor cards */
+
+    .patient-dashboard-page .doctor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .patient-dashboard-page .doctor-card {
+        background: #fffdfa;
+        border: 1px solid #eee7dd;
+        border-radius: 16px;
+        padding: 22px;
+        transition: .2s ease;
+    }
+
+        .patient-dashboard-page .doctor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(55, 42, 25, .06);
+        }
+
+    .patient-dashboard-page .doctor-avatar-large {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        font-size: 24px;
+    }
+
+    .patient-dashboard-page .doctor-info {
+        min-width: 0;
+    }
+
+    .patient-dashboard-page .doctor-fee {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #f1eee9;
+        font-size: 13px;
+    }
+
+        .patient-dashboard-page .doctor-fee span {
+            color: #89827b;
+        }
+
+        .patient-dashboard-page .doctor-fee strong {
+            color: #40382f;
+        }
+
+    /* Service cards */
+
+    .patient-dashboard-page .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    .patient-dashboard-page .service-card {
+        background: #fffdfa;
+        border: 1px solid #eee7dd;
+        border-radius: 16px;
+        padding: 22px;
+        transition: .2s ease;
+    }
+
+        .patient-dashboard-page .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(55, 42, 25, .06);
+        }
+
+        .patient-dashboard-page .service-card h3 {
+            color: #302b27;
+            font-size: 17px;
+            margin: 15px 0 8px;
+        }
+
+        .patient-dashboard-page .service-card p {
+            color: #93877a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+    .patient-dashboard-page .service-price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #f1eee9;
+        font-size: 13px;
+    }
+
+        .patient-dashboard-page .service-price span {
+            color: #89827b;
+        }
+
+        .patient-dashboard-page .service-price strong {
+            color: #a47c45;
+        }
+
+    /* Empty states */
+
+    .patient-dashboard-page .empty-state {
+        min-height: 190px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: #faf8f5;
+        border: 1px dashed #e7ddcf;
+        border-radius: 16px;
+        padding: 28px;
+    }
+
+    .patient-dashboard-page .empty-icon {
+        color: #b59a76;
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .patient-dashboard-page .empty-state h3 {
+        color: #40382f;
+        font-size: 18px;
+        margin: 8px 0;
+    }
+
+    .patient-dashboard-page .empty-state p {
+        color: #93877a;
+        max-width: 430px;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .patient-dashboard-page {
+        padding: 15px 12px 35px;
+    }
+
+        .patient-dashboard-page .patient-stats {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .patient-dashboard-page .patient-section {
+            padding: 18px;
+        }
+
+        .patient-dashboard-page .section-heading h2 {
+            font-size: 19px;
+        }
+
+        .patient-dashboard-page .appointment-grid,
+        .patient-dashboard-page .doctor-grid,
+        .patient-dashboard-page .service-grid {
+            grid-template-columns: 1fr;
+        }
+}
+
+/* =========================================
+   LADYCARE PUBLIC WEBSITE
+========================================= */
+
+.public-site {
+    min-height: 100vh;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #faf8f4;
+}
+
+.public-main {
+    flex: 1;
+    width: 100%;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.public-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #faf8f4;
+    border-bottom: 1px solid #eee7dd;
+}
+
+.ladycare-navbar {
+    min-height: 88px;
+    padding: 12px 0;
+    background-color: #faf8f4;
+}
+
+.ladycare-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    margin-right: 30px;
+}
+
+.brand-name {
+    color: #49372c;
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.brand-subtitle {
+    color: #aa895c;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 6px;
+}
+
+.ladycare-nav {
+    align-items: center;
+    gap: 12px;
+}
+
+    .ladycare-nav .nav-link {
+        color: #55483e;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 12px 13px !important;
+        transition: color .2s ease;
+    }
+
+        .ladycare-nav .nav-link:hover {
+            color: #aa895c;
+        }
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.login-link {
+    color: #49372c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+    .login-link:hover {
+        color: #aa895c;
+    }
+
+.nav-book-btn {
+    display: inline-block;
+    padding: 13px 23px;
+    background-color: #49372c;
+    color: #fffaf2;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    transition: all .25s ease;
+}
+
+    .nav-book-btn:hover {
+        background-color: #aa895c;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+.ladycare-toggler {
+    border: 1px solid #d8c9b5;
+    padding: 8px 10px;
+}
+
+    .ladycare-toggler:focus {
+        box-shadow: none;
+    }
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.ladycare-footer {
+    background-color: #302b27;
+    color: #faf8f4;
+    padding: 65px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-brand {
+    display: inline-block;
+    color: #f5eadb;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+    .footer-brand:hover {
+        color: #d1b58d;
+    }
+
+.footer-description {
+    color: #c6b9a9;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 330px;
+    margin-bottom: 20px;
+}
+
+.footer-heading {
+    color: #e4cba7;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 13px;
+    }
+
+    .footer-links a {
+        color: #c6b9a9;
+        font-size: 13px;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+        .footer-links a:hover {
+            color: #e4cba7;
+            padding-left: 4px;
+        }
+
+.footer-book-btn {
+    display: inline-block;
+    background-color: #b39870;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color .2s ease;
+}
+
+    .footer-book-btn:hover {
+        background-color: #96784e;
+        color: #fff;
+    }
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    margin-top: 45px;
+    padding-top: 22px;
+}
+
+    .footer-bottom p,
+    .footer-bottom a {
+        color: #b9aa98;
+        font-size: 12px;
+        margin: 0;
+        text-decoration: none;
+    }
+
+        .footer-bottom a:hover {
+            color: #e4cba7;
+        }
+
+/* =========================================
+   RESPONSIVE NAVBAR & FOOTER
+========================================= */
+
+@media (max-width: 991px) {
+
+    .ladycare-navbar {
+        padding: 14px 0;
+    }
+
+    .ladycare-nav {
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 15px;
+    }
+
+        .ladycare-nav .nav-link {
+            padding: 10px 0 !important;
+        }
+
+    .navbar-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px 0 10px;
+    }
+
+    .ladycare-footer {
+        padding-top: 45px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .brand-name {
+        font-size: 25px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ladycare-footer {
+        margin-top: 35px;
+    }
+}
+
+/* =========================================
+   LADYCARE HERO SECTION
+========================================= */
+
+.ladycare-hero {
+    background-color: #faf8f4;
+    padding: 75px 0 90px;
+    overflow: hidden;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #aa895c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    color: #302b27;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 4.5vw, 59px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+    .hero-title span {
+        color: #aa895c;
+        display: inline;
+    }
+
+.hero-description {
+    color: #82786e;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 490px;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-primary-btn {
+    display: inline-block;
+    background-color: #49372c;
+    color: #fffaf2;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+    .hero-primary-btn:hover {
+        background-color: #aa895c;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+.hero-secondary-btn {
+    display: inline-block;
+    border: 1px solid #bba88f;
+    color: #49372c;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+    .hero-secondary-btn:hover {
+        background-color: #eee5d8;
+        color: #49372c;
+    }
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    color: #93877a;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+.hero-note-line {
+    width: 35px;
+    height: 1px;
+    background-color: #aa895c;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    padding: 0 0 35px 25px;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: 510px;
+    object-fit: cover;
+    border-radius: 180px 180px 8px 8px;
+    box-shadow: 0 15px 40px rgba(48, 43, 39, .12);
+}
+
+.hero-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 75%;
+    background-color: #fffdf9;
+    padding: 20px 24px;
+    border-left: 3px solid #aa895c;
+    box-shadow: 0 8px 25px rgba(48, 43, 39, .08);
+}
+
+    .hero-image-caption span {
+        color: #aa895c;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .hero-image-caption p {
+        color: #49372c;
+        font-family: Georgia, serif;
+        font-size: 16px;
+        margin: 7px 0 0;
+    }
+
+/* Responsive */
+
+@media (max-width: 991px) {
+    .ladycare-hero {
+        padding: 55px 0 70px;
+    }
+
+    .hero-image {
+        height: 450px;
+    }
+
+    .hero-image-wrapper {
+        padding-left: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .ladycare-hero {
+        padding: 40px 0 55px;
+    }
+
+    .hero-title {
+        font-size: 39px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-image {
+        height: 370px;
+        border-radius: 130px 130px 8px 8px;
+    }
+
+    .hero-image-caption {
+        width: 85%;
+        padding: 15px;
+    }
+
+    .hero-note {
+        margin-top: 25px;
+    }
+}
+/* ABOUT SECTION - FIXED LAYOUT */
+.ladycare-about {
+    padding: 100px 0;
+    background-color: #faf8f4;
+}
+
+    .ladycare-about .row {
+        display: flex;
+        align-items: center;
+    }
+
+    .ladycare-about .col-lg-6 {
+        min-width: 0;
+    }
+
+.about-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.about-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.about-image-label {
+    position: absolute;
+    left: 25px;
+    bottom: 25px;
+    background: rgba(250, 248, 244, 0.95);
+    padding: 15px 22px;
+}
+
+    .about-image-label span {
+        color: #aa895c;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .about-image-label h4 {
+        color: #49372c;
+        font-family: Georgia, serif;
+        font-size: 21px;
+        margin: 5px 0 0;
+    }
+
+.about-content {
+    padding: 20px 10px 20px 15px;
+    max-width: 550px;
+}
+
+    .about-content .section-eyebrow {
+        display: block;
+        margin-bottom: 15px;
+        color: #aa895c;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+    }
+
+.about-title {
+    color: #302b27;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+    .about-title span {
+        color: #aa895c;
+    }
+
+.about-description {
+    color: #82786e;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #49372c;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #aa895c;
+    padding-bottom: 6px;
+}
+
+    .about-link span {
+        margin-left: 8px;
+        color: #aa895c;
+    }
+
+    .about-link:hover {
+        color: #aa895c;
+    }
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+    .ladycare-about {
+        padding: 65px 0;
+    }
+
+    .about-image-wrapper {
+        height: 400px;
+    }
+
+    .about-content {
+        max-width: 100%;
+        padding: 10px 0;
+    }
+
+    .about-title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 576px) {
+    .about-image-wrapper {
+        height: 320px;
+    }
+
+    .about-title {
+        font-size: 28px;
+    }
+}
+
+
+/* ==============================
+   FEATURES SECTION
+================================ */
+.ladycare-features {
+    padding: 90px 0;
+    background-color: #fffdfa;
+}
+
+    .ladycare-features .section-title,
+    .ladycare-doctors .section-title {
+        color: #302b27;
+        font-family: Georgia, serif;
+        font-size: 36px;
+        margin: 12px 0;
+    }
+
+    .ladycare-features .section-subtitle,
+    .ladycare-doctors .section-subtitle {
+        color: #82786e;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+.feature-card {
+    height: 100%;
+    min-height: 230px;
+    padding: 35px 30px;
+    background: #faf8f4;
+    border: 1px solid #eee7dd;
+    border-radius: 6px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(73, 55, 44, 0.08);
+    }
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border-radius: 50%;
+    background: #eee5d8;
+    color: #98764e;
+    font-size: 23px;
+}
+
+.feature-card h4 {
+    color: #49372c;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.feature-card p {
+    color: #82786e;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ==============================
+   DOCTORS SECTION
+================================ */
+.ladycare-doctors {
+    padding: 90px 0;
+    background: #faf8f4;
+}
+
+.doctors-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.public-doctor-card {
+    height: 100%;
+    min-height: 330px;
+    background: #fffdfa;
+    border: 1px solid #eee7dd;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .public-doctor-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 35px rgba(73, 55, 44, 0.09);
+    }
+
+.doctor-card-content {
+    height: 100%;
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+}
+
+.doctor-card-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: #eee5d8;
+    color: #49372c;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.doctor-card-label {
+    color: #aa895c;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.doctor-card-content h3 {
+    color: #49372c;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.doctor-specialization {
+    color: #82786e;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.doctor-card-divider {
+    width: 100%;
+    height: 1px;
+    background: #eee7dd;
+    margin-bottom: 18px;
+}
+
+.doctor-card-fee {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: #82786e;
+    font-size: 13px;
+}
+
+    .doctor-card-fee strong {
+        color: #49372c;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+.doctor-book-btn {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 12px 15px;
+    border: 1px solid #49372c;
+    border-radius: 4px;
+    background: #49372c;
+    color: #fffaf2;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+    .doctor-book-btn:hover {
+        background: #aa895c;
+        border-color: #aa895c;
+        color: white;
+    }
+
+.doctors-empty-state {
+    padding: 45px 20px;
+    background: #fffdfa;
+    border: 1px solid #eee7dd;
+    border-radius: 6px;
+    text-align: center;
+    color: #82786e;
+}
+
+/* ==============================
+   FINAL CTA SECTION
+================================ */
+.ladycare-cta {
+    padding: 75px 20px;
+    background: #eee5d8;
+}
+
+.cta-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+    .cta-content h2 {
+        color: #49372c;
+        font-family: Georgia, serif;
+        font-size: 36px;
+        margin: 15px 0;
+    }
+
+    .cta-content p {
+        color: #82786e;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+.cta-book-btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 4px;
+    background: #49372c;
+    color: #fffaf2;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+    .cta-book-btn:hover {
+        background: #aa895c;
+        color: white;
+    }
+
+/* RESPONSIVE */
+@media (max-width: 767px) {
+    .ladycare-features,
+    .ladycare-doctors {
+        padding: 60px 0;
+    }
+
+        .ladycare-features .section-title,
+        .ladycare-doctors .section-title,
+        .cta-content h2 {
+            font-size: 29px;
+        }
+
+    .doctor-card-content {
+        padding: 25px;
+    }
+}
+
+/* =====================================
+   LADYCARE LOGIN PAGE
+===================================== */
+
+.login-page {
+    min-height: calc(100vh - 88px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 20px;
+    background: #fffdfa;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 530px;
+    margin: auto;
+}
+
+/* Heading */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-eyebrow {
+    display: block;
+    color: #aa895c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.login-heading h1 {
+    color: #302b27;
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.login-heading p {
+    color: #82786e;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Role selector */
+
+.login-role-section {
+    margin-bottom: 27px;
+}
+
+.login-section-label {
+    display: block;
+    color: #55483e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 11px;
+}
+
+.login-role-section > .login-section-label {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.role-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px;
+    background: #faf8f4;
+    border: 1px solid #e8dfd2;
+    border-radius: 15px;
+}
+
+.role-option {
+    position: relative;
+    flex: 1;
+    cursor: pointer;
+    margin: 0;
+}
+
+    .role-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+.role-option-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 10px 5px;
+    border-radius: 10px;
+    color: #49372c;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.role-icon {
+    font-size: 15px;
+}
+
+.role-option input:checked + .role-option-content {
+    background: #49372c;
+    color: #fffaf2;
+    box-shadow: 0 2px 5px rgba(73, 55, 44, .12);
+}
+
+.role-option input:focus-visible + .role-option-content {
+    outline: 2px solid #aa895c;
+    outline-offset: 3px;
+}
+
+/* Input fields */
+
+.login-field {
+    margin-bottom: 21px;
+}
+
+.login-input {
+    display: block;
+    width: 100%;
+    height: 53px;
+    padding: 0 18px;
+    color: #49372c;
+    background: #fffdfa;
+    border: 1px solid #e5ded5;
+    border-radius: 13px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+    .login-input::placeholder {
+        color: #a49a90;
+    }
+
+    .login-input:focus {
+        border-color: #aa895c;
+        box-shadow: 0 0 0 3px rgba(170, 137, 92, .12);
+    }
+
+/* Password */
+
+.password-wrapper {
+    position: relative;
+}
+
+    .password-wrapper .login-input {
+        padding-right: 55px;
+    }
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #82786e;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+/* Remember me */
+
+.login-remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 4px 0 22px;
+    color: #82786e;
+    font-size: 13px;
+}
+
+    .login-remember input {
+        accent-color: #49372c;
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+    }
+
+    .login-remember label {
+        cursor: pointer;
+    }
+
+/* Submit button */
+
+.login-submit-btn {
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 13px;
+    background: #b99a68;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 9px rgba(73, 55, 44, .12);
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+    .login-submit-btn span {
+        margin-left: 7px;
+        font-size: 18px;
+    }
+
+    .login-submit-btn:hover {
+        background: #a88755;
+        transform: translateY(-2px);
+    }
+
+/* Bottom links */
+
+.login-bottom-links {
+    text-align: center;
+    margin-top: 28px;
+}
+
+    .login-bottom-links p {
+        color: #82786e;
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .login-bottom-links a {
+        color: #aa895c;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .login-bottom-links a:hover {
+            color: #49372c;
+        }
+
+    .login-bottom-links .login-home-link {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+/* Validation */
+
+.login-alert {
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.login-validation-summary,
+.login-field-error {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+    .login-validation-summary:empty {
+        display: none;
+    }
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    .login-page {
+        min-height: calc(100vh - 70px);
+        padding: 45px 18px;
+    }
+
+    .login-heading h1 {
+        font-size: 36px;
+    }
+
+    .login-heading p {
+        font-size: 13px;
+    }
+
+    .role-option-content {
+        font-size: 11px;
+        gap: 4px;
+    }
+
+    .role-icon {
+        font-size: 13px;
+    }
 }

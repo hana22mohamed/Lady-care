@@ -1,0 +1,362 @@
+﻿@model List<ladycare.ViewModels.Admin.AppointmentViewModel>
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Appointments";
+}
+
+<style>
+    .appointments-page {
+        padding: 25px;
+    }
+
+    .page-header {
+        margin-bottom: 28px;
+    }
+
+        .page-header h2 {
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #292536;
+        }
+
+        .page-header p {
+            color: #888;
+            margin: 0;
+        }
+
+    .filter-card {
+        background: #fff;
+        padding: 22px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+        .filter-card label {
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #555;
+        }
+
+        .filter-card .form-control,
+        .filter-card .form-select {
+            min-height: 44px;
+            border-radius: 8px;
+        }
+
+    .appointments-card {
+        background: #fff;
+        padding: 22px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+        .appointments-card h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+    .appointments-table {
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        min-width: 850px;
+    }
+
+        .appointments-table thead th {
+            background: #f7f5fa;
+            color: #777;
+            font-size: 13px;
+            padding: 15px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .appointments-table tbody tr {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .appointments-table tbody td {
+            padding: 17px 15px;
+            vertical-align: middle;
+            border-top: 1px solid #f1eef4;
+            border-bottom: 1px solid #f1eef4;
+            color: #555;
+        }
+
+            .appointments-table tbody td:first-child {
+                border-left: 1px solid #f1eef4;
+                border-radius: 8px 0 0 8px;
+            }
+
+            .appointments-table tbody td:last-child {
+                border-right: 1px solid #f1eef4;
+                border-radius: 0 8px 8px 0;
+            }
+
+    .patient-name,
+    .doctor-name {
+        font-weight: 600;
+        color: #343040;
+    }
+
+    .appointment-date {
+        white-space: nowrap;
+        line-height: 1.7;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #946c00;
+    }
+
+    .status-confirmed {
+        background: #d1ecf1;
+        color: #176b7a;
+    }
+
+    .status-completed {
+        background: #d4edda;
+        color: #246b38;
+    }
+
+    .status-cancelled {
+        background: #f8d7da;
+        color: #9b2935;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .update-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+        .update-form select {
+            max-width: 140px;
+            min-height: 34px;
+            font-size: 12px;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 15px !important;
+        color: #999 !important;
+    }
+
+    .results-count {
+        color: #888;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="appointments-page">
+
+    <div class="page-header">
+        <h2>Appointments Management</h2>
+        <p>View, search and manage clinic appointments.</p>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="filter-card">
+        <form method="get"
+              action="/Admin/Appointments/Index"
+              class="row g-3 align-items-end">
+
+            <div class="col-md-5">
+                <label for="search">Search Appointments</label>
+                <input type="text"
+                       id="search"
+                       name="search"
+                       value="@ViewBag.Search"
+                       class="form-control"
+                       placeholder="Patient, doctor, email or service..." />
+            </div>
+
+            <div class="col-md-3">
+                <label for="status">Appointment Status</label>
+                <select id="status" name="status" class="form-select">
+                    <option value="">All Statuses</option>
+
+                    @foreach (var s in new[] { "Pending", "Confirmed", "Completed", "Cancelled" })
+                    {
+                        if (ViewBag.Status?.ToString() == s)
+                        {
+                            <option value="@s" selected>@s</option>
+                        }
+                        else
+                        {
+                            <option value="@s">@s</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Search
+                </button>
+            </div>
+
+            <div class="col-md-2">
+                <a href="/Admin/Appointments/Index"
+                   class="btn btn-outline-secondary w-100">
+                    Reset
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Appointments Table -->
+    <div class="appointments-card">
+
+        <h4>All Appointments</h4>
+
+        <div class="results-count">
+            @Model.Count appointment(s) found
+        </div>
+
+        <div class="table-responsive">
+            <table class="table appointments-table">
+
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Service</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            var statusClass = item.Status switch
+                            {
+                                "Pending" => "status-pending",
+                                "Confirmed" => "status-confirmed",
+                                "Completed" => "status-completed",
+                                "Cancelled" => "status-cancelled",
+                                _ => "status-pending"
+                            };
+
+                            <tr>
+                                <td>
+                                    <div class="patient-name">
+                                        @item.PatientName
+                                    </div>
+                                    <small class="text-muted">
+                                        @item.PatientEmail
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <span class="doctor-name">
+                                        @item.DoctorName
+                                    </span>
+                                </td>
+
+                                <td>@item.ServiceName</td>
+
+                                <td class="appointment-date">
+                                    @item.AppointmentDate.ToString("dd MMM yyyy")
+                                    <br />
+                                    <small class="text-muted">
+                                        @item.AppointmentDate.ToString("hh:mm tt")
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <span class="status-badge @statusClass">
+                                        @item.Status
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="action-buttons">
+                                        <a asp-area="Admin"
+                                           asp-controller="Appointments"
+                                           asp-action="Details"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-outline-primary">
+                                            Details
+                                        </a>
+                                    </div>
+
+                                    <form asp-area="Admin"
+                                          asp-controller="Appointments"
+                                          asp-action="UpdateStatus"
+                                          method="post"
+                                          class="update-form">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <select name="status"
+                                                class="form-select form-select-sm">
+
+                                            @foreach (var s in new[] { "Pending", "Confirmed", "Completed", "Cancelled" })
+                                            {
+                                                if (item.Status == s)
+                                                {
+                                                    <option value="@s" selected>@s</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@s">@s</option>
+                                                }
+                                            }
+                                        </select>
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-success">
+                                            Save
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                No appointments found.
+                                <br />
+                                Try changing your search or filters.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>

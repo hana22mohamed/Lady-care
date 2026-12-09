@@ -1,0 +1,110 @@
+@model ladycare.ViewModels.Patient.AppointmentBookingViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h2 class="mb-2">Book an Appointment</h2>
+                    <p class="text-muted mb-4">
+                        Choose a service and your preferred appointment time.
+                    </p>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    <form asp-area="Patient"
+                          asp-controller="Appointments"
+                          asp-action="Book"
+                          method="post">
+
+                        <input type="hidden" asp-for="DoctorId" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Doctor</label>
+                            <input class="form-control"
+                                   value="@Model.DoctorName"
+                                   readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ServiceId"
+                                   class="form-label">
+                                Select Service
+                            </label>
+
+                            <select asp-for="ServiceId"
+                                    asp-items="Model.Services"
+                                    class="form-select">
+                                <option value="">-- Choose a service --</option>
+                            </select>
+
+                            <span asp-validation-for="ServiceId"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AppointmentDate"
+                                   class="form-label">
+                                Appointment Date and Time
+                            </label>
+
+                            <input asp-for="AppointmentDate"
+                                   type="datetime-local"
+                                   asp-format="{0:yyyy-MM-ddTHH:mm}"
+                                   class="form-control" />
+
+                            <span asp-validation-for="AppointmentDate"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Notes"
+                                   class="form-label">
+                                Notes (Optional)
+                            </label>
+
+                            <textarea asp-for="Notes"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Write any additional notes...">
+                            </textarea>
+
+                            <span asp-validation-for="Notes"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Confirm Booking
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

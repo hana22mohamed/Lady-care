@@ -1,0 +1,201 @@
+@model IEnumerable<ladycare.Models.Appointment>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "My Appointments";
+
+    var appointments = Model?.ToList() ?? new List<ladycare.Models.Appointment>();
+
+    var upcomingAppointments = appointments
+        .Where(a => a.AppointmentDate >= DateTime.Now &&
+                    a.Status != "Cancelled" &&
+                    a.Status != "Rejected")
+        .OrderBy(a => a.AppointmentDate)
+        .ToList();
+
+    var previousAppointments = appointments
+        .Where(a => a.AppointmentDate < DateTime.Now ||
+                    a.Status == "Cancelled" ||
+                    a.Status == "Rejected" ||
+                    a.Status == "Completed")
+        .OrderByDescending(a => a.AppointmentDate)
+        .ToList();
+}
+
+<div class="container mt-5 mb-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">My Appointments</h2>
+        <p class="text-muted">Manage and track your clinic appointments.</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (!appointments.Any())
+    {
+        <div class="alert alert-info">
+            You haven't booked any appointments yet.
+            <a asp-area="Patient"
+               asp-controller="Doctors"
+               asp-action="Index"
+               class="alert-link">
+                Browse our doctors
+            </a>
+        </div>
+    }
+    else
+    {
+        <h4 class="mb-3">Upcoming Appointments</h4>
+
+        @if (!upcomingAppointments.Any())
+        {
+            <div class="alert alert-light border mb-4">
+                You have no upcoming appointments.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive mb-5">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Service</th>
+                            <th>Date & Time</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var appointment in upcomingAppointments)
+                        {
+                            <tr>
+                                <td>@appointment.Doctor.ApplicationUser.FullName</td>
+                                <td>@appointment.Service.Name</td>
+                                <td>@appointment.AppointmentDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                <td>@appointment.Price.ToString("N2") EGP</td>
+                                <td>
+                                    @switch (appointment.Status)
+                                    {
+                                        case "Pending":
+                                            <span class="badge bg-warning text-dark">Pending</span>
+                                            break;
+                                        case "Confirmed":
+                                            <span class="badge bg-success">Confirmed</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-secondary">@appointment.Status</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-area="Patient"
+                                       asp-controller="Appointments"
+                                       asp-action="Details"
+                                       asp-route-id="@appointment.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Details
+                                    </a>
+
+                                    @if (appointment.Status == "Pending" ||
+                                                            appointment.Status == "Confirmed")
+                                    {
+                                        <form asp-area="Patient"
+                                              asp-controller="Appointments"
+                                              asp-action="Cancel"
+                                              asp-route-id="@appointment.Id"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                Cancel
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <h4 class="mb-3">Previous Appointments</h4>
+
+        @if (!previousAppointments.Any())
+        {
+            <div class="alert alert-light border">
+                You have no previous appointments.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Service</th>
+                            <th>Date & Time</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var appointment in previousAppointments)
+                        {
+                            <tr>
+                                <td>@appointment.Doctor.ApplicationUser.FullName</td>
+                                <td>@appointment.Service.Name</td>
+                                <td>@appointment.AppointmentDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                <td>@appointment.Price.ToString("N2") EGP</td>
+                                <td>
+                                    @switch (appointment.Status)
+                                    {
+                                        case "Completed":
+                                            <span class="badge bg-success">Completed</span>
+                                            break;
+                                        case "Cancelled":
+                                            <span class="badge bg-danger">Cancelled</span>
+                                            break;
+                                        case "Rejected":
+                                            <span class="badge bg-secondary">Rejected</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-warning text-dark">@appointment.Status</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-area="Patient"
+                                       asp-controller="Appointments"
+                                       asp-action="Details"
+                                       asp-route-id="@appointment.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Details
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+</div>
