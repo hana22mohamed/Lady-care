@@ -13,6 +13,11 @@ namespace ladycare.ViewModels.Account
         public string Email { get; set; } = string.Empty;
 
         [Required]
+        [Phone]
+        [Display(Name = "Phone Number")]
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        [Required]
         [DataType(DataType.Password)]
         [MinLength(6)]
         public string Password { get; set; } = string.Empty;

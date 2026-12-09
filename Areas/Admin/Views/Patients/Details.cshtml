@@ -1,0 +1,52 @@
+﻿@model ladycare.ViewModels.Admin.PatientViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Patient Details";
+}
+
+<div class="doctor-create-page">
+
+    <div class="doctor-create-header">
+        <div>
+            <span class="eyebrow">CLINIC MANAGEMENT</span>
+            <h1>Patient Details</h1>
+            <p>View patient account information.</p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-dark">
+            Back
+        </a>
+    </div>
+
+    <div class="doctor-form-card">
+
+        <div class="form-section">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input value="@Model.FullName" class="clinic-input" readonly />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input value="@Model.Email" class="clinic-input" readonly />
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input value="@(Model.PhoneNumber ?? "N/A")"
+                       class="clinic-input" readonly />
+            </div>
+
+            <div class="form-group">
+                <label>Account Status</label>
+
+                <input value="@(Model.IsLockedOut ? "Inactive" : "Active")"
+                       class="clinic-input" readonly />
+            </div>
+
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,194 @@
+@model ladycare.ViewModels.Admin.ReportViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Reports";
+}
+
+<style>
+    .reports-page {
+        padding: 25px;
+    }
+
+    .reports-header {
+        margin-bottom: 30px;
+    }
+
+        .reports-header h2 {
+            font-size: 27px;
+            font-weight: 700;
+            color: #292536;
+            margin-bottom: 8px;
+        }
+
+        .reports-header p {
+            color: #888;
+        }
+
+    .report-section {
+        margin-bottom: 30px;
+    }
+
+        .report-section h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #343040;
+        }
+
+    .report-card {
+        background: white;
+        border-radius: 12px;
+        padding: 23px;
+        height: 100%;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        border-left: 4px solid #a78bb8;
+    }
+
+        .report-card h6 {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .report-card h3 {
+            font-size: 29px;
+            font-weight: 700;
+            color: #343040;
+            margin: 0;
+        }
+
+        .report-card p {
+            color: #999;
+            font-size: 12px;
+            margin: 8px 0 0;
+        }
+
+        .report-card.pink {
+            border-left-color: #d58eaf;
+        }
+
+        .report-card.blue {
+            border-left-color: #78a9c8;
+        }
+
+        .report-card.green {
+            border-left-color: #79b99b;
+        }
+
+        .report-card.orange {
+            border-left-color: #e5ae72;
+        }
+</style>
+
+<div class="reports-page">
+
+    <div class="reports-header">
+        <h2>Reports & Statistics</h2>
+        <p>Overview of LadyCare clinic performance and activities.</p>
+    </div>
+
+    <!-- General Statistics -->
+    <div class="report-section">
+        <h4>General Overview</h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="report-card pink">
+                    <h6>Total Patients</h6>
+                    <h3>@Model.TotalPatients</h3>
+                    <p>Registered patients</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="report-card blue">
+                    <h6>Total Doctors</h6>
+                    <h3>@Model.TotalDoctors</h3>
+                    <p>Registered doctors</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="report-card green">
+                    <h6>Total Services</h6>
+                    <h3>@Model.TotalServices</h3>
+                    <p>Clinic services</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="report-card orange">
+                    <h6>Total Appointments</h6>
+                    <h3>@Model.TotalAppointments</h3>
+                    <p>All appointments</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Doctors and Services -->
+    <div class="report-section">
+        <h4>Doctors & Services</h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="report-card blue">
+                    <h6>Approved Doctors</h6>
+                    <h3>@Model.ApprovedDoctors</h3>
+                    <p>Doctors approved by Admin</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="report-card green">
+                    <h6>Active Services</h6>
+                    <h3>@Model.ActiveServices</h3>
+                    <p>Currently available services</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Appointment Statistics -->
+    <div class="report-section">
+        <h4>Appointments Statistics</h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+                <div class="report-card orange">
+                    <h6>Pending</h6>
+                    <h3>@Model.PendingAppointments</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="report-card blue">
+                    <h6>Confirmed</h6>
+                    <h3>@Model.ConfirmedAppointments</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="report-card green">
+                    <h6>Completed</h6>
+                    <h3>@Model.CompletedAppointments</h3>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="report-card pink">
+                    <h6>Cancelled</h6>
+                    <h3>@Model.CancelledAppointments</h3>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

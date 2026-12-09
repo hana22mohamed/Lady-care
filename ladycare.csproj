@@ -1,17 +1,18 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
+    <UseAppHost>false</UseAppHost>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>85a3294d-51e4-4040-88c7-25c9cea44c7a</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
+    <Folder Include="Areas\Admin\NewFolder\" />
     <Folder Include="Areas\Admin\Views\Appointements\" />
     <Folder Include="Areas\Admin\Views\Reports\" />
-    <Folder Include="Areas\Admin\Views\Services\" />
-    <Folder Include="Areas\Admin\Views\Patients\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,121 @@
+﻿@model ladycare.ViewModels.Admin.ServiceEditViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Service";
+}
+
+<div class="doctor-create-page">
+
+    <div class="doctor-create-header">
+
+        <div>
+            <span class="eyebrow">CLINIC MANAGEMENT</span>
+
+            <h1>Edit Service</h1>
+
+            <p>
+                Update the information of this clinic service.
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-dark">
+            ← Back
+        </a>
+
+    </div>
+
+    <div class="doctor-form-card">
+
+        <div class="doctor-form-intro">
+            <h2>Service Details</h2>
+
+            <p>
+                Modify the service information below.
+            </p>
+        </div>
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+            <div class="form-section">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label asp-for="Name"></label>
+
+                        <input asp-for="Name"
+                               class="clinic-input"
+                               placeholder="e.g. Laser Hair Removal" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label asp-for="Price"></label>
+
+                        <input asp-for="Price"
+                               type="number"
+                               step="0.01"
+                               min="0"
+                               class="clinic-input" />
+
+                        <span asp-validation-for="Price"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label asp-for="Description"></label>
+
+                        <textarea asp-for="Description"
+                                  class="clinic-input"
+                                  rows="4"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="doctor-form-actions">
+
+                <a asp-action="Index"
+                   class="btn btn-outline-dark">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-dark">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
