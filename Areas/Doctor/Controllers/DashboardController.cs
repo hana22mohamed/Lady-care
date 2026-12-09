@@ -1,6 +1,6 @@
 ﻿using System.Security.Claims;
 using ladycare.UnitOfWork.Interfaces;
-using ladycare.ViewModels.Doctor;
+using ladycare.ViewModels.DoctorPanelPanel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

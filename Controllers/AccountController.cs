@@ -3,6 +3,7 @@ using ladycare.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using ladycare.ViewModels.Account;
+using ladycare.UnitOfWork.Interfaces;
 
 namespace ladycare.Controllers
 {
@@ -11,15 +12,18 @@ namespace ladycare.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IUnitOfWork _unitOfWork;
 
         public AccountController(
-            UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager,
-            RoleManager<IdentityRole> roleManager)
+        UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager,
+        RoleManager<IdentityRole> roleManager,
+        IUnitOfWork unitOfWork)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _roleManager = roleManager;
+            _unitOfWork = unitOfWork;
         }
 
         // GET: Login
@@ -69,6 +73,28 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
+            if (model.Role == "Doctor")
+            {
+                var doctor = await _unitOfWork.Doctors.GetByUserIdAsync(user.Id);
+
+                if (doctor == null || !doctor.IsActive)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Your account is deactivated. Please contact the admin.");
+
+                    return View(model);
+                }
+
+                if (!doctor.IsApproved)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Your account is pending admin approval.");
+
+                    return View(model);
+                }
+            }
             var result = await _signInManager.PasswordSignInAsync(
                 user.UserName!,
                 model.Password,
