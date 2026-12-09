@@ -10,6 +10,8 @@ namespace ladycare.UnitOfWork.Interfaces
 
         IServiceRepository Services { get; }
 
+        IAppointmentRepository Appointments { get; }
+
         Task SaveAsync();
     }
 }

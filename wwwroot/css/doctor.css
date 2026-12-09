@@ -22,3 +22,53 @@
     background: #e8f3ea;
     color: #2f6b3a;
 }
+
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fbf1dc;
+    color: #8a6d1f;
+}
+
+.status-confirmed {
+    background: #e8f3ea;
+    color: #2f6b3a;
+}
+
+.status-completed {
+    background: #e5eef8;
+    color: #2a5b8a;
+}
+
+.status-rejected, .status-cancelled {
+    background: #f8e5e5;
+    color: #8a2f2f;
+}
+
+.alert-danger {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid #e3b7b7;
+    border-radius: 10px;
+    background: #f8e5e5;
+    color: #8a2f2f;
+}
+.appointment-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}

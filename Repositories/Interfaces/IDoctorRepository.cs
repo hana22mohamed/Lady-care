@@ -14,6 +14,8 @@ namespace ladycare.Repositories.Interfaces
 
         Task<Doctor?> GetByUserIdAsync(string userId);
 
+        Task<IEnumerable<DoctorService>> GetDoctorServicesAsync(int doctorId);
+
 
     }
 }

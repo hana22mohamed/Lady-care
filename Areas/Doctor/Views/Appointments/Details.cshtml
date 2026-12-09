@@ -1,0 +1,66 @@
+﻿@model ladycare.ViewModels.DoctorPanel.DoctorAppointmentViewModel
+
+@{
+    Layout = "~/Areas/Doctor/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "Appointment Details";
+}
+
+<div class="admin-page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCTOR PANEL</span>
+            <h1>Appointment Details</h1>
+            <p>Patient and service information.</p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary">Back to Appointments</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="table-card" style="padding:24px;">
+        <table class="admin-table">
+            <tbody>
+                <tr><th>Patient</th><td>@Model.PatientName</td></tr>
+                <tr><th>Patient Email</th><td>@Model.PatientEmail</td></tr>
+                <tr><th>Patient Phone</th><td>@(string.IsNullOrWhiteSpace(Model.PatientPhone) ? "Not provided" : Model.PatientPhone)</td></tr>
+                <tr><th>Service</th><td>@Model.ServiceName</td></tr>
+                <tr><th>Date &amp; Time</th><td>@Model.AppointmentDate.ToString("dddd, dd MMM yyyy - hh:mm tt")</td></tr>
+                <tr><th>Price</th><td>@Model.Price.ToString("0.##") EGP</td></tr>
+                <tr><th>Notes</th><td>@(string.IsNullOrWhiteSpace(Model.Notes) ? "No notes" : Model.Notes)</td></tr>
+                <tr><th>Status</th><td><span class="status-badge status-@Model.Status.ToLower()">@Model.Status</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="appointment-actions">
+        @if (Model.CanConfirm)
+        {
+            <form asp-action="Confirm" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-dark">Confirm</button>
+            </form>
+        }
+
+        @if (Model.CanReject)
+        {
+            <form asp-action="Reject" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-secondary">Reject</button>
+            </form>
+        }
+
+        @if (Model.CanComplete)
+        {
+            <form asp-action="Complete" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-dark">Mark as Completed</button>
+            </form>
+        }
+    </div>
+</div>

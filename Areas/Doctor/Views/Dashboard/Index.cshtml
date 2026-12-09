@@ -9,7 +9,7 @@
     <div class="page-header">
         <div>
             <span class="eyebrow">DOCTOR PANEL</span>
-            <h1>Welcome, Dr. @Model.FullName</h1>
+            <h1>Welcome, @Model.FullName</h1>
             <p>@Model.Specialization &middot; Consultation fee: @Model.ConsultationFee.ToString("0.##")</p>
         </div>
     </div>
@@ -17,6 +17,9 @@
     <div class="table-card" style="padding:24px;">
         <h3>Appointments overview</h3>
         <p>Today: @Model.TodayAppointments &nbsp;|&nbsp; Pending: @Model.PendingAppointments &nbsp;|&nbsp; Upcoming: @Model.UpcomingAppointments</p>
-        <p style="color:#888;">Appointment details will appear here once the appointments module is ready.</p>
+        <div style="margin-top:16px; display:flex; gap:12px;">
+            <a asp-area="Doctor" asp-controller="Appointments" asp-action="Index" class="btn btn-dark">View Appointments</a>
+            <a asp-area="Doctor" asp-controller="Profile" asp-action="Index" class="btn btn-secondary">My Profile</a>
+        </div>
     </div>
 </div>
