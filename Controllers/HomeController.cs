@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using ladycare.Data;
 using ladycare.Models;
+using ladycare.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,7 +29,18 @@ namespace ladycare.Controllers
                 .Where(d => d.IsApproved && d.IsActive)
                 .ToListAsync();
 
-            return View(doctors);
+            var services = await _context.Services
+                .Where(s => s.IsActive)
+                .OrderBy(s => s.Name)
+                .ToListAsync();
+
+            var model = new HomeViewModel
+            {
+                Doctors = doctors,
+                Services = services
+            };
+
+            return View(model);
         }
 
         public IActionResult Privacy()
@@ -36,12 +48,16 @@ namespace ladycare.Controllers
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        [ResponseCache(
+            Duration = 0,
+            Location = ResponseCacheLocation.None,
+            NoStore = true)]
         public IActionResult Error()
         {
             return View(new ErrorViewModel
             {
-                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+                RequestId = Activity.Current?.Id
+                    ?? HttpContext.TraceIdentifier
             });
         }
     }

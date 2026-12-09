@@ -1681,3 +1681,85 @@ body {
         font-size: 13px;
     }
 }
+/* ==============================
+   SERVICES SECTION
+================================ */
+
+.ladycare-services {
+    padding: 90px 0;
+    background: #fffdfa;
+}
+
+.services-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.public-service-card {
+    height: 100%;
+    padding: 30px;
+    background: #faf8f4;
+    border: 1px solid #eee7dd;
+    border-radius: 7px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .public-service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 35px rgba(73, 55, 44, 0.09);
+    }
+
+.service-card-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    border-radius: 50%;
+    background: #eee5d8;
+    color: #aa895c;
+    font-size: 27px;
+}
+
+.public-service-card h3 {
+    color: #49372c;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.service-card-description {
+    min-height: 65px;
+    color: #82786e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.service-card-divider {
+    height: 1px;
+    background: #eee7dd;
+    margin: 20px 0;
+}
+
+.service-card-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #82786e;
+    font-size: 13px;
+}
+
+    .service-card-price strong {
+        color: #49372c;
+        white-space: nowrap;
+    }
+
+.services-empty-state {
+    padding: 45px 20px;
+    background: #faf8f4;
+    border: 1px solid #eee7dd;
+    text-align: center;
+    color: #82786e;
+}

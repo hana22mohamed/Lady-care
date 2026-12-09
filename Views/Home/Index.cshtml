@@ -1,4 +1,4 @@
-﻿@model IEnumerable<ladycare.Models.Doctor>
+﻿@model ladycare.ViewModels.HomeViewModel
 
 @{
     ViewData["Title"] = "Home";
@@ -231,6 +231,86 @@
 
 
 <!-- =========================================
+     OUR SERVICES
+========================================= -->
+
+<section id="services" class="ladycare-services">
+
+    <div class="container">
+
+        <div class="services-heading">
+
+            <span class="section-eyebrow">
+                WHAT WE OFFER
+            </span>
+
+            <h2 class="section-title">
+                Our Services
+            </h2>
+
+            <p class="section-subtitle">
+                Explore our treatments and discover the care
+                designed around your needs.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            @if (Model.Services != null && Model.Services.Any())
+            {
+                @foreach (var service in Model.Services)
+                {
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="public-service-card">
+
+                            <div class="service-card-icon">
+                                ✧
+                            </div>
+
+                            <h3>@service.Name</h3>
+
+                            <p class="service-card-description">
+                                @(string.IsNullOrWhiteSpace(service.Description)
+                                                        ? "Discover this service at LadyCare Clinic."
+                                                        : service.Description)
+                    </p>
+
+                            <div class="service-card-divider"></div>
+
+                            <div class="service-card-price">
+                                <span>Starting Price</span>
+
+                                <strong>
+                                    @service.Price.ToString("0.00") EGP
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+                        }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="services-empty-state">
+                        <h4>Our Services</h4>
+                        <p>Our services will be available here soon.</p>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
      OUR DOCTORS
 ========================================= -->
 
@@ -260,10 +340,9 @@
         </div>
 
         <div class="row g-4">
-
-            @if (Model != null && Model.Any())
+            @if (Model.Doctors != null && Model.Doctors.Any())
             {
-                @foreach (var doctor in Model)
+                @foreach (var doctor in Model.Doctors)
                 {
                     <div class="col-lg-4 col-md-6">
 
