@@ -6,6 +6,7 @@
     <UseAppHost>false</UseAppHost>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>85a3294d-51e4-4040-88c7-25c9cea44c7a</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

@@ -39,6 +39,11 @@ namespace ladycare
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = "/";
+                options.AccessDeniedPath = "/";
+            });
 
             // Authentication cookie
             builder.Services.ConfigureApplicationCookie(options =>

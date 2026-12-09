@@ -41,7 +41,15 @@ namespace ladycare.Repositories.Implementations
             _context.Doctors.Update(doctor);
         }
 
-       
+        public async Task<Doctor?> GetByUserIdAsync(string userId)
+        {
+            return await _context.Doctors
+                .Include(d => d.ApplicationUser)
+                .Include(d => d.Specialization)
+                .FirstOrDefaultAsync(d => d.ApplicationUserId == userId);
+        }
+
+
 
     }
 }

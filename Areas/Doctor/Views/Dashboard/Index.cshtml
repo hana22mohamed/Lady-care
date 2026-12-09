@@ -1,0 +1,22 @@
+﻿@model ladycare.ViewModels.Doctor.DoctorDashboardViewModel
+
+@{
+    Layout = "~/Areas/Doctor/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="admin-page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCTOR PANEL</span>
+            <h1>Welcome, Dr. @Model.FullName</h1>
+            <p>@Model.Specialization &middot; Consultation fee: @Model.ConsultationFee.ToString("0.##")</p>
+        </div>
+    </div>
+
+    <div class="table-card" style="padding:24px;">
+        <h3>Appointments overview</h3>
+        <p>Today: @Model.TodayAppointments &nbsp;|&nbsp; Pending: @Model.PendingAppointments &nbsp;|&nbsp; Upcoming: @Model.UpcomingAppointments</p>
+        <p style="color:#888;">Appointment details will appear here once the appointments module is ready.</p>
+    </div>
+</div>

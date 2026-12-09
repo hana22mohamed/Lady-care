@@ -1,8 +1,9 @@
-﻿
+
 using ladycare.Models;
+using ladycare.UnitOfWork.Interfaces;
+using ladycare.ViewModels.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using ladycare.ViewModels.Account;
 
 namespace ladycare.Controllers
 {
@@ -11,15 +12,18 @@ namespace ladycare.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IUnitOfWork _unitOfWork;
 
         public AccountController(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            RoleManager<IdentityRole> roleManager)
+            RoleManager<IdentityRole> roleManager,
+            IUnitOfWork unitOfWork)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _roleManager = roleManager;
+            _unitOfWork = unitOfWork;
         }
 
         // GET: Login
@@ -67,6 +71,29 @@ namespace ladycare.Controllers
                     "You do not have permission to log in using this portal.");
 
                 return View(model);
+            }
+
+            // Check Doctor account status.
+            if (model.Role == "Doctor")
+            {
+                var doctor = await _unitOfWork.Doctors
+                    .GetByUserIdAsync(user.Id);
+
+                if (doctor == null || !doctor.IsActive)
+                {
+                    TempData["LoginError"] =
+                        "Your account is deactivated. Please contact the admin.";
+
+                    return RedirectToAction("Index", "Home");
+                }
+
+                if (!doctor.IsApproved)
+                {
+                    TempData["LoginError"] =
+                        "Your account is pending admin approval.";
+
+                    return RedirectToAction("Index", "Home");
+                }
             }
 
             var result = await _signInManager.PasswordSignInAsync(
@@ -153,7 +180,8 @@ namespace ladycare.Controllers
         // POST: Register
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Register(RegisterViewModel model)
+        public async Task<IActionResult> Register(
+            RegisterViewModel model)
         {
             if (!ModelState.IsValid)
             {
