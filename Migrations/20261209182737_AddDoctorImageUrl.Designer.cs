@@ -12,8 +12,8 @@ using ladycare.Data;
 namespace ladycare.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261208105610_AddAppointments")]
-    partial class AddAppointments
+    [Migration("20261209182737_AddDoctorImageUrl")]
+    partial class AddDoctorImageUrl
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -252,6 +252,9 @@ namespace ladycare.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<int>("ServiceId")
                         .HasColumnType("int");
 
@@ -286,6 +289,9 @@ namespace ladycare.Migrations
                     b.Property<decimal>("ConsultationFee")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");

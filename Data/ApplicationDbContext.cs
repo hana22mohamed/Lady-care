@@ -14,18 +14,19 @@ namespace ladycare.Data
         }
 
         public DbSet<Doctor> Doctors { get; set; }
-
         public DbSet<Specialization> Specializations { get; set; }
-
         public DbSet<Service> Services { get; set; }
-
         public DbSet<DoctorService> DoctorServices { get; set; }
-
         public DbSet<Appointment> Appointments { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+
+            // Appointment decimal precision
+            builder.Entity<Appointment>()
+                .Property(a => a.Price)
+                .HasPrecision(18, 2);
 
             // Appointment - Patient
             builder.Entity<Appointment>()

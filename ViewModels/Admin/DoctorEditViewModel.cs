@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace ladycare.ViewModels.Admin
 {
@@ -27,5 +29,10 @@ namespace ladycare.ViewModels.Admin
 
         [Display(Name = "Active")]
         public bool IsActive { get; set; }
+
+        [Display(Name = "Doctor's Photo")]
+        public IFormFile? ProfilePhoto { get; set; }
+
+        public string? ImageUrl { get; set; }
     }
 }

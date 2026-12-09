@@ -16,7 +16,7 @@
 
     <div class="form-card">
 
-        <form asp-action="Edit" method="post">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
 
             @Html.AntiForgeryToken()
 
@@ -28,22 +28,18 @@
 
             <div class="form-group">
                 <label asp-for="FullName"></label>
-
                 <input asp-for="FullName"
                        class="form-control"
                        placeholder="Enter doctor's full name" />
-
                 <span asp-validation-for="FullName"
                       class="text-danger"></span>
             </div>
 
             <div class="form-group">
                 <label asp-for="Email"></label>
-
                 <input asp-for="Email"
                        class="form-control"
                        placeholder="Enter doctor's email" />
-
                 <span asp-validation-for="Email"
                       class="text-danger"></span>
             </div>
@@ -51,9 +47,7 @@
             <div class="form-group">
                 <label asp-for="SpecializationId"></label>
 
-                <select asp-for="SpecializationId"
-                        class="form-control">
-
+                <select asp-for="SpecializationId" class="form-control">
                     <option value="">-- Select Specialization --</option>
 
                     @foreach (var specialization in ViewBag.Specializations)
@@ -62,7 +56,6 @@
                             @specialization.Name
                         </option>
                     }
-
                 </select>
 
                 <span asp-validation-for="SpecializationId"
@@ -71,47 +64,63 @@
 
             <div class="form-group">
                 <label asp-for="ConsultationFee"></label>
-
                 <input asp-for="ConsultationFee"
                        type="number"
                        step="0.01"
                        class="form-control"
                        placeholder="Enter consultation fee" />
-
                 <span asp-validation-for="ConsultationFee"
                       class="text-danger"></span>
             </div>
 
             <div class="form-group">
+                <label asp-for="ProfilePhoto"></label>
 
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <div class="mb-3">
+                        <img src="@Model.ImageUrl"
+                             alt="Current doctor photo"
+                             style="width:120px;height:120px;object-fit:cover;border-radius:10px;" />
+                        <p class="text-muted mt-1">Current photo</p>
+                    </div>
+                }
+
+                <input asp-for="ProfilePhoto"
+                       type="file"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp" />
+
+                <span asp-validation-for="ProfilePhoto"
+                      class="text-danger"></span>
+
+                <small class="text-muted">
+                    Choose a new photo only if you want to replace the current one.
+                </small>
+            </div>
+
+            <div class="form-group">
                 <label>
                     <input asp-for="IsApproved" />
                     Approved
                 </label>
-
             </div>
 
             <div class="form-group">
-
                 <label>
                     <input asp-for="IsActive" />
                     Active
                 </label>
-
             </div>
 
             <div class="form-actions">
-
-                <a asp-action="Index"
-                   class="btn btn-secondary">
+                <a asp-action="Index" class="btn btn-secondary">
                     Cancel
                 </a>
 
-                <button type="submit"
-                        class="btn btn-dark">
+                <button type="submit" class="btn btn-dark">
                     Save Changes
                 </button>
-
             </div>
 
         </form>
