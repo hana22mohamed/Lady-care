@@ -1,4 +1,4 @@
-﻿
+
 using ladycare.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -73,9 +73,11 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
+            // Check Doctor account status.
             if (model.Role == "Doctor")
             {
-                var doctor = await _unitOfWork.Doctors.GetByUserIdAsync(user.Id);
+                var doctor = await _unitOfWork.Doctors
+                    .GetByUserIdAsync(user.Id);
 
                 if (doctor == null || !doctor.IsActive)
                 {
@@ -179,7 +181,8 @@ namespace ladycare.Controllers
         // POST: Register
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Register(RegisterViewModel model)
+        public async Task<IActionResult> Register(
+            RegisterViewModel model)
         {
             if (!ModelState.IsValid)
             {
