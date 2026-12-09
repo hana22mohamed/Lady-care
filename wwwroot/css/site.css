@@ -52,8 +52,6 @@ body {
     color: #302b27;
 }
 
-    /* Header */
-
     .patient-dashboard-page .page-header {
         margin-bottom: 30px;
     }
@@ -488,6 +486,7 @@ body {
         }
 }
 
+
 /* =========================================
    LADYCARE PUBLIC WEBSITE
 ========================================= */
@@ -504,6 +503,7 @@ body {
     flex: 1;
     width: 100%;
 }
+
 
 /* =========================================
    NAVBAR
@@ -608,6 +608,7 @@ body {
         box-shadow: none;
     }
 
+
 /* =========================================
    FOOTER
 ========================================= */
@@ -710,6 +711,7 @@ body {
             color: #e4cba7;
         }
 
+
 /* =========================================
    RESPONSIVE NAVBAR & FOOTER
 ========================================= */
@@ -757,6 +759,7 @@ body {
         margin-top: 35px;
     }
 }
+
 
 /* =========================================
    LADYCARE HERO SECTION
@@ -899,6 +902,7 @@ body {
 /* Responsive */
 
 @media (max-width: 991px) {
+
     .ladycare-hero {
         padding: 55px 0 70px;
     }
@@ -913,6 +917,7 @@ body {
 }
 
 @media (max-width: 576px) {
+
     .ladycare-hero {
         padding: 40px 0 55px;
     }
@@ -939,7 +944,12 @@ body {
         margin-top: 25px;
     }
 }
-/* ABOUT SECTION - FIXED LAYOUT */
+
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
 .ladycare-about {
     padding: 100px 0;
     background-color: #faf8f4;
@@ -1044,8 +1054,10 @@ body {
         color: #aa895c;
     }
 
-/* RESPONSIVE */
+/* Responsive */
+
 @media (max-width: 991px) {
+
     .ladycare-about {
         padding: 65px 0;
     }
@@ -1065,6 +1077,7 @@ body {
 }
 
 @media (max-width: 576px) {
+
     .about-image-wrapper {
         height: 320px;
     }
@@ -1075,9 +1088,10 @@ body {
 }
 
 
-/* ==============================
+/* =========================================
    FEATURES SECTION
-================================ */
+========================================= */
+
 .ladycare-features {
     padding: 90px 0;
     background-color: #fffdfa;
@@ -1140,9 +1154,11 @@ body {
     margin: 0;
 }
 
-/* ==============================
+
+/* =========================================
    DOCTORS SECTION
-================================ */
+========================================= */
+
 .ladycare-doctors {
     padding: 90px 0;
     background: #faf8f4;
@@ -1177,20 +1193,48 @@ body {
     padding: 30px;
 }
 
-.doctor-card-icon {
-    width: 58px;
-    height: 58px;
+/* Doctor Profile Photo Container */
+
+.doctor-card-image {
+    width: 150px;
+    height: 150px;
+    min-width: 150px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eee5d8;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 20px;
-    border-radius: 50%;
-    background: #eee5d8;
-    color: #49372c;
-    font-family: Georgia, serif;
-    font-size: 20px;
-    font-weight: 600;
 }
+
+    /* Uploaded Doctor Photo */
+
+    .doctor-card-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* Default Placeholder When No Photo Exists */
+
+    .doctor-card-image .doctor-card-icon {
+        width: 100%;
+        height: 100%;
+        min-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        border-radius: 50%;
+        background: #eee5d8;
+        color: #49372c;
+        font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: 600;
+    }
 
 .doctor-card-label {
     color: #aa895c;
@@ -1268,9 +1312,11 @@ body {
     color: #82786e;
 }
 
-/* ==============================
+
+/* =========================================
    FINAL CTA SECTION
-================================ */
+========================================= */
+
 .ladycare-cta {
     padding: 75px 20px;
     background: #eee5d8;
@@ -1312,8 +1358,10 @@ body {
         color: white;
     }
 
-/* RESPONSIVE */
+/* Responsive */
+
 @media (max-width: 767px) {
+
     .ladycare-features,
     .ladycare-doctors {
         padding: 60px 0;
@@ -1328,7 +1376,14 @@ body {
     .doctor-card-content {
         padding: 25px;
     }
+
+    .doctor-card-image {
+        width: 130px;
+        height: 130px;
+        min-width: 130px;
+    }
 }
+
 
 /* =====================================
    LADYCARE LOGIN PAGE
@@ -1603,6 +1658,7 @@ body {
 /* Responsive */
 
 @media (max-width: 576px) {
+
     .login-page {
         min-height: calc(100vh - 70px);
         padding: 45px 18px;

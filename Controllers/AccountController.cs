@@ -15,10 +15,10 @@ namespace ladycare.Controllers
         private readonly IUnitOfWork _unitOfWork;
 
         public AccountController(
-        UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager,
-        RoleManager<IdentityRole> roleManager,
-        IUnitOfWork unitOfWork)
+            UserManager<ApplicationUser> userManager,
+            SignInManager<ApplicationUser> signInManager,
+            RoleManager<IdentityRole> roleManager,
+            IUnitOfWork unitOfWork)
         {
             _userManager = userManager;
             _signInManager = signInManager;
@@ -59,7 +59,7 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
-            // Check that the selected role matches the user's actual role.
+            // Verify that the selected role belongs to this user.
             var hasSelectedRole = await _userManager.IsInRoleAsync(
                 user,
                 model.Role);
@@ -73,17 +73,26 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
-            // Check Doctor account status.
+            // Check Doctor account status and approval.
             if (model.Role == "Doctor")
             {
                 var doctor = await _unitOfWork.Doctors
                     .GetByUserIdAsync(user.Id);
 
-                if (doctor == null || !doctor.IsActive)
+                if (doctor == null)
                 {
                     ModelState.AddModelError(
                         string.Empty,
-                        "Your account is deactivated. Please contact the admin.");
+                        "Doctor profile not found. Please contact the administrator.");
+
+                    return View(model);
+                }
+
+                if (!doctor.IsActive)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Your account is deactivated. Please contact the administrator.");
 
                     return View(model);
                 }
@@ -97,15 +106,17 @@ namespace ladycare.Controllers
                     return View(model);
                 }
             }
+
+            // Attempt login.
             var result = await _signInManager.PasswordSignInAsync(
-                user.UserName!,
+                user,
                 model.Password,
                 model.RememberMe,
                 lockoutOnFailure: false);
 
             if (result.Succeeded)
             {
-                // Redirect to the requested local URL for patients.
+                // Redirect patients to a requested local URL.
                 if (model.Role == "Patient" &&
                     !string.IsNullOrEmpty(returnUrl) &&
                     Url.IsLocalUrl(returnUrl))
@@ -236,7 +247,6 @@ namespace ladycare.Controllers
 
             if (result.Succeeded)
             {
-                // Assign the Patient role to the new account.
                 var roleAssignment = await _userManager.AddToRoleAsync(
                     user,
                     "Patient");
@@ -249,7 +259,7 @@ namespace ladycare.Controllers
                     return RedirectToAction("Login", "Account");
                 }
 
-                // Delete the account if role assignment fails.
+                // Remove the user if role assignment fails.
                 await _userManager.DeleteAsync(user);
 
                 foreach (var error in roleAssignment.Errors)
@@ -262,7 +272,6 @@ namespace ladycare.Controllers
                 return View(model);
             }
 
-            // Display account creation errors.
             foreach (var error in result.Errors)
             {
                 ModelState.AddModelError(

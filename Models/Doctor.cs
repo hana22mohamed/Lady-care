@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 
 namespace ladycare.Models
 {
@@ -11,8 +12,6 @@ namespace ladycare.Models
 
         public ApplicationUser ApplicationUser { get; set; } = null!;
 
-
-
         public int SpecializationId { get; set; }
 
         public Specialization Specialization { get; set; } = null!;
@@ -23,7 +22,10 @@ namespace ladycare.Models
         public bool IsApproved { get; set; } = false;
 
         public bool IsActive { get; set; } = true;
+
+        public string? ImageUrl { get; set; }
+
         public ICollection<DoctorService> DoctorServices { get; set; }
-     = new List<DoctorService>();
+            = new List<DoctorService>();
     }
 }

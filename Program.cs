@@ -1,7 +1,6 @@
 
 using System;
 using System.Linq;
-using System.Threading.Tasks;
 using ladycare.Data;
 using ladycare.Models;
 using ladycare.Repositories.Implementations;
@@ -28,7 +27,9 @@ namespace ladycare
                 ISpecializationRepository,
                 SpecializationRepository>();
 
-            builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+            builder.Services.AddScoped<
+                IDoctorRepository,
+                DoctorRepository>();
 
             // Unit of Work
             builder.Services.AddScoped<
@@ -40,7 +41,7 @@ namespace ladycare
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
 
-            // Authentication cookie
+            // Authentication Cookie
             builder.Services.ConfigureApplicationCookie(options =>
             {
                 options.LoginPath = "/Account/Login";
@@ -51,13 +52,10 @@ namespace ladycare
 
             var app = builder.Build();
 
-            // Seed roles and create the local Admin account
+            // Seed roles and create Admin account.
             using (var scope = app.Services.CreateScope())
             {
                 var services = scope.ServiceProvider;
-
-                // Create roles using the existing RoleSeeder
-                await RoleSeeder.SeedRolesAsync(services);
 
                 var roleManager = services
                     .GetRequiredService<RoleManager<IdentityRole>>();
@@ -65,8 +63,13 @@ namespace ladycare
                 var userManager = services
                     .GetRequiredService<UserManager<ApplicationUser>>();
 
-                // Ensure required roles exist
-                string[] requiredRoles = { "Admin", "DOCTOR", "Patient" };
+                // Ensure all required roles exist.
+                string[] requiredRoles =
+                {
+                    "Admin",
+                    "Doctor",
+                    "Patient"
+                };
 
                 foreach (var role in requiredRoles)
                 {
@@ -77,13 +80,14 @@ namespace ladycare
 
                         if (!result.Succeeded)
                         {
-                            throw new Exception(string.Join(", ",
-                                result.Errors.Select(e => e.Description)));
+                            throw new Exception(
+                                string.Join(", ",
+                                    result.Errors.Select(e => e.Description)));
                         }
                     }
                 }
 
-                // Create local Admin account
+                // Create local Admin account.
                 var email = "admin@ladycare.com";
 
                 var admin = await userManager.FindByEmailAsync(email);
@@ -99,25 +103,29 @@ namespace ladycare
                     };
 
                     var result = await userManager.CreateAsync(
-                        admin, "Admin@12345");
+                        admin,
+                        "Admin@12345");
 
                     if (!result.Succeeded)
                     {
-                        throw new Exception(string.Join(", ",
-                            result.Errors.Select(e => e.Description)));
+                        throw new Exception(
+                            string.Join(", ",
+                                result.Errors.Select(e => e.Description)));
                     }
                 }
 
-                // Assign Admin role
+                // Ensure Admin role assignment.
                 if (!await userManager.IsInRoleAsync(admin, "Admin"))
                 {
                     var result = await userManager.AddToRoleAsync(
-                        admin, "Admin");
+                        admin,
+                        "Admin");
 
                     if (!result.Succeeded)
                     {
-                        throw new Exception(string.Join(", ",
-                            result.Errors.Select(e => e.Description)));
+                        throw new Exception(
+                            string.Join(", ",
+                                result.Errors.Select(e => e.Description)));
                     }
                 }
             }
@@ -129,17 +137,21 @@ namespace ladycare
             }
 
             app.UseHttpsRedirection();
+
             app.UseRouting();
 
             app.UseAuthentication();
+
             app.UseAuthorization();
 
             app.MapStaticAssets();
 
+            // Area routes
             app.MapControllerRoute(
                 name: "areas",
                 pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
 
+            // Default route
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");

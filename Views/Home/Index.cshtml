@@ -84,14 +84,17 @@
 <!-- =========================================
      ABOUT LADYCARE
 ========================================= -->
-<!-- ABOUT SECTION -->
+
 <section id="about" class="ladycare-about">
+
     <div class="container">
+
         <div class="row align-items-center g-5">
 
-            <!-- Image -->
             <div class="col-lg-6">
+
                 <div class="about-image-wrapper">
+
                     <img src="~/images/clinic-interior.webp"
                          alt="LadyCare Clinic treatment room"
                          class="about-image" />
@@ -100,13 +103,18 @@
                         <span>WELCOME TO</span>
                         <h4>LadyCare Clinic</h4>
                     </div>
+
                 </div>
+
             </div>
 
-            <!-- Text -->
             <div class="col-lg-6">
+
                 <div class="about-content">
-                    <span class="section-eyebrow">ABOUT OUR CLINIC</span>
+
+                    <span class="section-eyebrow">
+                        ABOUT OUR CLINIC
+                    </span>
 
                     <h2 class="about-title">
                         Beauty Begins With <span>Feeling Good.</span>
@@ -126,17 +134,16 @@
                     <a href="#doctors" class="about-link">
                         Meet Our Specialists <span>→</span>
                     </a>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
-
-
-<!-- =========================================
-     CLINIC FEATURES
-========================================= -->
 
 
 <!-- =========================================
@@ -223,7 +230,6 @@
 </section>
 
 
-
 <!-- =========================================
      OUR DOCTORS
 ========================================= -->
@@ -253,7 +259,6 @@
 
         </div>
 
-
         <div class="row g-4">
 
             @if (Model != null && Model.Any())
@@ -266,8 +271,23 @@
 
                             <div class="doctor-card-content">
 
-                                <div class="doctor-card-icon">
-                                    Dr.
+                                <!-- Doctor Profile Photo -->
+
+                                <div class="doctor-card-image">
+
+                                    @if (!string.IsNullOrEmpty(doctor.ImageUrl))
+                                    {
+                                        <img src="@doctor.ImageUrl"
+                                             alt="Dr. @doctor.ApplicationUser.FullName"
+                                             loading="lazy" />
+                                    }
+                                    else
+                                    {
+                                        <div class="doctor-card-icon">
+                                            Dr.
+                                        </div>
+                                    }
+
                                 </div>
 
                                 <span class="doctor-card-label">

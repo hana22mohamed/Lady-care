@@ -48,7 +48,7 @@
         </div>
 
 
-        <form asp-action="Create" method="post">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
 
             @Html.AntiForgeryToken()
 
@@ -182,7 +182,17 @@
                         <span asp-validation-for="ConsultationFee"
                               class="field-validation">
                         </span>
+                        <div class="form-field">
+                            <label asp-for="ProfilePhoto"></label>
+                            <input asp-for="ProfilePhoto"
+                                   type="file"
+                                   class="clinic-input"
+                                   accept=".jpg,.jpeg,.png,.webp" />
+                            <span asp-validation-for="ProfilePhoto"
+                                  class="field-validation"></span>
 
+                            <small>Maximum file size: 2 MB.</small>
+                        </div>
                     </div>
 
                 </div>

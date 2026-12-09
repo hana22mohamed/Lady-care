@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace ladycare.ViewModels.Admin
 {
@@ -24,5 +26,8 @@ namespace ladycare.ViewModels.Admin
         [Range(0, 100000)]
         [Display(Name = "Consultation Fee")]
         public decimal ConsultationFee { get; set; }
+
+        [Display(Name = "Doctor's Photo")]
+        public IFormFile? ProfilePhoto { get; set; }
     }
 }
