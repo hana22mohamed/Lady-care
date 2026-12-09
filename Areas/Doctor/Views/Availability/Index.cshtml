@@ -1,0 +1,241 @@
+﻿@model ladycare.ViewModels.DoctorPanelPanel.DoctorAvailabilityViewModel
+
+@{
+    Layout = "~/Areas/Doctor/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "Manage Availability";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCTOR PANEL</span>
+            <h1>Manage Availability</h1>
+            <p>Set your weekly working hours and manage your days off.</p>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="table-card" style="padding:24px; margin-bottom:24px;">
+
+        <h3>Weekly Working Schedule</h3>
+        <p>Enable the days you work and configure your hours.</p>
+
+        <form asp-area="Doctor"
+              asp-controller="Availability"
+              asp-action="SaveSchedule"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Working Day</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                            <th>Duration (minutes)</th>
+                            <th>Break Start</th>
+                            <th>Break End</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @for (int i = 0; i < Model.Days.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@Model.Days[i].DayOfWeek</strong>
+
+                                    <input type="hidden"
+                                           asp-for="Days[i].DayOfWeek" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Days[i].IsAvailable"
+                                           class="form-check-input" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Days[i].StartTime"
+                                           type="time"
+                                           class="form-control"
+                                           style="min-width:120px;" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Days[i].EndTime"
+                                           type="time"
+                                           class="form-control"
+                                           style="min-width:120px;" />
+                                </td>
+
+                                <td>
+                                    <select asp-for="Days[i].SlotDurationMinutes"
+                                            class="form-select"
+                                            style="min-width:100px;">
+                                        <option value="15">15</option>
+                                        <option value="30">30</option>
+                                        <option value="45">45</option>
+                                        <option value="60">60</option>
+                                    </select>
+                                </td>
+
+                                <td>
+                                    <input asp-for="Days[i].BreakStart"
+                                           type="time"
+                                           class="form-control"
+                                           style="min-width:120px;" />
+                                </td>
+
+                                <td>
+                                    <input asp-for="Days[i].BreakEnd"
+                                           type="time"
+                                           class="form-control"
+                                           style="min-width:120px;" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="submit" class="btn btn-dark mt-3">
+                Save Weekly Schedule
+            </button>
+
+        </form>
+    </div>
+
+    <div class="table-card" style="padding:24px; margin-bottom:24px;">
+
+        <h3>Add Unavailable Date</h3>
+        <p>Block a specific date when you are on vacation or unavailable.</p>
+
+        <form asp-area="Doctor"
+              asp-controller="Availability"
+              asp-action="AddUnavailableDate"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label for="date" class="form-label">
+                        Unavailable Date
+                    </label>
+
+                    <input type="date"
+                           id="date"
+                           name="date"
+                           class="form-control"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           required />
+                </div>
+
+                <div class="col-md-5">
+                    <label for="reason" class="form-label">
+                        Reason (Optional)
+                    </label>
+
+                    <input type="text"
+                           id="reason"
+                           name="reason"
+                           class="form-control"
+                           maxlength="250"
+                           placeholder="e.g. Vacation" />
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-dark w-100">
+                        Add Date
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <div class="table-card" style="padding:24px;">
+
+        <h3>Unavailable Dates</h3>
+
+        @if (Model.UnavailableDates == null ||
+                !Model.UnavailableDates.Any())
+        {
+            <p class="text-muted mb-0">
+                You haven't added any unavailable dates.
+            </p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Reason</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.UnavailableDates)
+                        {
+                            <tr>
+                                <td>@item.Date.ToString("dd MMM yyyy")</td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(item.Reason)
+                                                                ? "Not specified"
+                                                                : item.Reason)
+                        </td>
+
+                                <td>
+                                    <form asp-area="Doctor"
+                                          asp-controller="Availability"
+                                          asp-action="DeleteUnavailableDate"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Remove this unavailable date?');">
+                                            Remove
+                                        </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+                                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+
+</div>

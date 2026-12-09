@@ -250,6 +250,7 @@ namespace ladycare.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("ServiceId")
@@ -309,6 +310,46 @@ namespace ladycare.Migrations
                     b.ToTable("Doctors");
                 });
 
+            modelBuilder.Entity("ladycare.Models.DoctorAvailability", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<TimeSpan?>("BreakEnd")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan?>("BreakStart")
+                        .HasColumnType("time");
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DoctorId")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SlotDurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("StartTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DoctorId", "DayOfWeek")
+                        .IsUnique();
+
+                    b.ToTable("DoctorAvailabilities");
+                });
+
             modelBuilder.Entity("ladycare.Models.DoctorService", b =>
                 {
                     b.Property<int>("DoctorId")
@@ -329,6 +370,32 @@ namespace ladycare.Migrations
                     b.HasIndex("ServiceId");
 
                     b.ToTable("DoctorServices");
+                });
+
+            modelBuilder.Entity("ladycare.Models.DoctorUnavailableDate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int>("DoctorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DoctorId", "Date")
+                        .IsUnique();
+
+                    b.ToTable("DoctorUnavailableDates");
                 });
 
             modelBuilder.Entity("ladycare.Models.Service", b =>
@@ -478,6 +545,17 @@ namespace ladycare.Migrations
                     b.Navigation("Specialization");
                 });
 
+            modelBuilder.Entity("ladycare.Models.DoctorAvailability", b =>
+                {
+                    b.HasOne("ladycare.Models.Doctor", "Doctor")
+                        .WithMany()
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Doctor");
+                });
+
             modelBuilder.Entity("ladycare.Models.DoctorService", b =>
                 {
                     b.HasOne("ladycare.Models.Doctor", "Doctor")
@@ -495,6 +573,17 @@ namespace ladycare.Migrations
                     b.Navigation("Doctor");
 
                     b.Navigation("Service");
+                });
+
+            modelBuilder.Entity("ladycare.Models.DoctorUnavailableDate", b =>
+                {
+                    b.HasOne("ladycare.Models.Doctor", "Doctor")
+                        .WithMany()
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Doctor");
                 });
 
             modelBuilder.Entity("ladycare.Models.Doctor", b =>

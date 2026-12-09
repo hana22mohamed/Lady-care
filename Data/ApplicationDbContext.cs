@@ -8,87 +8,152 @@ namespace ladycare.Data
     public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext(
-            DbContextOptions<ApplicationDbContext> options)
-            : base(options)
+            DbContextOptions<ApplicationDbContext> options) : base(options)
         {
         }
 
         public DbSet<Doctor> Doctors { get; set; }
+
         public DbSet<Specialization> Specializations { get; set; }
+
         public DbSet<Service> Services { get; set; }
+
         public DbSet<DoctorService> DoctorServices { get; set; }
+
         public DbSet<Appointment> Appointments { get; set; }
+
+        public DbSet<DoctorAvailability> DoctorAvailabilities { get; set; }
+
+        public DbSet<DoctorUnavailableDate> DoctorUnavailableDates { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
 
-            // Appointment decimal precision
+            // =====================================
+            // APPOINTMENT CONFIGURATION
+            // =====================================
+
             builder.Entity<Appointment>()
                 .Property(a => a.Price)
                 .HasPrecision(18, 2);
 
-            // Appointment - Patient
             builder.Entity<Appointment>()
                 .HasOne(a => a.Patient)
                 .WithMany()
                 .HasForeignKey(a => a.PatientId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Appointment - Doctor
             builder.Entity<Appointment>()
                 .HasOne(a => a.Doctor)
                 .WithMany()
                 .HasForeignKey(a => a.DoctorId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Appointment - Service
             builder.Entity<Appointment>()
                 .HasOne(a => a.Service)
                 .WithMany()
                 .HasForeignKey(a => a.ServiceId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // Doctor - ApplicationUser
+            // =====================================
+            // DOCTOR CONFIGURATION
+            // =====================================
+
             builder.Entity<Doctor>()
                 .HasOne(d => d.ApplicationUser)
                 .WithOne()
                 .HasForeignKey<Doctor>(d => d.ApplicationUserId);
 
-            // Doctor - Specialization
             builder.Entity<Doctor>()
                 .HasOne(d => d.Specialization)
                 .WithMany(s => s.Doctors)
                 .HasForeignKey(d => d.SpecializationId);
 
-            // DoctorService composite primary key
+            builder.Entity<Doctor>()
+                .Property(d => d.ConsultationFee)
+                .HasPrecision(18, 2);
+
+            // =====================================
+            // DOCTOR SERVICE CONFIGURATION
+            // =====================================
+
             builder.Entity<DoctorService>()
                 .HasKey(ds => new { ds.DoctorId, ds.ServiceId });
 
-            // DoctorService - Doctor
             builder.Entity<DoctorService>()
                 .HasOne(ds => ds.Doctor)
                 .WithMany(d => d.DoctorServices)
                 .HasForeignKey(ds => ds.DoctorId);
 
-            // DoctorService - Service
             builder.Entity<DoctorService>()
                 .HasOne(ds => ds.Service)
                 .WithMany(s => s.DoctorServices)
                 .HasForeignKey(ds => ds.ServiceId);
 
-            // Decimal precision
-            builder.Entity<Doctor>()
-                .Property(d => d.ConsultationFee)
+            builder.Entity<DoctorService>()
+                .Property(ds => ds.Price)
                 .HasPrecision(18, 2);
 
             builder.Entity<Service>()
                 .Property(s => s.Price)
                 .HasPrecision(18, 2);
 
-            builder.Entity<DoctorService>()
-                .Property(ds => ds.Price)
-                .HasPrecision(18, 2);
+            // =====================================
+            // DOCTOR AVAILABILITY CONFIGURATION
+            // =====================================
+
+            builder.Entity<DoctorAvailability>()
+                .HasOne(da => da.Doctor)
+                .WithMany()
+                .HasForeignKey(da => da.DoctorId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<DoctorAvailability>()
+                .HasIndex(da => new
+                {
+                    da.DoctorId,
+                    da.DayOfWeek
+                })
+                .IsUnique();
+
+            builder.Entity<DoctorAvailability>()
+                .Property(da => da.StartTime)
+                .HasColumnType("time");
+
+            builder.Entity<DoctorAvailability>()
+                .Property(da => da.EndTime)
+                .HasColumnType("time");
+
+            builder.Entity<DoctorAvailability>()
+                .Property(da => da.BreakStart)
+                .HasColumnType("time");
+
+            builder.Entity<DoctorAvailability>()
+                .Property(da => da.BreakEnd)
+                .HasColumnType("time");
+
+            // =====================================
+            // DOCTOR UNAVAILABLE DATES
+            // =====================================
+
+            builder.Entity<DoctorUnavailableDate>()
+                .HasOne(ud => ud.Doctor)
+                .WithMany()
+                .HasForeignKey(ud => ud.DoctorId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<DoctorUnavailableDate>()
+                .Property(ud => ud.Date)
+                .HasColumnType("date");
+
+            builder.Entity<DoctorUnavailableDate>()
+                .HasIndex(ud => new
+                {
+                    ud.DoctorId,
+                    ud.Date
+                })
+                .IsUnique();
         }
     }
 }
