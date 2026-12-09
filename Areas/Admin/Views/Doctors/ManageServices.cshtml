@@ -1,0 +1,167 @@
+﻿@model ladycare.ViewModels.Admin.DoctorServicesViewModel
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Manage Doctor Services";
+}
+
+<div class="admin-page">
+
+    <div class="page-header">
+        <div>
+            <h1>Manage Doctor Services</h1>
+            <p>
+                Assign clinic services and set prices for
+                <strong>@Model.DoctorName</strong>.
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-dark">
+            Back to Doctors
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger">
+    </div>
+
+    @if (!Model.Services.Any())
+    {
+        <div class="empty-state">
+            <h3>No clinic services found</h3>
+            <p>
+                Please create services first from the Admin Services page.
+            </p>
+
+            <a asp-controller="Services"
+               asp-action="Index"
+               class="btn btn-dark">
+                Go to Services
+            </a>
+        </div>
+    }
+    else
+    {
+        <form asp-action="ManageServices"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="DoctorId" />
+
+            <div class="table-card">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Assign</th>
+                            <th>Service</th>
+                            <th>Clinic Status</th>
+                            <th>Doctor's Price (EGP)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @for (int i = 0; i < Model.Services.Count; i++)
+                        {
+                            <tr>
+
+                                <td>
+                                    <input type="hidden"
+                                           asp-for="Services[i].ServiceId" />
+
+                                    @if (Model.Services[i].IsClinicServiceActive)
+                                    {
+                                        <input type="checkbox"
+                                               asp-for="Services[i].IsAssigned" />
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox"
+                                               asp-for="Services[i].IsAssigned"
+                                               disabled />
+                                    }
+
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        @Model.Services[i].ServiceName
+                                    </strong>
+
+                                    @if (!string.IsNullOrWhiteSpace(
+                                                                Model.Services[i].Description))
+                                    {
+                                        <br />
+                                        <small>
+                                            @Model.Services[i].Description
+                                        </small>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (Model.Services[i].IsClinicServiceActive)
+                                    {
+                                        <span class="status active">
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status inactive">
+                                            Inactive
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (Model.Services[i].IsClinicServiceActive)
+                                    {
+                                        <input asp-for="Services[i].Price"
+                                               type="number"
+                                               min="0"
+                                               max="100000"
+                                               step="0.01"
+                                               class="form-control" />
+                                    }
+                                    else
+                                    {
+                                        <input asp-for="Services[i].Price"
+                                               type="number"
+                                               class="form-control"
+                                               disabled />
+                                    }
+
+                                    <span asp-validation-for="Services[i].Price"
+                                          class="text-danger">
+                                    </span>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <br />
+
+            <button type="submit" class="btn btn-dark">
+                Save Services
+            </button>
+
+        </form>
+    }
+
+</div>

@@ -18,6 +18,13 @@
         </a>
     </div>
 
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
     @if (!Model.Any())
     {
         <div class="empty-state">
@@ -102,6 +109,12 @@
                             </td>
 
                             <td>
+
+                                <a asp-action="ManageServices"
+                                   asp-route-id="@doctor.Id"
+                                   class="btn btn-sm btn-outline-dark">
+                                    Manage Services
+                                </a>
 
                                 <a asp-action="Edit"
                                    asp-route-id="@doctor.Id"

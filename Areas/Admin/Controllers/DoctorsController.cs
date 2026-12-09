@@ -1,6 +1,5 @@
 ﻿
-using System;
-using System.IO;
+using ladycare.Data;
 using ladycare.Models;
 using ladycare.UnitOfWork.Interfaces;
 using ladycare.ViewModels.Admin;
@@ -8,6 +7,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace ladycare.Areas.Admin.Controllers
 {
@@ -19,6 +23,7 @@ namespace ladycare.Areas.Admin.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IWebHostEnvironment _environment;
+        private readonly ApplicationDbContext _context;
 
         private const long MaxFileSize = 2 * 1024 * 1024;
 
@@ -31,15 +36,20 @@ namespace ladycare.Areas.Admin.Controllers
             IUnitOfWork unitOfWork,
             UserManager<ApplicationUser> userManager,
             RoleManager<IdentityRole> roleManager,
-            IWebHostEnvironment environment)
+            IWebHostEnvironment environment,
+            ApplicationDbContext context)
         {
             _unitOfWork = unitOfWork;
             _userManager = userManager;
             _roleManager = roleManager;
             _environment = environment;
+            _context = context;
         }
 
-        // Doctors List
+        // =========================================
+        // DOCTORS LIST
+        // =========================================
+
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -48,7 +58,10 @@ namespace ladycare.Areas.Admin.Controllers
             return View(doctors);
         }
 
-        // Create Doctor - GET
+        // =========================================
+        // CREATE DOCTOR
+        // =========================================
+
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -57,11 +70,9 @@ namespace ladycare.Areas.Admin.Controllers
             return View();
         }
 
-        // Create Doctor - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(
-            DoctorCreateViewModel model)
+        public async Task<IActionResult> Create(DoctorCreateViewModel model)
         {
             if (!ValidatePhoto(model.ProfilePhoto))
             {
@@ -182,7 +193,10 @@ namespace ladycare.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Edit Doctor - GET
+        // =========================================
+        // EDIT DOCTOR
+        // =========================================
+
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -211,11 +225,9 @@ namespace ladycare.Areas.Admin.Controllers
             return View(model);
         }
 
-        // Edit Doctor - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(
-            DoctorEditViewModel model)
+        public async Task<IActionResult> Edit(DoctorEditViewModel model)
         {
             if (!ValidatePhoto(model.ProfilePhoto))
             {
@@ -329,12 +341,16 @@ namespace ladycare.Areas.Admin.Controllers
 
             await _unitOfWork.SaveAsync();
 
-            TempData["Success"] = "Doctor information updated successfully.";
+            TempData["Success"] =
+                "Doctor information updated successfully.";
 
             return RedirectToAction(nameof(Index));
         }
 
-        // Approve Doctor
+        // =========================================
+        // APPROVE DOCTOR
+        // =========================================
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Approve(int id)
@@ -356,7 +372,10 @@ namespace ladycare.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Toggle Doctor Active Status
+        // =========================================
+        // TOGGLE DOCTOR STATUS
+        // =========================================
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleStatus(int id)
@@ -378,7 +397,198 @@ namespace ladycare.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Validate uploaded photo.
+        // =========================================
+        // MANAGE DOCTOR SERVICES
+        // =========================================
+
+        [HttpGet]
+        public async Task<IActionResult> ManageServices(int id)
+        {
+            var model = await BuildDoctorServicesModelAsync(id);
+
+            if (model == null)
+            {
+                return NotFound();
+            }
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ManageServices(
+            DoctorServicesViewModel model)
+        {
+            var doctorExists = await _context.Doctors
+                .AnyAsync(d => d.Id == model.DoctorId);
+
+            if (!doctorExists)
+            {
+                return NotFound();
+            }
+
+            if (model.Services == null)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "No services were submitted.");
+            }
+            else if (model.Services
+                .GroupBy(s => s.ServiceId)
+                .Any(g => g.Count() > 1))
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "Duplicate services were submitted.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                var invalidModel =
+                    await BuildDoctorServicesModelAsync(model.DoctorId);
+
+                if (invalidModel == null)
+                {
+                    return NotFound();
+                }
+
+                // Preserve submitted prices and selections.
+                foreach (var item in invalidModel.Services)
+                {
+                    var submitted = model.Services?
+                        .FirstOrDefault(s => s.ServiceId == item.ServiceId);
+
+                    if (submitted != null)
+                    {
+                        item.Price = submitted.Price;
+                        item.IsAssigned = submitted.IsAssigned;
+                    }
+                }
+
+                return View(invalidModel);
+            }
+
+            var serviceIds = model.Services!
+                .Select(s => s.ServiceId)
+                .Distinct()
+                .ToList();
+
+            var clinicServices = await _context.Services
+                .Where(s => serviceIds.Contains(s.Id))
+                .ToListAsync();
+
+            var assignments = await _context.DoctorServices
+                .Where(ds => ds.DoctorId == model.DoctorId)
+                .ToListAsync();
+
+            foreach (var item in model.Services)
+            {
+                var service = clinicServices
+                    .FirstOrDefault(s => s.Id == item.ServiceId);
+
+                // Ignore invalid service IDs.
+                if (service == null)
+                {
+                    continue;
+                }
+
+                // Do not modify assignments of inactive clinic services.
+                if (!service.IsActive)
+                {
+                    continue;
+                }
+
+                var assignment = assignments
+                    .FirstOrDefault(ds => ds.ServiceId == item.ServiceId);
+
+                if (item.IsAssigned)
+                {
+                    if (assignment == null)
+                    {
+                        assignment = new DoctorService
+                        {
+                            DoctorId = model.DoctorId,
+                            ServiceId = item.ServiceId,
+                            Price = item.Price,
+                            IsActive = true
+                        };
+
+                        _context.DoctorServices.Add(assignment);
+                    }
+                    else
+                    {
+                        assignment.Price = item.Price;
+                        assignment.IsActive = true;
+                    }
+                }
+                else if (assignment != null)
+                {
+                    assignment.IsActive = false;
+                }
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] =
+                "Doctor services updated successfully.";
+
+            return RedirectToAction(
+                nameof(ManageServices),
+                new { id = model.DoctorId });
+        }
+
+        // Build Manage Services ViewModel.
+        private async Task<DoctorServicesViewModel?>
+            BuildDoctorServicesModelAsync(int doctorId)
+        {
+            var doctor = await _context.Doctors
+                .Include(d => d.ApplicationUser)
+                .FirstOrDefaultAsync(d => d.Id == doctorId);
+
+            if (doctor == null)
+            {
+                return null;
+            }
+
+            var services = await _context.Services
+                .OrderBy(s => s.Name)
+                .ToListAsync();
+
+            var assignments = await _context.DoctorServices
+                .Where(ds => ds.DoctorId == doctorId)
+                .ToDictionaryAsync(ds => ds.ServiceId);
+
+            var model = new DoctorServicesViewModel
+            {
+                DoctorId = doctor.Id,
+                DoctorName = doctor.ApplicationUser.FullName
+            };
+
+            foreach (var service in services)
+            {
+                assignments.TryGetValue(
+                    service.Id,
+                    out var assignment);
+
+                model.Services.Add(
+                    new ladycare.ViewModels.Admin.DoctorServiceItemViewModel
+                    {
+                        ServiceId = service.Id,
+                        ServiceName = service.Name,
+                        Description = service.Description,
+                        IsClinicServiceActive = service.IsActive,
+                        IsAssigned = assignment?.IsActive == true,
+                        Price = assignment?.Price ?? 0
+                    });
+            }
+
+            return model;
+        }
+
+        // =========================================
+        // PHOTO METHODS
+        // =========================================
+
         private bool ValidatePhoto(
             Microsoft.AspNetCore.Http.IFormFile? photo)
         {
@@ -415,7 +625,8 @@ namespace ladycare.Areas.Admin.Controllers
                 "image/webp"
             };
 
-            if (!allowedContentTypes.Contains(photo.ContentType.ToLowerInvariant()))
+            if (!allowedContentTypes.Contains(
+                photo.ContentType.ToLowerInvariant()))
             {
                 ModelState.AddModelError(
                     "ProfilePhoto",
@@ -427,7 +638,6 @@ namespace ladycare.Areas.Admin.Controllers
             return true;
         }
 
-        // Save photo inside wwwroot/images/doctors.
         private async Task<string> SaveDoctorPhotoAsync(
             Microsoft.AspNetCore.Http.IFormFile photo)
         {
@@ -453,7 +663,6 @@ namespace ladycare.Areas.Admin.Controllers
             return $"/images/doctors/{fileName}";
         }
 
-        // Delete an old photo only if it belongs to our upload folder.
         private void DeleteDoctorPhoto(string? imageUrl)
         {
             if (string.IsNullOrWhiteSpace(imageUrl) ||
@@ -483,7 +692,10 @@ namespace ladycare.Areas.Admin.Controllers
             }
         }
 
-        // Load active specializations.
+        // =========================================
+        // LOAD SPECIALIZATIONS
+        // =========================================
+
         private async Task LoadSpecializationsAsync()
         {
             var specializations =
