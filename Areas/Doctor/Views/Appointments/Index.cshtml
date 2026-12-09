@@ -1,0 +1,76 @@
+﻿@model ladycare.ViewModels.DoctorPanel.DoctorAppointmentsListViewModel
+
+@{
+    Layout = "~/Areas/Doctor/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "My Appointments";
+}
+
+<div class="admin-page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCTOR PANEL</span>
+            <h1>My Appointments</h1>
+            <p>Review and manage your patients' appointments.</p>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="filter-tabs">
+        <a asp-action="Index" asp-route-filter="upcoming"
+           class="@(Model.Filter == "upcoming" ? "btn btn-dark" : "btn btn-secondary")">Upcoming</a>
+        <a asp-action="Index" asp-route-filter="today"
+           class="@(Model.Filter == "today" ? "btn btn-dark" : "btn btn-secondary")">Today</a>
+        <a asp-action="Index" asp-route-filter="previous"
+           class="@(Model.Filter == "previous" ? "btn btn-dark" : "btn btn-secondary")">Previous</a>
+        <a asp-action="Index" asp-route-filter="all"
+           class="@(Model.Filter == "all" ? "btn btn-dark" : "btn btn-secondary")">All</a>
+    </div>
+
+    @if (!Model.Appointments.Any())
+    {
+        <div class="table-card" style="padding:24px;">
+            <p>No appointments found.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-card">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Service</th>
+                        <th>Date &amp; Time</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.Appointments)
+                    {
+                        <tr>
+                            <td>@a.PatientName</td>
+                            <td>@a.ServiceName</td>
+                            <td>@a.AppointmentDate.ToString("ddd, dd MMM yyyy - hh:mm tt")</td>
+                            <td>@a.Price.ToString("0.##") EGP</td>
+                            <td><span class="status-badge status-@a.Status.ToLower()">@a.Status</span></td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@a.Id" class="btn btn-secondary">View</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

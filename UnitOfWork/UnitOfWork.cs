@@ -14,6 +14,8 @@ namespace ladycare.UnitOfWork
 
         private IServiceRepository? _services;
 
+        private IAppointmentRepository? _appointments;
+
         public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
@@ -55,6 +57,19 @@ namespace ladycare.UnitOfWork
                 }
 
                 return _services;
+            }
+        }
+
+        public IAppointmentRepository Appointments
+        {
+            get
+            {
+                if (_appointments == null)
+                {
+                    _appointments = new AppointmentRepository(_context);
+                }
+
+                return _appointments;
             }
         }
 

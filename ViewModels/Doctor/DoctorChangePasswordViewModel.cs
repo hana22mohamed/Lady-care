@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ladycare.ViewModels.Doctor
+namespace ladycare.ViewModels.DoctorPanelPanel
 {
     public class DoctorChangePasswordViewModel
     {

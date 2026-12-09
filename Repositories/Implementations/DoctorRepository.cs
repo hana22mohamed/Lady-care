@@ -49,6 +49,15 @@ namespace ladycare.Repositories.Implementations
                 .FirstOrDefaultAsync(d => d.ApplicationUserId == userId);
         }
 
+        public async Task<IEnumerable<DoctorService>> GetDoctorServicesAsync(int doctorId)
+        {
+            return await _context.DoctorServices
+                .Include(ds => ds.Service)
+                .Where(ds => ds.DoctorId == doctorId)
+                .OrderBy(ds => ds.Service.Name)
+                .ToListAsync();
+        }
+
 
 
     }

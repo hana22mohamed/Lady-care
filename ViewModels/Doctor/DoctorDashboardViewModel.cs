@@ -1,4 +1,4 @@
-﻿namespace ladycare.ViewModels.Doctor
+﻿namespace ladycare.ViewModels.DoctorPanelPanel
 {
     public class DoctorDashboardViewModel
     {

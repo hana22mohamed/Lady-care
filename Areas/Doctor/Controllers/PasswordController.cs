@@ -1,5 +1,5 @@
 ﻿using ladycare.Models;
-using ladycare.ViewModels.Doctor;
+using ladycare.ViewModels.DoctorPanelPanel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;

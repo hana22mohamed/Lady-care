@@ -1,0 +1,55 @@
+﻿@model List<ladycare.ViewModels.DoctorPanel.DoctorPatientListItemViewModel>
+
+@{
+    Layout = "~/Areas/Doctor/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "My Patients";
+}
+
+<div class="admin-page">
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">DOCTOR PANEL</span>
+            <h1>My Patients</h1>
+            <p>Patients who have appointments with you.</p>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="table-card" style="padding:24px;">
+            <p>No patients found.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-card">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Appointments</th>
+                        <th>Last Appointment</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td>@p.FullName</td>
+                            <td>@p.Email</td>
+                            <td>@(string.IsNullOrWhiteSpace(p.Phone) ? "Not provided" : p.Phone)</td>
+                            <td>@p.TotalAppointments</td>
+                            <td>@(p.LastAppointmentDate?.ToString("dd MMM yyyy") ?? "-")</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@p.PatientId" class="btn btn-secondary">View</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
