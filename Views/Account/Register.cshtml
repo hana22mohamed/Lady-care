@@ -1,109 +1,307 @@
 ﻿@model ladycare.ViewModels.Account.RegisterViewModel
 
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = "Create Account";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
+<style>
+    .register-page {
+        min-height: 85vh;
+        background: #faf8f4;
+        padding: 55px 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-            <div class="card shadow">
-                <div class="card-body p-4">
+    .register-card {
+        width: 100%;
+        max-width: 560px;
+        background: #fff;
+        border: 1px solid #e9e2d8;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(65, 48, 36, 0.08);
+    }
 
-                    <h2 class="text-center mb-4">
-                        Create Account
-                    </h2>
+    .register-card-header {
+        text-align: center;
+        padding: 35px 30px 20px;
+    }
 
-                    <form asp-controller="Account"
-                          asp-action="Register"
-                          method="post">
+    .register-eyebrow {
+        display: block;
+        color: #a88b60;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+    }
 
-                        @Html.AntiForgeryToken()
+    .register-card-header h2 {
+        color: #49372b;
+        font-family: Georgia, serif;
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
 
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3"></div>
+    .register-card-header p {
+        color: #898078;
+        font-size: 14px;
+        margin: 0;
+    }
 
-                        <div class="mb-3">
-                            <label asp-for="FullName"
-                                   class="form-label"></label>
+    .register-card-body {
+        padding: 15px 35px 35px;
+    }
 
-                            <input asp-for="FullName"
-                                   class="form-control"
-                                   placeholder="Enter your full name" />
+    .register-form .form-label {
+        display: block;
+        color: #49372b;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
 
-                            <span asp-validation-for="FullName"
-                                  class="text-danger"></span>
-                        </div>
+    .register-form .form-control {
+        width: 100%;
+        min-height: 48px;
+        border: 1px solid #e4ddd3;
+        border-radius: 9px;
+        background-color: #fff;
+        color: #302b27;
+        padding: 11px 15px;
+        font-size: 15px;
+        box-shadow: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
 
-                        <div class="mb-3">
-                            <label asp-for="Email"
-                                   class="form-label"></label>
+        .register-form .form-control::placeholder {
+            color: #aaa29a;
+        }
 
-                            <input asp-for="Email"
-                                   class="form-control"
-                                   placeholder="Enter your email" />
+        .register-form .form-control:focus {
+            border-color: #b99b6b;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(168, 139, 96, 0.13);
+            outline: none;
+        }
 
-                            <span asp-validation-for="Email"
-                                  class="text-danger"></span>
-                        </div>
+    /* Keep browser autofill consistent with the theme */
+    .register-form input:-webkit-autofill,
+    .register-form input:-webkit-autofill:hover,
+    .register-form input:-webkit-autofill:focus {
+        -webkit-text-fill-color: #302b27;
+        box-shadow: 0 0 0 1000px #fff inset;
+        transition: background-color 5000s ease-in-out 0s;
+    }
 
-                        <div class="mb-3">
-                            <label asp-for="PhoneNumber"
-                                   class="form-label"></label>
+    .register-form .text-danger {
+        display: block;
+        font-size: 12px;
+        margin-top: 5px;
+    }
 
-                            <input asp-for="PhoneNumber"
-                                   type="tel"
-                                   class="form-control"
-                                   placeholder="Enter your phone number" />
+    .register-validation-summary {
+        border-radius: 8px;
+        font-size: 13px;
+    }
 
-                            <span asp-validation-for="PhoneNumber"
-                                  class="text-danger"></span>
-                        </div>
+    .register-submit-btn {
+        width: 100%;
+        min-height: 49px;
+        border: 1px solid #49372b;
+        border-radius: 9px;
+        background: #49372b;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 10px;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
 
-                        <div class="mb-3">
-                            <label asp-for="Password"
-                                   class="form-label"></label>
+        .register-submit-btn:hover {
+            background: #30251e;
+            border-color: #30251e;
+            color: #fff;
+            transform: translateY(-2px);
+        }
 
-                            <input asp-for="Password"
-                                   class="form-control"
-                                   placeholder="Enter your password" />
+    .register-footer {
+        text-align: center;
+        margin-top: 23px;
+        color: #898078;
+        font-size: 14px;
+    }
 
-                            <span asp-validation-for="Password"
-                                  class="text-danger"></span>
-                        </div>
+        .register-footer a {
+            color: #9b7950;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
 
-                        <div class="mb-3">
-                            <label asp-for="ConfirmPassword"
-                                   class="form-label"></label>
+            .register-footer a:hover {
+                color: #49372b;
+                text-decoration: underline;
+            }
 
-                            <input asp-for="ConfirmPassword"
-                                   class="form-control"
-                                   placeholder="Confirm your password" />
+    .register-divider {
+        height: 1px;
+        background: #eee8df;
+        margin: 5px 0 23px;
+    }
 
-                            <span asp-validation-for="ConfirmPassword"
-                                  class="text-danger"></span>
-                        </div>
+    @@media (max-width: 576px) {
+        .register-page {
+            padding: 30px 14px;
+        }
 
-                        <button type="submit"
-                                class="btn btn-dark w-100">
-                            Create Account
-                        </button>
+        .register-card-header {
+            padding: 28px 20px 15px;
+        }
 
-                    </form>
+            .register-card-header h2 {
+                font-size: 26px;
+            }
 
-                    <div class="text-center mt-3">
-                        <a asp-controller="Home"
-                           asp-action="Index">
-                            Back to Login
-                        </a>
-                    </div>
+        .register-card-body {
+            padding: 15px 22px 28px;
+        }
+    }
+</style>
+
+<div class="register-page">
+
+    <div class="register-card">
+
+        <div class="register-card-header">
+
+            <span class="register-eyebrow">
+                WELCOME TO LADYCARE
+            </span>
+
+            <h2>Create Account</h2>
+
+            <p>
+                Join us and begin your beauty and wellness journey.
+            </p>
+
+        </div>
+
+        <div class="register-card-body">
+
+            <div class="register-divider"></div>
+
+            <form asp-controller="Account"
+                  asp-action="Register"
+                  method="post"
+                  class="register-form">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger register-validation-summary mb-3">
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="FullName"
+                           class="form-label"></label>
+
+                    <input asp-for="FullName"
+                           class="form-control"
+                           placeholder="Enter your full name"
+                           autocomplete="name" />
+
+                    <span asp-validation-for="FullName"
+                          class="text-danger"></span>
 
                 </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Email"
+                           class="form-label"></label>
+
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="Enter your email"
+                           autocomplete="email" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="PhoneNumber"
+                           class="form-label"></label>
+
+                    <input asp-for="PhoneNumber"
+                           type="tel"
+                           class="form-control"
+                           placeholder="Enter your phone number"
+                           autocomplete="tel" />
+
+                    <span asp-validation-for="PhoneNumber"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Password"
+                           class="form-label"></label>
+
+                    <input asp-for="Password"
+                           class="form-control"
+                           placeholder="Enter your password"
+                           autocomplete="new-password" />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="ConfirmPassword"
+                           class="form-label"></label>
+
+                    <input asp-for="ConfirmPassword"
+                           class="form-control"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password" />
+
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger"></span>
+
+                </div>
+
+                <button type="submit"
+                        class="register-submit-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="register-footer">
+
+                Already have an account?
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+                    Back to Login
+                </a>
+
             </div>
 
         </div>
+
     </div>
+
 </div>
 
 @section Scripts {

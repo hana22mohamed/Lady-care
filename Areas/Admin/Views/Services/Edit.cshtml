@@ -6,116 +6,136 @@
 }
 
 <div class="doctor-create-page">
-
     <div class="doctor-create-header">
-
         <div>
             <span class="eyebrow">CLINIC MANAGEMENT</span>
-
             <h1>Edit Service</h1>
-
-            <p>
-                Update the information of this clinic service.
-            </p>
+            <p>Update the information and photo of this clinic service.</p>
         </div>
-
-        <a asp-action="Index" class="btn btn-outline-dark">
-            ← Back
-        </a>
-
+        <a asp-action="Index" class="btn btn-outline-dark">← Back</a>
     </div>
 
     <div class="doctor-form-card">
-
         <div class="doctor-form-intro">
             <h2>Service Details</h2>
-
-            <p>
-                Modify the service information below.
-            </p>
+            <p>Modify the service information below.</p>
         </div>
 
-        <form asp-action="Edit" method="post">
-
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
             <input type="hidden" asp-for="Id" />
 
-            <div asp-validation-summary="ModelOnly"
-                 class="text-danger">
-            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="form-section">
-
                 <div class="form-grid">
-
                     <div class="form-group">
-
                         <label asp-for="Name"></label>
-
-                        <input asp-for="Name"
-                               class="clinic-input"
+                        <input asp-for="Name" class="clinic-input"
                                placeholder="e.g. Laser Hair Removal" />
-
-                        <span asp-validation-for="Name"
-                              class="text-danger">
-                        </span>
-
+                        <span asp-validation-for="Name" class="text-danger"></span>
                     </div>
 
                     <div class="form-group">
-
                         <label asp-for="Price"></label>
-
-                        <input asp-for="Price"
-                               type="number"
-                               step="0.01"
-                               min="0"
-                               class="clinic-input" />
-
-                        <span asp-validation-for="Price"
-                              class="text-danger">
-                        </span>
-
+                        <input asp-for="Price" type="number" step="0.01"
+                               min="0" class="clinic-input" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
                     </div>
 
                     <div class="form-group">
-
                         <label asp-for="Description"></label>
-
-                        <textarea asp-for="Description"
-                                  class="clinic-input"
+                        <textarea asp-for="Description" class="clinic-input"
                                   rows="4"></textarea>
-
-                        <span asp-validation-for="Description"
-                              class="text-danger">
-                        </span>
-
+                        <span asp-validation-for="Description" class="text-danger"></span>
                     </div>
 
-                </div>
+                    <div class="form-group">
+                        <label>Current Service Photo</label>
 
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <div class="service-admin-image">
+                                <img src="@Model.ImageUrl"
+                                     id="currentImage"
+                                     alt="Current service photo" />
+                            </div>
+
+                            <div class="form-check mt-3">
+                                <input asp-for="RemoveImage" class="form-check-input" />
+                                <label asp-for="RemoveImage" class="form-check-label">
+                                    Remove current photo
+                                </label>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted">No photo uploaded yet.</p>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ImageFile">Upload New Photo</label>
+
+                        <input asp-for="ImageFile" type="file"
+                               class="clinic-input"
+                               accept=".jpg,.jpeg,.png,.webp"
+                               id="imageFile" />
+
+                        <small class="text-muted">
+                            JPG, PNG, or WEBP. Maximum size: 5 MB.
+                        </small>
+
+                        <span asp-validation-for="ImageFile" class="text-danger"></span>
+
+                        <div class="service-admin-image">
+                            <img id="imagePreview"
+                                 alt="New service photo preview"
+                                 style="display:none;" />
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="doctor-form-actions">
-
-                <a asp-action="Index"
-                   class="btn btn-outline-dark">
-                    Cancel
-                </a>
-
-                <button type="submit" class="btn btn-dark">
-                    Save Changes
-                </button>
-
+                <a asp-action="Index" class="btn btn-outline-dark">Cancel</a>
+                <button type="submit" class="btn btn-dark">Save Changes</button>
             </div>
-
         </form>
-
     </div>
-
 </div>
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+<style>
+    .service-admin-image {
+        margin-top: 12px;
+        max-width: 100%;
     }
+
+        .service-admin-image img {
+            display: block;
+            max-width: 100%;
+            max-height: 350px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 8px;
+        }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.getElementById("imageFile").addEventListener("change", function () {
+            const preview = document.getElementById("imagePreview");
+
+            if (this.files && this.files[0]) {
+                preview.src = URL.createObjectURL(this.files[0]);
+                preview.style.display = "block";
+            } else {
+                preview.style.display = "none";
+                preview.removeAttribute("src");
+            }
+        });
+    </script>
 }

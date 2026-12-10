@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace ladycare.Models
 {
@@ -16,8 +18,11 @@ namespace ladycare.Models
         [Range(0, 100000)]
         public decimal Price { get; set; }
 
+        public string? ImageUrl { get; set; }
+
         public bool IsActive { get; set; } = true;
+
         public ICollection<DoctorService> DoctorServices { get; set; }
-    = new List<DoctorService>();
+            = new List<DoctorService>();
     }
 }

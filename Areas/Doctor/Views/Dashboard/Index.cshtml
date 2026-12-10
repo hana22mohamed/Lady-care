@@ -5,55 +5,381 @@
     ViewData["Title"] = "Dashboard";
 }
 
-<div class="admin-page">
+<style>
+    .doctor-dashboard {
+        background: #faf8f4;
+        min-height: 100vh;
+        padding: 30px 0 50px;
+        color: #302b27;
+    }
 
-    <div class="page-header">
-        <div>
-            <span class="eyebrow">DOCTOR PANEL</span>
-            <h1>Welcome, @Model.FullName</h1>
+        .doctor-dashboard .dashboard-container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+    /* Welcome section */
+    .doctor-welcome {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(120deg, #49372b, #6b5543);
+        border-radius: 18px;
+        padding: 38px 42px;
+        margin-bottom: 30px;
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(65, 48, 36, 0.10);
+    }
+
+        .doctor-welcome::after {
+            content: "✧";
+            position: absolute;
+            right: 55px;
+            top: -45px;
+            font-size: 190px;
+            color: rgba(255,255,255,0.07);
+            pointer-events: none;
+        }
+
+    .welcome-eyebrow {
+        color: #e4c99d;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .doctor-welcome h1 {
+        font-size: clamp(27px, 4vw, 38px);
+        font-weight: 700;
+        margin: 0 0 12px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .doctor-welcome p {
+        color: #eee4d8;
+        margin: 0;
+        font-size: 15px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .welcome-divider {
+        width: 55px;
+        height: 3px;
+        background: #c6a875;
+        margin: 20px 0;
+        border-radius: 5px;
+    }
+
+    /* Section heading */
+    .dashboard-section-heading {
+        margin: 34px 0 18px;
+    }
+
+        .dashboard-section-heading span {
+            color: #a88b60;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            font-weight: 700;
+        }
+
+        .dashboard-section-heading h2 {
+            color: #302b27;
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin: 7px 0 0;
+        }
+
+    /* Statistics */
+    .dashboard-stat-card {
+        background: #fff;
+        border: 1px solid #e9e2d8;
+        border-radius: 15px;
+        padding: 24px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        box-shadow: 0 4px 15px rgba(65, 48, 36, 0.035);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .dashboard-stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(65, 48, 36, 0.08);
+        }
+
+    .stat-icon {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        border-radius: 14px;
+        background: #f4eee3;
+        color: #9b7950;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+    }
+
+    .stat-info span {
+        display: block;
+        color: #898078;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .stat-info h3 {
+        color: #49372b;
+        font-size: 29px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* Dashboard action cards */
+    .dashboard-action-card {
+        background: #fff;
+        border: 1px solid #e9e2d8;
+        border-radius: 15px;
+        padding: 27px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 15px rgba(65, 48, 36, 0.035);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .dashboard-action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(65, 48, 36, 0.09);
+        }
+
+    .action-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        background: #f4eee3;
+        color: #9b7950;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-action-card h3 {
+        font-family: Georgia, serif;
+        font-size: 21px;
+        color: #49372b;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-action-card p {
+        color: #898078;
+        font-size: 14px;
+        line-height: 1.7;
+        flex-grow: 1;
+        margin-bottom: 22px;
+    }
+
+    .dashboard-action-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 12px 18px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+        .dashboard-action-btn.primary {
+            background: #49372b;
+            color: #fff;
+            border: 1px solid #49372b;
+        }
+
+            .dashboard-action-btn.primary:hover {
+                background: #30251e;
+                color: #fff;
+            }
+
+        .dashboard-action-btn.secondary {
+            background: #f5f0e7;
+            color: #6b5036;
+            border: 1px solid #e5d7c0;
+        }
+
+            .dashboard-action-btn.secondary:hover {
+                background: #eaddc8;
+                color: #49372b;
+            }
+
+        .dashboard-action-btn.outline {
+            background: #fff;
+            color: #49372b;
+            border: 1px solid #c9b38d;
+        }
+
+            .dashboard-action-btn.outline:hover {
+                background: #f5f0e7;
+            }
+
+    @@media (max-width: 768px) {
+        .doctor-welcome {
+            padding: 30px 24px;
+        }
+
+            .doctor-welcome::after {
+                right: 10px;
+                font-size: 130px;
+            }
+
+        .dashboard-stat-card {
+            padding: 18px;
+        }
+
+        .dashboard-action-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="doctor-dashboard">
+    <div class="dashboard-container">
+
+        <!-- Welcome Banner -->
+        <section class="doctor-welcome">
+            <span class="welcome-eyebrow">Doctor Panel</span>
+
+            <h1>Welcome, Dr. @Model.FullName</h1>
+
+            <div class="welcome-divider"></div>
+
             <p>
-                @Model.Specialization &middot;
-                Consultation fee: @Model.ConsultationFee.ToString("0.##")
+                @Model.Specialization
+                <span>&nbsp; · &nbsp;</span>
+                Consultation Fee:
+                <strong>@Model.ConsultationFee.ToString("0.##") EGP</strong>
             </p>
+        </section>
+
+        <!-- Appointment Statistics -->
+        <div class="dashboard-section-heading">
+            <span>Your Activity</span>
+            <h2>Appointments Overview</h2>
         </div>
-    </div>
 
-    <div class="table-card" style="padding:24px;">
+        <div class="row g-4">
 
-        <h3>Appointments overview</h3>
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon">▦</div>
+                    <div class="stat-info">
+                        <span>Today's Appointments</span>
+                        <h3>@Model.TodayAppointments</h3>
+                    </div>
+                </div>
+            </div>
 
-        <p>
-            Today: @Model.TodayAppointments
-            &nbsp;|&nbsp;
-            Pending: @Model.PendingAppointments
-            &nbsp;|&nbsp;
-            Upcoming: @Model.UpcomingAppointments
-        </p>
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon">◷</div>
+                    <div class="stat-info">
+                        <span>Pending Appointments</span>
+                        <h3>@Model.PendingAppointments</h3>
+                    </div>
+                </div>
+            </div>
 
-        <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
-
-            <a asp-area="Doctor"
-               asp-controller="Appointments"
-               asp-action="Index"
-               class="btn btn-dark">
-                View Appointments
-            </a>
-
-            <a asp-area="Doctor"
-               asp-controller="Availability"
-               asp-action="Index"
-               class="btn btn-primary">
-                Manage Availability
-            </a>
-
-            <a asp-area="Doctor"
-               asp-controller="Profile"
-               asp-action="Index"
-               class="btn btn-secondary">
-                My Profile
-            </a>
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-stat-card">
+                    <div class="stat-icon">♡</div>
+                    <div class="stat-info">
+                        <span>Upcoming Appointments</span>
+                        <h3>@Model.UpcomingAppointments</h3>
+                    </div>
+                </div>
+            </div>
 
         </div>
-    </div>
 
+        <!-- Dashboard Actions -->
+        <div class="dashboard-section-heading">
+            <span>Quick Access</span>
+            <h2>Manage Your Clinic Activities</h2>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-action-card">
+                    <div class="action-icon">▣</div>
+
+                    <h3>Appointments</h3>
+
+                    <p>
+                        View your patient appointments and manage
+                        their booking status.
+                    </p>
+
+                    <a asp-area="Doctor"
+                       asp-controller="Appointments"
+                       asp-action="Index"
+                       class="dashboard-action-btn primary">
+                        View Appointments →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-action-card">
+                    <div class="action-icon">◷</div>
+
+                    <h3>Availability</h3>
+
+                    <p>
+                        Set your working days, consultation hours,
+                        breaks, and unavailable dates.
+                    </p>
+
+                    <a asp-area="Doctor"
+                       asp-controller="Availability"
+                       asp-action="Index"
+                       class="dashboard-action-btn secondary">
+                        Manage Availability →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="dashboard-action-card">
+                    <div class="action-icon">♙</div>
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        View and manage your doctor profile
+                        information.
+                    </p>
+
+                    <a asp-area="Doctor"
+                       asp-controller="Profile"
+                       asp-action="Index"
+                       class="dashboard-action-btn outline">
+                        View My Profile →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
 </div>

@@ -9,12 +9,9 @@
 ========================================= -->
 
 <section class="ladycare-hero">
-
     <div class="container">
         <div class="row align-items-center gy-5">
-
             <div class="col-lg-6">
-
                 <span class="hero-label">
                     SKIN & BODY CARE CLINIC
                 </span>
@@ -33,7 +30,6 @@
                 </p>
 
                 <div class="hero-actions">
-
                     <a href="#doctors" class="hero-primary-btn">
                         Book an Appointment
                     </a>
@@ -41,7 +37,6 @@
                     <a href="#about" class="hero-secondary-btn">
                         Discover LadyCare
                     </a>
-
                 </div>
 
                 <div class="hero-note">
@@ -50,34 +45,24 @@
                         Care that celebrates your natural beauty
                     </span>
                 </div>
-
             </div>
 
             <div class="col-lg-6">
-
                 <div class="hero-image-wrapper">
-
                     <img src="~/images/clinic-consultation.webp"
                          alt="Doctor consulting with a patient at LadyCare Clinic"
                          class="hero-image" />
 
                     <div class="hero-image-caption">
-
                         <span>PERSONALIZED CARE</span>
-
                         <p>
                             Your journey to feeling your best starts here.
                         </p>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
     </div>
-
 </section>
 
 
@@ -86,15 +71,10 @@
 ========================================= -->
 
 <section id="about" class="ladycare-about">
-
     <div class="container">
-
         <div class="row align-items-center g-5">
-
             <div class="col-lg-6">
-
                 <div class="about-image-wrapper">
-
                     <img src="~/images/clinic-interior.webp"
                          alt="LadyCare Clinic treatment room"
                          class="about-image" />
@@ -103,15 +83,11 @@
                         <span>WELCOME TO</span>
                         <h4>LadyCare Clinic</h4>
                     </div>
-
                 </div>
-
             </div>
 
             <div class="col-lg-6">
-
                 <div class="about-content">
-
                     <span class="section-eyebrow">
                         ABOUT OUR CLINIC
                     </span>
@@ -134,15 +110,10 @@
                     <a href="#doctors" class="about-link">
                         Meet Our Specialists <span>→</span>
                     </a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
 
@@ -151,11 +122,8 @@
 ========================================= -->
 
 <section class="ladycare-features">
-
     <div class="container">
-
         <div class="text-center mb-5">
-
             <span class="section-eyebrow">
                 THE LADYCARE EXPERIENCE
             </span>
@@ -167,15 +135,11 @@
             <p class="section-subtitle">
                 Your comfort and confidence are at the heart of everything we do.
             </p>
-
         </div>
 
         <div class="row g-4">
-
             <div class="col-md-4">
-
                 <div class="feature-card">
-
                     <div class="feature-icon">✧</div>
 
                     <h4>Personalized Care</h4>
@@ -184,15 +148,11 @@
                         Treatments and recommendations that consider
                         your individual beauty and skincare needs.
                     </p>
-
                 </div>
-
             </div>
 
             <div class="col-md-4">
-
                 <div class="feature-card">
-
                     <div class="feature-icon">♡</div>
 
                     <h4>Professional Doctors</h4>
@@ -201,15 +161,11 @@
                         Connect with our clinic's approved specialists
                         and explore their areas of expertise.
                     </p>
-
                 </div>
-
             </div>
 
             <div class="col-md-4">
-
                 <div class="feature-card">
-
                     <div class="feature-icon">✦</div>
 
                     <h4>Easy Appointment Booking</h4>
@@ -218,15 +174,10 @@
                         Choose your preferred doctor and request
                         an appointment through our online platform.
                     </p>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
 
@@ -234,61 +185,172 @@
      OUR SERVICES
 ========================================= -->
 
+<style>
+
+    .public-service-card {
+        height: 100%;
+        background: #fff;
+        border: 1px solid #e9e2d8;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .public-service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(65, 48, 36, 0.10);
+        }
+
+    /* Consistent image frame for every service */
+    .service-card-image {
+        width: 100%;
+        height: 260px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #f5f1e9;
+        padding: 10px;
+    }
+
+        /* Show the entire image without cropping */
+        .service-card-image img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain !important;
+            object-position: center;
+            display: block;
+            transform: none !important;
+        }
+
+    .public-service-card:hover .service-card-image img {
+        transform: none !important;
+    }
+
+    .service-card-content {
+        padding: 24px;
+    }
+
+        .service-card-content h3 {
+            color: #302b27;
+            font-family: Georgia, serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+    .service-card-description {
+        color: #817970;
+        font-size: 14px;
+        line-height: 1.7;
+        min-height: 48px;
+    }
+
+    .service-card-divider {
+        height: 1px;
+        background: #eae2d7;
+        margin: 20px 0;
+    }
+
+    .service-card-price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .service-card-price span {
+            color: #938a80;
+            font-size: 13px;
+        }
+
+        .service-card-price strong {
+            color: #49372b;
+            font-size: 16px;
+        }
+
+    .service-image-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #a88b60;
+        font-size: 48px;
+        background: #f5f1e9;
+    }
+
+    .services-heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+        .services-heading .section-eyebrow,
+        .services-heading .section-title,
+        .services-heading .section-subtitle {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+</style>
+
 <section id="services" class="ladycare-services">
-
     <div class="container">
-
         <div class="services-heading">
+            <span class="section-eyebrow">WHAT WE OFFER</span>
 
-            <span class="section-eyebrow">
-                WHAT WE OFFER
-            </span>
-
-            <h2 class="section-title">
-                Our Services
-            </h2>
+            <h2 class="section-title">Our Services</h2>
 
             <p class="section-subtitle">
                 Explore our treatments and discover the care
                 designed around your needs.
             </p>
-
         </div>
 
         <div class="row g-4">
-
             @if (Model.Services != null && Model.Services.Any())
             {
                 @foreach (var service in Model.Services)
                 {
                     <div class="col-lg-4 col-md-6">
-
                         <div class="public-service-card">
 
-                            <div class="service-card-icon">
-                                ✧
-                            </div>
+                            <div class="service-card-image">
+                                @if (!string.IsNullOrEmpty(service.ImageUrl))
+                                {
+                                    <img src="@service.ImageUrl"
+                                         alt="@service.Name"
+                                         loading="lazy" />
+                                }
+                                else
+                                {
+                                    <div class="service-image-placeholder">
+                                        ✧
+                                    </div>
+                                }
+                        </div>
 
+                        <div class="service-card-content">
                             <h3>@service.Name</h3>
 
                             <p class="service-card-description">
                                 @(string.IsNullOrWhiteSpace(service.Description)
-                                                        ? "Discover this service at LadyCare Clinic."
-                                                        : service.Description)
-                    </p>
+                                                            ? "Discover this service at LadyCare Clinic."
+                                                            : service.Description)
+                        </p>
 
-                            <div class="service-card-divider"></div>
+                                <div class="service-card-divider"></div>
 
-                            <div class="service-card-price">
-                                <span>Starting Price</span>
+                                <div class="service-card-price">
+                                    <span>Starting Price</span>
 
-                                <strong>
-                                    @service.Price.ToString("0.00") EGP
-                                </strong>
+                                    <strong>
+                                        @service.Price.ToString("0.00") EGP
+                                    </strong>
+                                </div>
                             </div>
-
                         </div>
-
                     </div>
                         }
             }
@@ -301,13 +363,9 @@
                     </div>
                 </div>
             }
-
         </div>
-
     </div>
-
 </section>
-
 
 
 <!-- =========================================
@@ -315,13 +373,9 @@
 ========================================= -->
 
 <section id="doctors" class="ladycare-doctors">
-
     <div class="container">
-
         <div class="doctors-heading">
-
             <div>
-
                 <span class="section-eyebrow">
                     MEET OUR SPECIALISTS
                 </span>
@@ -334,9 +388,7 @@
                     Get to know our specialists and find the right
                     care for your needs.
                 </p>
-
             </div>
-
         </div>
 
         <div class="row g-4">
@@ -345,15 +397,10 @@
                 @foreach (var doctor in Model.Doctors)
                 {
                     <div class="col-lg-4 col-md-6">
-
                         <div class="public-doctor-card">
-
                             <div class="doctor-card-content">
 
-                                <!-- Doctor Profile Photo -->
-
                                 <div class="doctor-card-image">
-
                                     @if (!string.IsNullOrEmpty(doctor.ImageUrl))
                                     {
                                         <img src="@doctor.ImageUrl"
@@ -366,7 +413,6 @@
                                             Dr.
                                         </div>
                                     }
-
                                 </div>
 
                                 <span class="doctor-card-label">
@@ -384,13 +430,11 @@
                                 <div class="doctor-card-divider"></div>
 
                                 <div class="doctor-card-fee">
-
                                     <span>Consultation Fee</span>
 
                                     <strong>
                                         @doctor.ConsultationFee.ToString("0.00") EGP
                                     </strong>
-
                                 </div>
 
                                 <a asp-area="Patient"
@@ -398,39 +442,28 @@
                                    asp-action="Book"
                                    asp-route-doctorId="@doctor.Id"
                                    class="doctor-book-btn">
-
                                     Book Appointment
-
                                 </a>
 
                             </div>
-
                         </div>
-
                     </div>
                 }
             }
             else
             {
                 <div class="col-12">
-
                     <div class="doctors-empty-state">
-
                         <h4>Our Doctors</h4>
 
                         <p>
                             Our specialists will be available here soon.
                         </p>
-
                     </div>
-
                 </div>
             }
-
         </div>
-
     </div>
-
 </section>
 
 
@@ -439,11 +472,8 @@
 ========================================= -->
 
 <section class="ladycare-cta">
-
     <div class="container">
-
         <div class="cta-content text-center">
-
             <span class="section-eyebrow">
                 YOUR JOURNEY STARTS HERE
             </span>
@@ -460,9 +490,6 @@
             <a href="#doctors" class="cta-book-btn">
                 Find Your Doctor
             </a>
-
         </div>
-
     </div>
-
 </section>
