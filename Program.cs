@@ -8,7 +8,7 @@ using ladycare.Repositories.Interfaces;
 using ladycare.UnitOfWork.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
+using ladycare.Services;
 namespace ladycare
 {
     public class Program
@@ -30,7 +30,7 @@ namespace ladycare
             builder.Services.AddScoped<
                 IDoctorRepository,
                 DoctorRepository>();
-
+            builder.Services.AddScoped<ChatService>();
             // Unit of Work
             builder.Services.AddScoped<
                 IUnitOfWork,
